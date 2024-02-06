@@ -138,8 +138,9 @@ We did it! We can finally install Artix to our system.
 It's time to install all the necessary packages for your brand new os.
 
 ```sh
-basestrap -i /mnt base base-devel linux linux-firmware grub dinit cryptsetup seatd seatd-dinit amd-ucode nvidia vim neofetch
+basestrap -i /mnt base base-devel linux-hardened linux-firmware grub dinit cryptsetup lvm2 lvm2-dinit mkinitcpio seatd seatd-dinit amd-ucode nvidia vim neofetch
 ```
+Feel free to replace the amd-ucode & nvidia packages with the necessary drivers for your CPU & GPU.
 
 ## Fstab
 
@@ -161,7 +162,7 @@ Set your new root password
 passwd
 ```
 
-# Locale, Timezone, Hostname
+# Locale, Timezone, Hostname and Hosts
 
 First we need to generate our local. It is recommanded to use en_US
 
@@ -178,12 +179,82 @@ ln -s /usr/share/zoneinfo/your-continent/your-city /etc/localetime
 hwclock --systohc
 ```
 
-And finally setup your hostname, in this example "Artix"
+Setup your hostname, in this example "Artix"
 
 ```sh
 echo "Artix" > /etc/hostname
 ```
 
+And finally we need to add our static hosts
+
+```sh
+vim /etc/hosts
+```
+
+And insert this
+
+```
+127.0.0.1    localhost
+::1          localhost
+127.0.1.1    myhostname.localdomain    myhostname
+```
+
+### Optional
+
+Add your keymaps in vconsole
+```sh
+echo "KEYMAP=fr" > /etc/vconsole.conf
+```
+
 # Kernel parameters
+
+```sh
+vim /etc/mkinitcpio.conf
+```
+
+And insert encrypt lvm2 and resume between the block and filesystems parameters
+
+```sh
+HOOKS=(base udev autodetect modconf kms keyboard keymap consolefont block filesystems fsck)
+```
+Should become
+```sh
+HOOKS=(base udev autodetect modconf kms keyboard keymap consolefont block encrypt lvm2 resume filesystems fsck)
+```
+
+Recompile
+
+```sh
+mkinitcpio -p linux-hardened
+```
+
+# GRUB
+
+First grab the UUID of your partition
+
+```sh
+blkid -s UUID -o value /dev/your-disk-partition
+```
+
+```sh
+vim /etc/default/grub
+```
+
+And edit the following
+
+```
+GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet"
+```
+To
+```
+GRUB_CMDLINE_LINUX_DEFAULT="cryptdevice=UUID=xxx:lvm-system loglevel=3 quiet resume=UUID=yyy net.ifnames=0"
+```
+
+Where xxx is the UUID of the previous command and yyy is the UUID of the swap you saved earlier
+
+Uncomment
+```
+GRUB_ENABLE_CRYPTODISK="y"
+```
 
 
