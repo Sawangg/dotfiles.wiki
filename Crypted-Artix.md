@@ -1,4 +1,4 @@
-In this wiki you’ll see how to setup a secure artix linux (with dinit) on your machine as well as rice the distro to be both usefull and pretty on the eye. It will contain detailed informations to guide you through the install process. 
+In this wiki you’ll see how to setup a full disk encryption artix linux (with dinit) on your machine as well as rice the distro to be both usefull and pretty on the eye. It will contain detailed informations to guide you through the install process. 
 
 # Create a bootable USB (TODO)
 
@@ -68,13 +68,72 @@ cryptsetup benchmark
 To generate a strong password, you can use this tool:
 https://rumkin.com/tools/password/
 
-# Logical Volume
+Next we're going to encrypt the disk using one of the stronger cipher proposed by the benchmark.
 
-TODO
+```sh
+cryptsetup --verbose --type luks1 --cipher serpent-xts-plain64 --key-size 512 --hash sha512 --iter-time 10000 --use-random --verify-passphrase luksFormat /dev/your-disk-partition
+```
 
-# Mount partitions
+Then we mount using the device mapper. A possible reboot here can fix issues mounting the partition.
 
-TODO
+```sh
+cryptsetup luksOpen /dev/your-disk-partition lvm-system
+```
+
+# Logical & Physical volume
+
+Now it's possible to create the physical volume
+
+```sh
+pvcreate /dev/mapper/lvm-system
+```
+And finally the logical volume that we'll call alpha
+
+```sh
+vgcreate alpha /dev/mapper/lvm-system
+```
+
+# Partitions
+
+Next we can create the 3 partitions needed: boot swap and root
+
+```sh
+lvcreate --contiguous y --size 1G lvmSystem --name volBoot
+lvcreate --contiguous y --size 16G lvmSystem --name volSwap
+lvcreate --contiguous y --extents +100%FREE lvmSystem --name volRoot
+```
+
+## Format the partitions
+
+We can format each partition to use the correct file system.
+
+```sh
+mkfs.fat -n BOOT /dev/alpha/volBoot
+```
+The next command will print an UUID that you **must save** for later.
+
+```sh
+mkswap -L SWAP /dev/alpha/volSwap
+```
+
+Format the root partition.
+
+```sh
+mkfs.ext4 -L ROOT /dev/alpha/volRoot
+```
+
+## Mount the partitions
+
+We can finally mount our newly created partitions:
+
+```sh
+swapon /dev/alpha/volSwap
+mount /dev/alpha/volRoot /mnt
+mkdir /mnt/boot
+mount /dev/alpha/volBoot /mnt/boot
+```
+
+We did it! We can finally install Artix to our system.
 
 # Install Artix
 
