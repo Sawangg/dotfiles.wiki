@@ -1,5 +1,3 @@
-In this wiki you’ll see how to setup a full disk encryption artix linux (with dinit) on your machine as well as rice the distro to be both usefull and pretty on the eye. It will contain detailed informations to guide you through the install process. 
-
 # Create a bootable USB (TODO)
 
 First download the latest iso on the artix website. Use a tool like dd or rufus to flash the usb.
@@ -143,7 +141,15 @@ It's time to install all the necessary packages for your brand new os.
 basestrap -i /mnt base base-devel linux linux-firmware grub dinit cryptsetup seatd seatd-dinit amd-ucode nvidia vim neofetch
 ```
 
-# Chroot
+## Fstab
+
+Generate the fstab
+
+```sh
+fstabgen -U /mnt >> /mnt/etc/fstab
+```
+
+## Chroot
 
 ```sh
 artix-chroot /mnt /bin/bash
@@ -156,4 +162,28 @@ passwd
 ```
 
 # Locale, Timezone, Hostname
+
+First we need to generate our local. It is recommanded to use en_US
+
+```sh
+echo -e "en_US.UTF-8 UTF-8" >> /etc/locale.gen
+locale-gen
+echo "LANG=en_US.UTF-8" > /etc/locale.conf
+```
+
+Then we need to switch our timezone
+
+```sh
+ln -s /usr/share/zoneinfo/your-continent/your-city /etc/localetime
+hwclock --systohc
+```
+
+And finally setup your hostname, in this example "Artix"
+
+```sh
+echo "Artix" > /etc/hostname
+```
+
+# Kernel parameters
+
 
