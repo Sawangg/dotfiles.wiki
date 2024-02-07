@@ -336,8 +336,30 @@ Check the output of the command to see if it used our linux-hardened image we cr
 
 If you're using something other than the default US keyboard, you're going have to generate a keymap for GRUB to use.
 
-TODO.
+First, you're going to need to setup the AUR repositories. Check [this pasge](https://github.com/Sawangg/dotfiles/wiki/Arch-AUR) of the wiki.
+Next, we're going to add this package
+```sh
+yay -S ckbcomp
+```
 
+We're going to add this line to our default grub
+```sh
+echo "GRUB_TERMINAL_INPUT=at_keyboard" | tee -a /etc/default/grub
+```
+
+Open `/etc/grub.d/40_custom` and paste those lines
+```sh
+insmod keylayouts
+keymap /boot/grub/fr.gkb
+```
+
+Then generate the keymap and update GRUB
+```sh
+grub-kbdcomp -o /boot/grub/fr.gkb fr
+update-grub
+```
+
+Voila, you should have your custom keymap on your next reboot
 
 ## Boot Time !
 
