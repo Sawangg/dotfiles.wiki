@@ -1,2 +1,14 @@
 If you need to access to your system with a live environment after you rebooted, follow those steps
 
+First connect to your live session. If you're using artix, use the default credentials
+
+```
+username: root
+password: artix
+```
+
+Next open your luks partition
+
+```sh
+cryptsetup luksOpen /dev/your-disk-lvm-partition alpha
+```
