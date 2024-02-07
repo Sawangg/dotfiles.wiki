@@ -319,6 +319,11 @@ Then uncomment this line
 GRUB_ENABLE_CRYPTODISK="y"
 ```
 
+And add to GRUB_PRELOAD_MODULES cryptodisk
+```
+GRUB_PRELOAD_MODULES="cryptodisk part_gpt part_msdos"
+```
+
 Save the file and run the next two commands to install and generate the config
 ```sh
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=artix --recheck /dev/your-disk
@@ -327,10 +332,26 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 Check the output of the command to see if it used our linux-hardened image we created earlier
 
-## Enable services
+### Optional: Set GRUB keyboard layout
 
-The last step before our first boot is to enable some services to be able to decrypt our system
+If you're using something other than the default US keyboard, you're going have to generate a keymap for GRUB to use.
 
+TODO.
+
+
+## Boot Time !
+
+It seems like we can now boot into our system.
+
+Exit the termnial, unmount the partitions and reboot !
+
+```sh
+exit
+umount -R /mnt
+swapoff -a
+sync
+reboot
+```
 
 
 
