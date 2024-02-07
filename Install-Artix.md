@@ -200,7 +200,7 @@ Set your new root password
 passwd
 ```
 
-## Locale, Timezone, Hostname and Hosts & DNS
+## Locale, Timezone, Hostname and Hosts
 
 First we need to generate our local. It is recommanded to use en_US
 
@@ -236,12 +236,6 @@ And insert this
 127.0.0.1    localhost
 ::1          localhost
 127.0.1.1    myhostname.localdomain    myhostname
-```
-
-Change your dns to whatever you want (don't use Google please) and prevent the file from being updated
-```sh
-vim /etc/resolv.conf
-chattr +i /etc/resolv.conf
 ```
 
 ### Optional
@@ -355,14 +349,24 @@ reboot
 
 # Start services
 
-TODO DNS here
+We're going to start the dhcpcd service to get an ip adress
 ```sh
 dinitctl start dhcpcd
 dinitctl enable dhcpcd
 ```
+
+Once it started, change your dns to whatever you want (don't use Google please) and prevent the file from being updated
+```sh
+vim /etc/resolv.conf
+chattr +i /etc/resolv.conf
+```
+
+Next start seatd to prepare for the next steps
 ```sh
 dinitctl start seatd
 dinitctl enable seatd
 ```
+
+You're DONE !! Congratulation, you're well on your way to have a secure system. See the next page of the wiki to upgrade the security of your newly installed system.
 
 
