@@ -1,9 +1,15 @@
-# Create a bootable USB (TODO)
+# Create a bootable USB
 
-First download the latest iso on the artix website. Use a tool like dd or rufus to flash the usb.
+First download the latest iso on the artix website. Use a tool like dd on Linux or rufus on Windows to flash the usb.
 
-You might need to edit the boot options depending on your hardware. Press e on the first option of the menu and add ‘nomodeset’ at the end of the line that starts with linux. Press f10 to boot.
-You should now have access to the root terminal of your USB Arch.
+```sh
+dd bs=4M if=path/to/artixlinux-version-x86_64.iso of=/dev/my-flash-drive conv=fsync oflag=direct status=progress
+```
+
+Plug the USB in your PC, press the boot menu choice key or change the bootable order in your BIOS and boot onto the USB.
+
+You might need to edit the GRUB boot options depending on your hardware. Press e on the Stick/HDD option of the menu and add ‘nomodeset’ at the end of the line that starts with linux. Press f10 to boot.
+You should now have access to the root terminal of your live Artix Linux.
 
 ## Login
 
