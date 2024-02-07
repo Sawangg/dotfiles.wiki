@@ -38,7 +38,7 @@ cryptsetup luksChangeKey /dev/your-disk-lvm-partition -S 0
 # When you're done
 
 ```sh
-umount /mnt
+umount -R /mnt
 vgchange -an
 cryptsetup luksClose alpha
 reboot
