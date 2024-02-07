@@ -353,8 +353,6 @@ We're going to start the dhcpcd service to get an ip adress
 ```sh
 dinitctl enable dhcpcd
 dinitctl start dhcpcd
-dinitctl enable dbus
-dinitctl start dbus
 ```
 
 Once it started, change your dns to whatever you want (don't use Google please) and prevent the file from being updated
