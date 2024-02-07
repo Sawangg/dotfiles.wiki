@@ -5,64 +5,74 @@ First download the latest iso on the artix website. Use a tool like dd or rufus 
 You might need to edit the boot options depending on your hardware. Press e on the first option of the menu and add ‘nomodeset’ at the end of the line that starts with linux. Press f10 to boot.
 You should now have access to the root terminal of your USB Arch.
 
+## Login
+
+Use the default credentials
+```sh
+username: root
+password: artix
+```
+
 ## Change your keyboard
 
-Change your keyboard mapping using 
-
+Change your keyboard mapping if you didn't change the keytable in the GRUB options.
 ```sh
 loadkeys <keymap>
 ```
-
-# Open source BIOS
-
-TODO
 
 # Wipe your disk
 
 This step ensure that you start with a fresh disk. You can use whatever disk manager tool you’re comfortable with. Be careful if you have data on this drive it **will be deleted**!
 
 List your partitions and disks:
-
 ```sh
 lsblk
 ```
 
 Wipe the data: 
-
 ```sh
 dd bs=4096 if=/dev/urandom iflag=nocache of=/dev/your-disk oflag=direct status=progress || true
 ```
 
 # Create the Partitions
 
-Create a new MBR partition:
+## Install parted
 
+We're going to use the parted tool to create our partitions. Let's download it
 ```sh
-parted -s /dev/your-disk mklabel msdos
+pacman -Syu
+pacman -S parted
 ```
 
-Create the partitions
+Create a new GPT partition:
+```sh
+parted -s /dev/your-disk mklabel gpt
+```
+We're going to use the UEFI & GPT combo. The first partition is going to hold our bootloader and the rest will be encrypted using LVM on LUKS.
 
 ```sh
-parted -s -a optimal /dev/your-disk mkpart "primary" "ext4" "0%" "100%"
-parted -s /dev/your-disk set 1 boot on
-parted -s /dev/your-disk set 1 lvm on
+parted -s -a optimal /dev/your-disk mkpart "primary" "fat32" "0%" "512MiB"
+parted -s /dev/your-disk set 1 esp on
+parted -s -a optimal /dev/your-disk mkpart "primary" "ext4" "512MiB" "100%"
+parted -s /dev/your-disk set 2 lvm on
 ```
 
 Print the partition table of a drive and see if the alignment of your partition is optimal
-
 ```sh
 lsblk
 parted -s /dev/your-disk align-check optimal 1
+parted -s /dev/your-disk align-check optimal 2
 ```
 
 # Cryptsetup
 
-Now we're going to encrypt our disk. To get started run
+Now we're going to encrypt our disk. To get started run the next command to try to force the unlocking of stronger ciphers
 
 ```sh
 cryptsetup benchmark
 ```
+If that didn't work and you get an N/A on serpent-xts, try rebooting your live environment.
+
 To generate a strong password, you can use this tool:
 https://rumkin.com/tools/password/
 
@@ -75,7 +85,7 @@ cryptsetup --verbose --type luks1 --cipher serpent-xts-plain64 --key-size 512 --
 Then we mount using the device mapper. A possible reboot here can fix issues mounting the partition.
 
 ```sh
-cryptsetup luksOpen /dev/your-disk-partition lvm-system
+cryptsetup luksOpen /dev/your-disk-partition alpha
 ```
 
 # Logical & Physical volume
@@ -83,38 +93,35 @@ cryptsetup luksOpen /dev/your-disk-partition lvm-system
 Now it's possible to create the physical volume
 
 ```sh
-pvcreate /dev/mapper/lvm-system
+pvcreate /dev/mapper/alpha
 ```
 And finally the logical volume that we'll call alpha
 
 ```sh
-vgcreate alpha /dev/mapper/lvm-system
+vgcreate alpha /dev/mapper/alpha
 ```
 
 # Partitions
 
-Next we can create the 3 partitions needed: boot swap and root
+Next we can create the 3 partitions needed: swap user and root
 
 ```sh
-lvcreate --contiguous y --size 1G lvmSystem --name volBoot
-lvcreate --contiguous y --size 16G lvmSystem --name volSwap
-lvcreate --contiguous y --extents +100%FREE lvmSystem --name volRoot
+lvcreate --contiguous y --size 16G alpha --name volSwap
+lvcreate --contiguous y --size 200G alpha --name volUser
+lvcreate --contiguous y --extents +100%FREE alpha --name volRoot
 ```
 
 ## Format the partitions
 
 We can format each partition to use the correct file system.
 
-```sh
-mkfs.fat -n BOOT /dev/alpha/volBoot
-```
 The next command will print an UUID that you **must save** for later.
 
 ```sh
 mkswap -L SWAP /dev/alpha/volSwap
 ```
 
-Format the root partition.
+Format the root and user partition.
 
 ```sh
 mkfs.ext4 -L ROOT /dev/alpha/volRoot
