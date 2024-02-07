@@ -49,4 +49,8 @@ sudo pacman -S kitty
 
 ## Create a startw script
 
-/usr/local/bin
+Similarly to Xorg, we can create a startw script that will launch our wayland compositor
+```sh
+chmod +x startw
+sudo mv startw /usr/local/bin
+```
