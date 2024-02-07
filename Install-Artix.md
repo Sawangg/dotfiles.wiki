@@ -353,7 +353,7 @@ sync
 reboot
 ```
 
-# Start services
+# Connect to internet
 
 We're going to start the dhcpcd service to get an ip adress
 ```sh
