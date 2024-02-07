@@ -23,6 +23,18 @@ Then mount the root volume
 mount /dev/alpha/volRoot /mnt
 ```
 
+Finally you can access to your system
+```sh
+artix-chroot /mnt /bin/bash
+```
+## Update your LUKS passphrase
+
+Here is the command to update your passphrase
+
+```sh
+cryptsetup luksChangeKey /dev/your-disk-lvm-partition -S 0
+```
+
 # When you're done
 
 ```sh
