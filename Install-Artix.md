@@ -33,6 +33,10 @@ Wipe the data:
 ```sh
 dd bs=4096 if=/dev/urandom iflag=nocache of=/dev/your-disk oflag=direct status=progress || true
 ```
+WAIT for the process to finish and run
+```sh
+sync
+```
 
 # Create the Partitions
 
@@ -44,7 +48,7 @@ pacman -Syu
 pacman -S parted
 ```
 
-Create a new GPT partition:
+Create a GPT partition table
 ```sh
 parted -s /dev/your-disk mklabel gpt
 ```
@@ -115,27 +119,24 @@ lvcreate --contiguous y --extents +100%FREE alpha --name volRoot
 
 We can format each partition to use the correct file system.
 
-The next command will print an UUID that you **must save** for later.
-
 ```sh
+mkfs.fat -n ESP -F 32 /dev/your-disk-UEFI-partition
 mkswap -L SWAP /dev/alpha/volSwap
-```
-
-Format the root and user partition.
-
-```sh
 mkfs.ext4 -L ROOT /dev/alpha/volRoot
+mkfs.ext4 -L HOME /dev/alpha/volUser
 ```
 
 ## Mount the partitions
 
-We can finally mount our newly created partitions:
+We can finally mount our newly created partitions
 
 ```sh
 swapon /dev/alpha/volSwap
 mount /dev/alpha/volRoot /mnt
-mkdir /mnt/boot
-mount /dev/alpha/volBoot /mnt/boot
+mkdir -p /mnt/boot/efi
+mount /dev/your-disk-UEFI-partition /mnt/boot/efi
+mkdir /mnt/home
+mount /dev/alpha/volUser
 ```
 
 We did it! We can finally install Artix to our system.
@@ -144,9 +145,22 @@ We did it! We can finally install Artix to our system.
 
 It's time to install all the necessary packages for your brand new os.
 
+First we're going to install the base. I chose dinit but you can use runit openrc or s6 and I also added seatd instead of elogind
 ```sh
-basestrap -i /mnt base base-devel linux-hardened linux-firmware grub dinit cryptsetup lvm2 lvm2-dinit mkinitcpio seatd seatd-dinit amd-ucode nvidia vim neofetch
+basestrap -i /mnt base base-devel dinit seatd seatd-dinit
 ```
+
+Then we're going to chose linux-hardened for more security
+(TODO: try booster instead of mkinitcpio)
+```sh
+basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpio
+```
+
+And finally we're going to install additional packages
+```sh
+basestrap -i /mnt sudo vim git amd-ucode nvidia-dkms neofetch
+```
+
 Feel free to replace the amd-ucode & nvidia packages with the necessary drivers for your CPU & GPU.
 
 ## Fstab
@@ -155,6 +169,23 @@ Generate the fstab
 
 ```sh
 fstabgen -U /mnt >> /mnt/etc/fstab
+```
+
+Ensure everything is listed correctly
+```sh
+cat /mnt/etc/fstab
+```
+
+If you're missing an entry, add it manually, for example this is the command to add your /home
+```sh
+echo -e "# /dev/mapper/alpha-volUser LABEL=HOME\nUUID=`blkid -s UUID -o value /dev/alpha/volUser`\t/home\t\text4\t\trw,relatime\t0 2\n" | tee -a /mnt/etc/fstab
+```
+
+### Optional
+
+tmpfs is a temporary filesystem that resides in memory or swap partitions. Without systemd, only the /run directory uses tmpfs by default. We can change the size of tmpfs partition using this command
+```sh
+echo -e "\ntmpfs\t\t\t\t\t\t/tmp\t\ttmpfs\t\trw,nosuid,nodev,relatime,size=8G,mode=1777\t0 0\n" | tee -a /mnt/etc/fstab
 ```
 
 ## Chroot
@@ -169,7 +200,7 @@ Set your new root password
 passwd
 ```
 
-# Locale, Timezone, Hostname and Hosts
+## Locale, Timezone, Hostname and Hosts & DNS
 
 First we need to generate our local. It is recommanded to use en_US
 
@@ -177,6 +208,7 @@ First we need to generate our local. It is recommanded to use en_US
 echo -e "en_US.UTF-8 UTF-8" >> /etc/locale.gen
 locale-gen
 echo "LANG=en_US.UTF-8" > /etc/locale.conf
+export LANG=en_US.UTF-8
 ```
 
 Then we need to switch our timezone
@@ -206,6 +238,12 @@ And insert this
 127.0.1.1    myhostname.localdomain    myhostname
 ```
 
+Change your dns to whatever you want (don't use Google please) and prevent the file from being updated
+```sh
+vim /etc/resolv.conf
+chattr +i /etc/resolv.conf
+```
+
 ### Optional
 
 Add your keymaps in vconsole
@@ -213,7 +251,29 @@ Add your keymaps in vconsole
 echo "KEYMAP=fr" > /etc/vconsole.conf
 ```
 
-# Kernel parameters
+## User account
+
+Next we're going to create a user account
+```sh
+useradd -m myuser
+passwd myuser
+usermod -aG wheel,storage,power myuser
+```
+
+We need to enable the use of sudo. To do that execute
+```sh
+EDITOR=vim visudo
+```
+And go to line 108 and uncomment this line
+```
+%wheel ALL=(ALL:ALL) ALL
+```
+
+## Kernel parameters
+
+```sh
+pacman -S lvm2 lvm2-dinit
+```
 
 ```sh
 vim /etc/mkinitcpio.conf
