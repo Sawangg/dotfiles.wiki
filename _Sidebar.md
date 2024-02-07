@@ -6,4 +6,4 @@
 
 # System Visuals
 
-[Wayland](https://github.com/Sawangg/dotfiles/wiki/Wayland-&-VM)
+[Wayland](https://github.com/Sawangg/dotfiles/wiki/Wayland-&-WM)
