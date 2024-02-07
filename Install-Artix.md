@@ -361,12 +361,6 @@ vim /etc/resolv.conf
 chattr +i /etc/resolv.conf
 ```
 
-Next start seatd to prepare for the next steps
-```sh
-dinitctl start seatd
-dinitctl enable seatd
-```
-
 You're DONE !! Congratulation, you're well on your way to have a secure system. See the next page of the wiki to upgrade the security of your newly installed system.
 
 
