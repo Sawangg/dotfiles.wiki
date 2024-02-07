@@ -23,3 +23,12 @@ Then mount the root volume
 mount /dev/alpha/volRoot /mnt
 ```
 
+# When you're done
+
+```sh
+umount /mnt
+vgchange -an
+cryptsetup luksClose alpha
+reboot
+```
+
