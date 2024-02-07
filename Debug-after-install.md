@@ -12,3 +12,14 @@ Next open your luks partition
 ```sh
 cryptsetup luksOpen /dev/your-disk-lvm-partition alpha
 ```
+
+And activate the logical volumes
+```sh
+vgchange -ay
+```
+
+Then mount the root volume
+```sh
+mount /dev/alpha/volRoot /mnt
+```
+
