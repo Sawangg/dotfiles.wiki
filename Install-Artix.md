@@ -360,5 +360,9 @@ TODO DNS here
 dinitctl start dhcpcd
 dinitctl enable dhcpcd
 ```
+```sh
+dinitctl start seatd
+dinitctl enable seatd
+```
 
 
