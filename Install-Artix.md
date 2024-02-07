@@ -83,13 +83,13 @@ https://rumkin.com/tools/password/
 Next we're going to encrypt the disk using one of the stronger cipher proposed by the benchmark.
 
 ```sh
-cryptsetup --verbose --type luks1 --cipher serpent-xts-plain64 --key-size 512 --hash sha512 --iter-time 10000 --use-random --verify-passphrase luksFormat /dev/your-disk-partition
+cryptsetup --verbose --type luks1 --cipher serpent-xts-plain64 --key-size 512 --hash sha512 --iter-time 10000 --use-random --verify-passphrase luksFormat /dev/your-disk-lvm-partition
 ```
 
 Then we mount using the device mapper. A possible reboot here can fix issues mounting the partition.
 
 ```sh
-cryptsetup luksOpen /dev/your-disk-partition alpha
+cryptsetup luksOpen /dev/your-disk-lvm-partition alpha
 ```
 
 # Logical & Physical volume
@@ -272,7 +272,7 @@ And go to line 108 and uncomment this line
 ## Kernel parameters
 
 ```sh
-pacman -S lvm2 lvm2-dinit
+pacman -S cryptsetup lvm2 lvm2-dinit
 ```
 
 ```sh
@@ -295,33 +295,43 @@ Recompile
 mkinitcpio -p linux-hardened
 ```
 
+We should get a successfull image generation
+
 # GRUB
 
-First grab the UUID of your partition
-
+Let's install GRUB
 ```sh
-blkid -s UUID -o value /dev/your-disk-partition
+pacman -S grub efibootmgr
 ```
 
+Run this command to add the correct configuration. Make sure you reference the correct lvm partition (it should be your second one)
+```sh
+sed -i "s/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT=\"cryptdevice=UUID=`blkid -s UUID -o value /dev/your-disk-lvm-partition`:lvm-system loglevel=3 quiet resume=UUID=`blkid -s UUID -o value /dev/alpha/volSwap` net.iframes=0\"/" /etc/default/grub
+```
+
+Next open the file and check if the output of the previous command is correct
 ```sh
 vim /etc/default/grub
 ```
 
-And edit the following
-
-```
-GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet"
-```
-To
-```
-GRUB_CMDLINE_LINUX_DEFAULT="cryptdevice=UUID=xxx:lvm-system loglevel=3 quiet resume=UUID=yyy net.ifnames=0"
-```
-
-Where xxx is the UUID of the previous command and yyy is the UUID of the swap you saved earlier
-
-Uncomment
+Then uncomment this line
 ```
 GRUB_ENABLE_CRYPTODISK="y"
 ```
+
+Save the file and run the next two commands to install and generate the config
+```sh
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=artix --recheck /dev/your-disk
+grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+Check the output of the command to see if it used our linux-hardened image we created earlier
+
+## Enable services
+
+The last step before our first boot is to enable some services to be able to decrypt our system
+
+
+
 
 
