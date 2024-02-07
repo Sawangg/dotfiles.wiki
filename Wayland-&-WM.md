@@ -26,7 +26,18 @@ Next start seatd
 dinitctl start seatd
 dinitctl enable seatd
 ```
+```sh
+dinitctl enable dbus
+dinitctl start dbus
+```
 
+You also need to install this package and logout from your session
+```sh
+sudo pacman -S pam_rundir
+exit
+```
+
+Once you relogin, you can build dwl and run it
 
 ## Terminal emulator
 
