@@ -11,4 +11,3 @@ makepkg -si
 
 Now we should be able to use the yay command
 
-# Add AUR database
