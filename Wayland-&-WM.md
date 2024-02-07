@@ -10,11 +10,15 @@ Install all the packages
 sudo pacman -S wlroots wayland-protocols
 ```
 
-## DWL
+# DWL
 
 DWL is a fork for Wayland of the suckless DWM software.
 ```sh
 git clone https://codeberg.org/dwl/dwl.git
+```
+
+```sh
+sudo usermod -aG seat myuser
 ```
 
 ## Terminal emulator
