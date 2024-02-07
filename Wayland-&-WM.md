@@ -21,6 +21,13 @@ git clone https://codeberg.org/dwl/dwl.git
 sudo usermod -aG seat myuser
 ```
 
+Next start seatd
+```sh
+dinitctl start seatd
+dinitctl enable seatd
+```
+
+
 ## Terminal emulator
 
 We're going to use the Kitty terminal emulator. It is a fast emulator accelerated by your GPU.
