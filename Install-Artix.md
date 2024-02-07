@@ -147,7 +147,7 @@ It's time to install all the necessary packages for your brand new os.
 
 First we're going to install the base. I chose dinit but you can use runit openrc or s6 and I also added seatd instead of elogind
 ```sh
-basestrap -i /mnt base base-devel dinit seatd seatd-dinit
+basestrap -i /mnt base base-devel dinit seatd seatd-dinit dhcpcd dhcpcd-dinit
 ```
 
 Then we're going to chose linux-hardened for more security
@@ -353,6 +353,12 @@ sync
 reboot
 ```
 
+# Start services
 
+TODO DNS here
+```sh
+dinitctl start dhcpcd
+dinitctl enable dhcpcd
+```
 
 
