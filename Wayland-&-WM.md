@@ -46,10 +46,17 @@ We're going to use the Kitty terminal emulator. It is a fast emulator accelerate
 sudo pacman -S kitty
 ```
 
+## Screen resolution
+
+```sh
+sudo pacman -S kanshi
+```
+
 
 ## Create a startw script
 
 Similarly to Xorg, we can create a startw script that will launch our wayland compositor
+Feel free to edit this script to change your keyboard layout and more.
 ```sh
 chmod +x startw
 sudo mv startw /usr/local/bin
