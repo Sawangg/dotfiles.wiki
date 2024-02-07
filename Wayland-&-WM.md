@@ -10,11 +10,21 @@ Install all the packages
 sudo pacman -S wlroots wayland-protocols
 ```
 
-Clone DWL
+## DWL
+
+DWL is a fork for Wayland of the suckless DWM software.
 ```sh
 git clone https://codeberg.org/dwl/dwl.git
+```
+
+## Terminal emulator
+
+We're going to use the Kitty terminal emulator. It is a fast emulator accelerated by your GPU.
+```sh
+sudo pacman -S kitty
 ```
 
 
 ## Create a startw script
 
+/usr/local/bin
