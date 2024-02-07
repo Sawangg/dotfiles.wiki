@@ -1,4 +1,4 @@
 # System Install
 
-[Install Artix]()
-[Debug Live]()
+[Install Artix](https://github.com/Sawangg/dotfiles/wiki/Install-Artix)  
+[Debug Live]()  
