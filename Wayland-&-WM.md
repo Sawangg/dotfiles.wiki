@@ -23,8 +23,8 @@ sudo usermod -aG seat myuser
 
 Next start seatd
 ```sh
-dinitctl start seatd
 dinitctl enable seatd
+dinitctl start seatd
 ```
 ```sh
 dinitctl enable dbus
