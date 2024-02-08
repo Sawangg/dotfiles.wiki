@@ -26,3 +26,62 @@ sudo nft list ruleset
 
 # Kernel parameters
 
+```sh
+sudo mkdir /etc/sysctl.d/
+```
+
+```sh
+sudo touch /etc/sysctl.d/99-network.conf
+sudo vim /etc/sysctl.d/99-network.conf
+```
+
+Add this config
+```
+# Do not act as a router
+net.ipv4.ip_forward = 0
+
+# SYN flood protection
+net.ipv4.tcp_syncookies = 1
+
+# Disable ICMP redirect
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.all.secure_redirects = 0
+net.ipv4.conf.default.secure_redirects = 0
+
+# Don't send ICMP redirects
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+```
+
+Finally apply your changes by running
+```sh
+sysctl --system
+```
+
+## Disable ipv6
+
+If you want to disable ipv6 you can do so by creating the file `/etc/sysctl.d/40-ipv6.conf` and add this config
+```
+# Disable IPv6
+net.ipv6.conf.all.disable_ipv6 = 1
+```
+
+Don't forget to reload your config
+
+You also need to edit your dhcpcd config located at `/etc/dhcpcd.conf`
+```
+noipv6rs
+noipv6
+```
+
+If you disabled ipv6, check that you don't have any ipv6 left
+```sh
+ip -c address
+```
+
+You can now test pinging something with ipv6. It should fail!
+```sh
+ping -6 wiki.archlinux.org
+```
+
