@@ -1,1 +1,1 @@
-In this wiki you’ll see how to setup a full disk encryption artix linux (with dinit) on your machine as well as rice the distro to be both usefull and pretty on the eye. It will contain detailed informations to guide you through the install process. 
+In this wiki you’ll see how to setup a full disk encryption artix linux (with dinit) on your machine as well as rice the distro to be both usefull and pretty and secure. It will contain detailed informations to guide you through the install process. 
