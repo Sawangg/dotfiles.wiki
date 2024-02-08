@@ -23,6 +23,11 @@ Then mount the root volume
 mount /dev/alpha/volRoot /mnt
 ```
 
+Optionally you can mount your EFI partition using this command
+```sh
+mount /dev/your-disk-efi-partition /mnt/boot/efi
+```
+
 Finally you can access to your system
 ```sh
 artix-chroot /mnt /bin/bash
