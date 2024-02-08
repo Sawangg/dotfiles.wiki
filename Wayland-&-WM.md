@@ -7,25 +7,20 @@ Wayland is the successor of Xorg that we're not going to use in our case since i
 Install all the packages
 
 ```sh
-sudo pacman -S wlroots wayland-protocols xdg-desktop-portal xdg-desktop-portal-wlr
+sudo pacman -S wlroots wayland-protocols
 ```
+
+Some applications need a portal to work
 ```sh
-sudo usermod -aG video,audio,input myuser
+sudo pacman -S xdg-desktop-portal xdg-desktop-portal-wlr
 ```
 
-
-# DWL
-
-DWL is a fork for Wayland of the suckless DWM software.
+You need to add your user to this groups
 ```sh
-git clone https://codeberg.org/dwl/dwl.git
+sudo usermod -aG seat,video,audio,input myuser
 ```
 
-```sh
-sudo usermod -aG seat myuser
-```
-
-Next start seatd
+Next start the services
 ```sh
 dinitctl enable seatd
 dinitctl start seatd
@@ -35,13 +30,12 @@ dinitctl enable dbus
 dinitctl start dbus
 ```
 
-You also need to install this package and logout from your session
-```sh
-sudo pacman -S pam_rundir
-exit
-```
+# DWL
 
-Once you relogin, you can build dwl and run it
+DWL is a fork for Wayland of the suckless DWM software.
+```sh
+git clone https://codeberg.org/dwl/dwl.git
+```
 
 ## Terminal emulator
 
