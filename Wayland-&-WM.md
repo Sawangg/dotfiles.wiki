@@ -11,6 +11,19 @@ sudo pacman -S wlroots wayland-protocols
 
 # Setup your user environment
 
+## Seatd
+
+Firstly, you need to add your current user to those groups
+```sh
+sudo usermod -aG seat,video,audio,input myuser
+```
+
+Next enable the services
+```sh
+sudo dinitctl enable seatd
+sudo dinitctl start seatd
+```
+
 ## Dinit user services
 
 After **long hours** trying to figure this one out, execute the following commands
@@ -32,11 +45,11 @@ sudo dinitctl start turnstiled
 
 Exit your current session and log back in. You can now use dinitctl list as a non-root user. If you want to add your user services, place them in this folder `~/.config/dinit.d/`
 
+## Dbus as a user
 
-You need to add your user to this groups
-```sh
-sudo usermod -aG seat,video,audio,input myuser
-```
+We're going to create our user dbus service to be able to start a graphical interface.
+
+
 
 ## Dependencies
 
