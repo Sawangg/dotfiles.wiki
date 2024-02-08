@@ -10,7 +10,7 @@ Install all the packages
 sudo pacman -S wlroots wayland-protocols xdg-desktop-portal xdg-desktop-portal-wlr
 ```
 ```sh
-sudo usermod -aG video,input myuser
+sudo usermod -aG video,audio,input myuser
 ```
 
 
