@@ -38,11 +38,6 @@ You need to add your user to this groups
 sudo usermod -aG seat,video,audio,input myuser
 ```
 
-```sh
-sudo dinitctl enable dbus
-sudo dinitctl start dbus
-```
-
 ## Dependencies
 
 Some applications need a portal to work
