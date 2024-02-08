@@ -7,7 +7,7 @@ Wayland is the successor of Xorg that we're not going to use in our case since i
 Install all the packages
 
 ```sh
-sudo pacman -S wlroots wayland-protocols
+sudo pacman -S wlroots wayland-protocols xdg-desktop-portal xdg-desktop-portal-wlr
 ```
 
 # DWL
