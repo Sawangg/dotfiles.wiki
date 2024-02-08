@@ -11,7 +11,7 @@ sudo usermod -aG seat,video,audio,input myuser
 
 You can check you groups using the `groups` command.
 
-Next enable the services
+Next enable the service
 ```sh
 sudo dinitctl enable seatd
 sudo dinitctl start seatd
