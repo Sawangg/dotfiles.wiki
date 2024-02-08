@@ -5,14 +5,8 @@ You've managed to install a secure OS but now you'd like to get a graphical inte
 Wayland is the successor of Xorg that we're not going to use in our case since it's security is subpar. 
 
 Install all the packages
-
 ```sh
 sudo pacman -S wlroots wayland-protocols
-```
-
-Some applications need a portal to work
-```sh
-sudo pacman -S xdg-desktop-portal xdg-desktop-portal-wlr
 ```
 
 You need to add your user to this groups
@@ -28,6 +22,18 @@ dinitctl start seatd
 ```sh
 dinitctl enable dbus
 dinitctl start dbus
+```
+
+## Dependencies
+
+Some applications need a portal to work
+```sh
+sudo pacman -S xdg-desktop-portal xdg-desktop-portal-wlr
+```
+
+Others need QT5
+```sh
+sudo pacman -S qt5-wayland
 ```
 
 # DWL
