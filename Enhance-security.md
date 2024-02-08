@@ -15,8 +15,8 @@ sudo pacman -S /etc/nftables.conf
 
 And start it
 ```sh
-dinitctl start nftables
 dinitctl enable nftables
+dinitctl start nftables
 ```
 
 You can see the rules using
