@@ -9,6 +9,8 @@ Install all the packages
 sudo pacman -S wlroots wayland-protocols
 ```
 
+# Setup your user environment
+
 ## Dinit user services
 
 After **long hours** trying to figure this one out, execute the following commands
@@ -22,6 +24,12 @@ session    optional    pam_turnstile.so
 -session    optional    pam_elogind.so
 ```
 
+Next enable the service **AS ROOT**
+```sh
+sudo dinitctl enable turnstiled
+sudo dinitctl start turnstiled
+```
+
 Exit your current session and log back in. You can now use dinitctl list as a non-root user. If you want to add your user services, place them in this folder `~/.config/dinit.d/`
 
 
@@ -30,11 +38,6 @@ You need to add your user to this groups
 sudo usermod -aG seat,video,audio,input myuser
 ```
 
-Next start the services
-```sh
-sudo dinitctl enable seatd
-sudo dinitctl start seatd
-```
 ```sh
 sudo dinitctl enable dbus
 sudo dinitctl start dbus
