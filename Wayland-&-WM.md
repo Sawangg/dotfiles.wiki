@@ -9,6 +9,8 @@ Firstly, you need to add your current user to those groups
 sudo usermod -aG seat,video,audio,input myuser
 ```
 
+You can check you groups using the `groups` command.
+
 Next enable the services
 ```sh
 sudo dinitctl enable seatd
