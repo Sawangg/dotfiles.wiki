@@ -7,6 +7,8 @@ Yay is an AUR Helper that will install packages from the Arch AUR. Clone the rep
 git clone https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
+cd ..
+sudo rm -r yay
 ```
 
 Now we should be able to use the yay command
