@@ -40,7 +40,7 @@ Exit your current session and log back in. You can now use dinitctl list as a no
 
 ## Dbus as a user
 
-Because we're not using elogind, we don't have proper dbus support. We're going to create our own user dbus service to be able to start a graphical interface.
+Because we're not using elogind, we don't have proper user dbus support. We're going to create our own user dbus service to be able to start a graphical interface.
 First create a file called `dbus.user` in `~/.config/dinit.d/`
 Since we want it to be started after the user logins, we're going to create a symlink like this
 ```sh
