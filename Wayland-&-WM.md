@@ -103,9 +103,9 @@ git clone https://codeberg.org/dwl/dwl.git
 
 ## Terminal emulator
 
-We're going to use the Kitty terminal emulator. It is a fast emulator accelerated by your GPU.
+We're going to use the Alacritty terminal emulator. It is a fast emulator accelerated by your GPU.
 ```sh
-sudo pacman -S kitty
+yay -S alacritty-git
 ```
 
 # Screen resolution
