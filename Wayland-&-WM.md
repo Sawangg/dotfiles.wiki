@@ -40,7 +40,43 @@ Exit your current session and log back in. You can now use dinitctl list as a no
 
 ## Dbus as a user
 
-We're going to create our user dbus service to be able to start a graphical interface.
+Because we're not using elogind, we don't have proper dbus support. We're going to create our own user dbus service to be able to start a graphical interface.
+First create a file called `dbus.user` in `~/.config/dinit.d/`
+Since we want it to be started after the user logins, we're going to create a symlink like this
+```sh
+ln -s ~/.config/dinit.d/dbus.user ~/.config/dinit.d/boot.d/
+```
+
+Next paste this code in your `dbus-user` file
+```
+type = process
+load-options = sub-vars
+logfile = $HOME/.local/share/dinit/dbus.log
+command = /etc/dinit.d/user/scripts/dbus-session --print-address 3
+smooth-recovery = true
+ready-notification = pipefd:3
+```
+
+Create the log folder
+```sh
+mkdir -p ~/.local/share/dinit
+```
+
+Finally create a script called `dbus-session` located at `/etc/dinit.d/user/scripts/` with this content
+```
+#!/bin/sh
+
+export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/`id -u`/bus"
+dinitctl setenv DBUS_SESSION_BUS_ADDRESS || :
+exec dbus-daemon --session --address="$DBUS_SESSION_BUS_ADDRESS" "$@"
+```
+
+Don't forget to make it executable
+```sh
+chmod +x dbus-session
+```
+
+You can now exit the session and relogin. If you execute `dinitctl list` you should see your newly created service running.
 
 # Install Wayland
 
