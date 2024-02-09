@@ -13,3 +13,10 @@ sudo rm -r yay
 
 Now we should be able to use the yay command
 
+## List packages
+
+If you want to list all the packages not installed by the main repositories, you can use this command
+```sh
+sudo pacman -Qm
+```
+
