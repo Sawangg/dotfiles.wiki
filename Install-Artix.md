@@ -164,10 +164,10 @@ basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpi
 
 And finally we're going to install additional packages
 ```sh
-basestrap -i /mnt sudo vim git amd-ucode nvidia-open-dkms neofetch
+basestrap -i /mnt sudo vim git amd-ucode xf86-video-nouveau neofetch
 ```
 
-Feel free to replace the amd-ucode & nvidia packages with the necessary drivers for your CPU & GPU.
+Feel free to replace the amd-ucode & nouveau drivers (nvidia drivers) with the necessary drivers for your CPU & GPU.
 
 ## Fstab
 
