@@ -91,12 +91,7 @@ sudo pacman -S wlroots wayland-protocols
 
 Some applications need a portal to work
 ```sh
-sudo pacman -S xdg-desktop-portal xdg-desktop-portal-wlr
-```
-
-Others need QT5
-```sh
-sudo pacman -S qt5-wayland
+sudo pacman -S xdg-desktop-portal xdg-desktop-portal-gtk
 ```
 
 # DWL
@@ -115,10 +110,21 @@ sudo pacman -S kitty
 
 ## Screen resolution
 
+You'll need to have the AUR setup. Install the package using the following
+
 ```sh
-sudo pacman -S kanshi
+yay -S wlr-randr
 ```
 
+Once it's installed, you can run the command
+```sh
+wlr-randr
+```
+
+To see all the info about your monitor. For example you can change the scale of your display to be 150%
+```sh
+wlr-randr --output myoutput --scale 1
+```
 
 ## Create a startw script
 
