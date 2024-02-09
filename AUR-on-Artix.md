@@ -20,3 +20,10 @@ If you want to list all the packages not installed by the main repositories, you
 sudo pacman -Qm
 ```
 
+## Clean unnecessary packages
+
+You can clean unreferrenced packages using this command
+```sh
+sudo pacman -Rsn $(sudo pacman -Qdtq)
+```
+
