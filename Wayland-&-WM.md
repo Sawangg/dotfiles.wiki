@@ -123,7 +123,7 @@ wlr-randr
 
 To see all the info about your monitor. For example you can change the scale of your display to be 150%
 ```sh
-wlr-randr --output myoutput --scale 1
+wlr-randr --output myoutput --scale 1.5
 ```
 
 ## Create a startw script
