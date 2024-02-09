@@ -47,7 +47,7 @@ Since we want it to be started after the user logins, we're going to create a sy
 ln -s ~/.config/dinit.d/dbus.user ~/.config/dinit.d/boot.d/
 ```
 
-Next paste this code in your `dbus-user` file
+Next paste this code in your `dbus.user` file
 ```
 type = process
 load-options = sub-vars
