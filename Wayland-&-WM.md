@@ -124,6 +124,13 @@ sudo pacman -S kanshi
 
 Similarly to the startx Xorg command, we can create a startw script that will launch our wayland compositor
 Feel free to edit this script to change your keyboard layout and more.
+```
+#!/bin/sh
+
+export XKB_DEFAULT_LAYOUT=fr
+dwl
+```
+
 ```sh
 chmod +x startw
 sudo mv startw /usr/local/bin
