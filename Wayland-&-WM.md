@@ -108,7 +108,7 @@ We're going to use the Kitty terminal emulator. It is a fast emulator accelerate
 sudo pacman -S kitty
 ```
 
-## Screen resolution
+# Screen resolution
 
 You'll need to have the AUR setup. Install the package using the following
 
