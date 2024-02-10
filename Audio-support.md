@@ -1,4 +1,4 @@
-In this section we're going to add audio to our system. Once again we're not going the easy route. For this to work properly, you must setup dinit user services first.
+In this section we're going to add audio to our system. Once again we're not going the easy route since we didn't install pulseaudio. For this to work properly, you must setup dinit user services first.
 
 # Packages
 
@@ -50,6 +50,12 @@ ln -s ~/.config/dinit.d/pipewire-pulse.user ~/.config/dinit.d/boot.d
 ln -s ~/.config/dinit.d/wireplumber.user ~/.config/dinit.d/boot.d
 ```
 
+Exit your session and login. You should see all the services running using `dinitctl list`
+
+# Keyboard mapping
+
+Using , we're able to bind the Volume Up and Volume Down key to adjust the audio of our default sink.
+
 # Usefull commands
 
 You can check all your sources and more using
@@ -57,5 +63,14 @@ You can check all your sources and more using
 wpctl status
 ```
 
-To turn your volume up or down, you can use this command
-``````
+You'll maybe want to change your default sink (input), you can do so using
+```sh
+wpctl set-default ID
+```
+
+To get your current volume, run
+```sh
+wpctl get-volume @DEFAULT_AUDIO_SINK@
+```
+
+More info here: [https://wiki.archlinux.org/title/WirePlumber](https://wiki.archlinux.org/title/WirePlumber)
