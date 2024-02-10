@@ -6,7 +6,7 @@ You've managed to install a secure OS but now you'd like to get a graphical inte
 
 Firstly, you need to add your current user to those groups
 ```sh
-sudo usermod -aG seat,video,audio,input myuser
+sudo usermod -aG seat,video,audio,input $(whoami)
 ```
 
 You can check you groups using the `groups` command.
