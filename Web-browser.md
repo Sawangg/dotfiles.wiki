@@ -4,7 +4,6 @@ We're going to install our web browser with privacy in mind. We are going to set
 
 Firefox is going to be our default browser. We're going to use a custom user.js to have better privacy.
 First install it
-
 ```sh
 sudo pacman -S firefox
 ```
@@ -15,8 +14,11 @@ For web development, having a chromium based browser to test your website is nec
 
 # Tor
 
-At this point Tor doesn't need any introduction. 
-
+At this point Tor doesn't need any introduction and conveniently doesn't require any particular configuration to work out of the box. 
 ```sh
 sudo pacman -S torbrowser
 ```
+
+# Check your browser privacy
+
+You can use this website to check for your browser spoofing [https://www.deviceinfo.me/](https://www.deviceinfo.me/)
