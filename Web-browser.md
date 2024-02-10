@@ -16,7 +16,7 @@ For web development, having a chromium based browser to test your website is nec
 
 At this point Tor doesn't need any introduction and conveniently doesn't require any particular configuration to work out of the box. 
 ```sh
-sudo pacman -S torbrowser
+sudo pacman -S tor-browser
 ```
 
 # Extensions
