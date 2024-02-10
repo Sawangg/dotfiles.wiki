@@ -132,6 +132,10 @@ Add the next command to your starting script
 swaybg -i /path/to/image
 ```
 
+# Keyboard binding
+
+We're going to want global macros, something easy to do with X11 but not with Wayland. Thankfully, we can use 
+
 ## Create a startw script
 
 Similarly to the startx Xorg command, we can create a startw script that will launch our wayland compositor
