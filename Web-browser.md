@@ -19,6 +19,16 @@ At this point Tor doesn't need any introduction and conveniently doesn't require
 sudo pacman -S torbrowser
 ```
 
+# Extensions
+
+Here is a list of must have extensions
+- uBlock ([Firefox](https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/), [Chromium](https://chromewebstore.google.com/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm))
+- User Agent Manager ([Firefox](https://addons.mozilla.org/en-US/firefox/addon/user-agent-string-switcher/), [Chromium](https://chromewebstore.google.com/detail/user-agent-switcher-and-m/bhchdcejhohfmigjafbampogmaanbfkg))  
+    _Needs to be disabled to install extensions_
+- ClearURLs ([Firefox](https://addons.mozilla.org/en-US/firefox/addon/clearurls/), [Chromium](https://chrome.google.com/webstore/detail/clearurls/lckanjgmijmafbedllaakclkaicjfmnk/))
+
+
+
 # Check your browser privacy
 
 You can use this website to check for your browser spoofing [https://www.deviceinfo.me/](https://www.deviceinfo.me/)
