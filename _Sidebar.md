@@ -1,10 +1,21 @@
-# System Install
+# Base Install
 
-[Install Artix](https://github.com/Sawangg/dotfiles/wiki/Install-Artix)  
+[Artix](https://github.com/Sawangg/dotfiles/wiki/Install-Artix)  
 [Enhance security](https://github.com/Sawangg/dotfiles/wiki/Enhance-security)  
-[AUR](https://github.com/Sawangg/dotfiles/wiki/AUR-on-Artix)  
-[Debug Live](https://github.com/Sawangg/dotfiles/wiki/Debug-after-install)  
+[Graphics](https://github.com/Sawangg/dotfiles/wiki/Graphics-support)  
+[Audio Support](https://github.com/Sawangg/dotfiles/wiki/Audio-support)  
 
-# System Visuals
+[AUR](https://github.com/Sawangg/dotfiles/wiki/AUR-on-Artix)  
+
+
+# Visuals
 
 [Wayland](https://github.com/Sawangg/dotfiles/wiki/Wayland-&-WM)
+
+## Applications
+
+[QEMU](https://github.com/Sawangg/dotfiles/wiki/QEMU)
+
+# Others
+
+[Debug Live](https://github.com/Sawangg/dotfiles/wiki/Debug-after-install)  
