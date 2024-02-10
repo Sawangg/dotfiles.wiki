@@ -1,4 +1,4 @@
-In this section we're going to add audio to our system. Once again we're not going the easy route.
+In this section we're going to add audio to our system. Once again we're not going the easy route. For this to work properly, you must setup dinit user services first.
 
 # Packages
 
