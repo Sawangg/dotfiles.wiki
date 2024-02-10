@@ -138,7 +138,7 @@ We're going to want global macros, something easy to do with X11 but not with Wa
 
 # Taskmanager
 
-A well known package called `htop` can be installed to view our task, CPU, memory usage and more
+A well known package called `htop` can be installed to view our tasks, CPU, memory usage and more
 ```sh
 sudo pacman -S htop
 htop
