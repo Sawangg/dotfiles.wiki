@@ -136,6 +136,14 @@ swaybg -i /path/to/image
 
 We're going to want global macros, something easy to do with X11 but not with Wayland. Thankfully, we can use 
 
+# Taskmanager
+
+A well known package called `htop` can be installed to view our task, CPU, memory usage and more
+```sh
+sudo pacman -S htop
+htop
+```
+
 ## Create a startw script
 
 Similarly to the startx Xorg command, we can create a startw script that will launch our wayland compositor
