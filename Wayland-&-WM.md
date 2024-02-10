@@ -87,13 +87,6 @@ Install all the packages
 sudo pacman -S wlroots wayland-protocols
 ```
 
-## Dependencies
-
-Some applications need a portal to work
-```sh
-sudo pacman -S xdg-desktop-portal xdg-desktop-portal-gtk
-```
-
 # DWL
 
 DWL is a fork for Wayland of the suckless DWM software.
