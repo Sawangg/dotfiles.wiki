@@ -27,9 +27,16 @@ You can clean unreferrenced packages using this command
 sudo pacman -Rsn $(sudo pacman -Qdtq)
 ```
 
-## Update databases
+## Update repositories
 
 Sometimes, you can get errors when downloading packages. Update the repositories like so
 ```sh
 sudo pacman  -Syyu
+```
+
+## Update your packages
+
+To update every package installed on your machine run
+```sh
+sudo pacman -Syu
 ```
