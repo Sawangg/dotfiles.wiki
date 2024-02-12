@@ -1,15 +1,23 @@
+# First steps
+
+Download the ISO image on the official [Artix Linux website](https://artixlinux.org/download.php). We will choose the `artix-base-dinit-x86_64.iso` version.
+
 # Create a bootable USB
 
 First download the latest iso on the artix website. Use a tool like dd on Linux or rufus on Windows to flash the usb.
 
+Here is the command to flash the USB on Linux
 ```sh
-dd bs=4M if=path/to/artixlinux-version-x86_64.iso of=/dev/my-flash-drive conv=fsync oflag=direct status=progress
+sudo dd bs=4M if=path/to/artixlinux-version-x86_64.iso of=/dev/my-flash-drive conv=fsync oflag=direct status=progress
 ```
 
-Plug the USB in your PC, press the boot menu choice key or change the bootable order in your BIOS and boot onto the USB.
+Once the USB is flashed, plug the USB in your PC when it's shutdown, press the boot menu choice key or change the bootable order in your BIOS and boot onto the USB.
 
-You might need to edit the GRUB boot options depending on your hardware. Press e on the Stick/HDD option of the menu and add ‘nomodeset’ at the end of the line that starts with linux. Press f10 to boot.
-You should now have access to the root terminal of your live Artix Linux.
+You might need to edit the GRUB boot options depending on your hardware or else you'll get a black screen once you loaded the live OS. Press e on the Stick/HDD option of the menu and add ‘nomodeset’ at the end of the line that starts with linux. 
+```
+linux ... nodemoset
+```
+Press f10 to boot. You should now have access to the root terminal of your live Artix Linux.
 
 ## Login
 
@@ -35,11 +43,11 @@ List your partitions and disks:
 lsblk
 ```
 
-Wipe the data: 
+Wipe the data **⚠️ THIS WILL DELETE ALL THE DATA ON THE SELECTED DISK⚠️** 
 ```sh
 dd bs=4096 if=/dev/urandom iflag=nocache of=/dev/your-disk oflag=direct status=progress || true
 ```
-WAIT for the process to finish and run
+**WAIT** for the process to finish and run
 ```sh
 sync
 ```
