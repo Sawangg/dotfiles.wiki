@@ -1,4 +1,4 @@
-Welcome!  
+## Welcome!  
 
 In this wiki you’ll see how to setup a full disk encryption artix linux with dinit on your machine as well as rice the distro to be **secure**, usefull and **pretty**. It will contain detailed informations to guide you through the install process and more. For this guilde you will need
 - A USB stick with 1GB in storage
