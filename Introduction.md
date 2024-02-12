@@ -6,3 +6,5 @@ In this wiki you’ll see how to setup a full disk encryption artix linux with d
 - An internet connection  
 
 This wiki was designed so it requires minium effort and knowledge using Linux but you'll need the basics (such as exiting vim).
+
+Go to [this section](https://github.com/Sawangg/dotfiles/wiki/Install-Artix) to start!
