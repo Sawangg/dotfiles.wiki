@@ -413,6 +413,6 @@ vim /etc/resolv.conf
 chattr +i /etc/resolv.conf
 ```
 
-You're DONE !! Congratulation, you're well on your way to have a secure system. See the next page of the wiki to upgrade the security of your newly installed system.
+You're DONE !! Congratulation, you're well on your way to have a secure system. See the [next page](https://github.com/Sawangg/dotfiles/wiki/Enhance-security) of the wiki to upgrade the security of your newly installed system.
 
 
