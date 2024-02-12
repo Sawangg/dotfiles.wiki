@@ -1,10 +1,26 @@
 # First steps
 
-Download the ISO image on the official [Artix Linux website](https://artixlinux.org/download.php). We will choose the `artix-base-dinit-x86_64.iso` version.
+Download the ISO image on the official [Artix Linux website](https://artixlinux.org/download.php). We will choose the `artix-base-dinit-x86_64.iso` version. The partitions for our machine will be like so
+```
+System: UEFI & GPT
++----------------------+----------------------+----------------------+----------------------+
+| EFI system partition | Logical volume 1     | Logical volume 2     | Logical volume 3     |
+|                      |                      |                      |                      |
+| /efi                 | /                    | [SWAP]               | /home                |
+|                      |                      |                      |                      |
+|                      | /dev/alpha/volRoot   | /dev/alpha/volSwap   | /dev/alpha/volUser   |
+| /dev/your-disk-1     |----------------------+----------------------+----------------------+
+| unencrypted          | /dev/your-disk-2 encrypted using LVM on LUKS1                      |
++----------------------+--------------------------------------------------------------------+
+```
+
+This approch is using LVM on LUKS to encrypt our entire system. We will also later on protect our `boot/efi` partition using the secure bios. This will provide maximum security for our data.
+
+During this guide, I will reference the disk as either `/dev/your-disk` or a variant of this to indicate a specific partition. You will be able to see if your disk is `/dev/sda` for a hard drive or `/dev/nvme0n1` for an M.2 SSD or any other in the section about wiping your disk.
 
 # Create a bootable USB
 
-First download the latest iso on the artix website. Use a tool like dd on Linux or rufus on Windows to flash the usb.
+Locate the ISO you downloaded on your machine and use a tool like dd on Linux or Rufus on Windows to flash the usb.
 
 Here is the command to flash the USB on Linux
 ```sh
@@ -31,7 +47,7 @@ password: artix
 
 Change your keyboard mapping if you didn't change the keytable in the GRUB options.
 ```sh
-loadkeys <keymap>
+loadkeys <keymap> # Ex: loadkeys fr # For azerty layout
 ```
 
 # Wipe your disk
