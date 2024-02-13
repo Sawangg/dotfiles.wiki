@@ -1,6 +1,7 @@
+# AUR
 Artix is capable of using Arch Linux's AUR. We're going to setup yay to use it. Keep in mind that we're using Artix linux and NOT Arch Linux. It means that some packages that have systemd dependencies will not work on our system.
 
-# Yay
+## Yay
 
 Yay is an AUR Helper that will install packages from the Arch AUR. Clone the repository and build it.
 ```sh
