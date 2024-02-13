@@ -12,7 +12,7 @@ Add at the bottom
 Server = https://universe.artixlinux.org/$arch
 ```
 
-Install
+Install and be careful to choose the correct vulkan driver.
 ```
 sudo pacman -Syu steam
 ```
