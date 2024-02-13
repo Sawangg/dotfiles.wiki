@@ -1,6 +1,6 @@
 # Base Install
 
-[Introduction](https://github.com/Sawangg/dotfiles/wiki/Introduction)  
+[Introduction](https://github.com/Sawangg/dotfiles/wiki/Home)  
 [Installation](https://github.com/Sawangg/dotfiles/wiki/Install-Artix)  
 [Enhance security](https://github.com/Sawangg/dotfiles/wiki/Enhance-security)  
 [Graphics](https://github.com/Sawangg/dotfiles/wiki/Graphics-support)  
