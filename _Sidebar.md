@@ -12,6 +12,9 @@
 
 ## Applications
 
+[Web browser](https://github.com/Sawangg/dotfiles/wiki/Web-browser)
+[Neovim](https://github.com/Sawangg/dotfiles/wiki/Neovim)
+[Docker](https://github.com/Sawangg/dotfiles/wiki/Docker)
 [QEMU](https://github.com/Sawangg/dotfiles/wiki/QEMU)
 
 # Others
