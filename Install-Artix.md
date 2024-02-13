@@ -361,7 +361,7 @@ Check the output of the command to see if it used our linux-hardened image we cr
 
 If you're using something other than the default US keyboard, you're going have to generate a keymap for GRUB to use.
 
-First, you're going to need to setup the AUR repositories. Check [this page](https://github.com/Sawangg/dotfiles/wiki/AUR-on-Artix) of the wiki.
+First, you're going to need to setup the AUR repositories. Check [this page](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages#aur) of the wiki.
 Next, we're going to add this package
 ```sh
 yay -S ckbcomp
