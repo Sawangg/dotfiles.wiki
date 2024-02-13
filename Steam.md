@@ -1,18 +1,21 @@
 # Install
+You need to follow [this](https://github.com/Sawangg/dotfiles/wiki/AUR-on-Artix#add-additional-repositories) to add the correct repository before installing.  
 
-Go to `/etc/pacman.d/mirrorlist` and uncomment
+Next you'll need to enable 32 bits repositories (thanks Valve...)
+Go to `/etc/pacman.conf` and uncomment
 ```
 #[lib32]
 #Include = /etc/pacman.d/mirrorlist
-```
-
-Add at the bottom
-```
-[universe]
-Server = https://universe.artixlinux.org/$arch
 ```
 
 Install and be careful to choose the correct vulkan driver.
 ```
 sudo pacman -Syu steam
 ```
+
+Once you're done go back and comment the `lib32` support.
+
+# Run
+
+The steam client is only working with X11 currently so you need `xorg-xwayland` to launch it.
+
