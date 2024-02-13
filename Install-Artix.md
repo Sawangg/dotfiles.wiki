@@ -297,6 +297,7 @@ And go to line 108 and uncomment this line
 
 ```sh
 pacman -S cryptsetup lvm2 lvm2-dinit
+dinitctl enable lvm2
 ```
 
 ```sh
