@@ -18,10 +18,10 @@ yay -S ungoogled-chromium
 # Extensions
 
 Here is a list of must have extensions on all the different browsers.
-- uBlock ([Firefox](https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/), [Chromium](https://chromewebstore.google.com/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm))
-- User Agent Manager ([Firefox](https://addons.mozilla.org/en-US/firefox/addon/user-agent-string-switcher/), [Chromium](https://chromewebstore.google.com/detail/user-agent-switcher-and-m/bhchdcejhohfmigjafbampogmaanbfkg))  
+- uBlock ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/), [Chromium](https://chromewebstore.google.com/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm))
+- User Agent Manager ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/user-agent-string-switcher/), [Chromium](https://chromewebstore.google.com/detail/user-agent-switcher-and-m/bhchdcejhohfmigjafbampogmaanbfkg))  
     _Needs to be disabled to install extensions_
-- ClearURLs ([Firefox](https://addons.mozilla.org/en-US/firefox/addon/clearurls/), [Chromium](https://chrome.google.com/webstore/detail/clearurls/lckanjgmijmafbedllaakclkaicjfmnk/))
+- ClearURLs ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/clearurls/), [Chromium](https://chrome.google.com/webstore/detail/clearurls/lckanjgmijmafbedllaakclkaicjfmnk/))
 
 # Check your browser privacy
 
