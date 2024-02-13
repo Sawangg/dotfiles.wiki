@@ -13,28 +13,37 @@ sudo rm -r yay
 
 Now we should be able to use the yay command
 
-## List installed packages
+# Add additional repositories
+
+This is an example for adding the universe repository from Arch Linux.  
+Go to `/etc/pacman.conf` and add at the bottom
+```
+[universe]
+Server = https://universe.artixlinux.org/$arch
+```
+
+# List installed packages
 
 If you want to list all the packages not installed by the main repositories, you can use this command
 ```sh
 sudo pacman -Qm
 ```
 
-## Clean unnecessary packages
+# Clean unnecessary packages
 
 You can clean unreferrenced packages using this command
 ```sh
 sudo pacman -Rsn $(sudo pacman -Qdtq)
 ```
 
-## Update repositories
+# Update repositories
 
 Sometimes, you can get errors when downloading packages. Update the repositories like so
 ```sh
 sudo pacman  -Syyu
 ```
 
-## Update your packages
+# Update your packages
 
 To update every package installed on your machine run
 ```sh
