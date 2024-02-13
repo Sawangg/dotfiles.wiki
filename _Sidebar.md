@@ -5,9 +5,7 @@
 [Enhance security](https://github.com/Sawangg/dotfiles/wiki/Enhance-security)  
 [Graphics](https://github.com/Sawangg/dotfiles/wiki/Graphics-support)  
 [Audio Support](https://github.com/Sawangg/dotfiles/wiki/Audio-support)  
-
-[AUR](https://github.com/Sawangg/dotfiles/wiki/AUR-on-Artix)  
-
+[Manage your packages](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages)  
 
 # Visuals
 
