@@ -1,4 +1,4 @@
-# Steam
+# Install
 
 Go to `/etc/pacman.d/mirrorlist` and uncomment
 ```
