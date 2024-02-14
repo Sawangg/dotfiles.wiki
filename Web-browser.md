@@ -1,4 +1,4 @@
-We're going to install our web browser with privacy in mind. We are going to setup 3 browsers depending on what we want to do.
+We're going to install our web browser with privacy in mind. We are going to setup 2 browsers depending on what we want to do.
 
 # Tor
 
