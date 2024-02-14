@@ -15,6 +15,22 @@ You can install it after you've followed [this](https://github.com/Sawangg/dotfi
 yay -S ungoogled-chromium
 ```
 
+Start it using this command
+```sh
+chromium --ozone-platform=wayland --disable-gpu
+```
+
+## Enable extensions support
+
+To enable the use of extensions you first need to start the browser and change the flag `chrome://flags/#extension-mime-request-handling` to `Always prompt for install`
+
+Then install this package
+```sh
+yay -S chromium-extension-web-store 
+```
+
+You can now freely add extensions using the web store.
+
 # Extensions
 
 Here is a list of must have extensions on all the different browsers.
