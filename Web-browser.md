@@ -31,7 +31,7 @@ yay -S chromium-extension-web-store
 
 You can now freely add extensions using the web store.
 
-# Extensions
+# Must have extensions
 
 Here is a list of must have extensions on all the different browsers.
 - uBlock ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/), [Chromium](https://chromewebstore.google.com/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm))
