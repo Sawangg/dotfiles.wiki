@@ -16,12 +16,32 @@ Now we should be able to use the yay command
 
 # Add additional repositories
 
-This is an example for adding the universe repository from Arch Linux.  
+This is an example for adding the universe repository from Artix Linux.  
 Go to `/etc/pacman.conf` and add at the bottom
 ```
 [universe]
 Server = https://universe.artixlinux.org/$arch
 ```
+
+### Arch repositories
+
+Artix Linux supports the use of the Arch Linux repositories. To add them append your `/etc/pacman.conf` and add whatever Arch Linux repository you want, for example the `extra` repository
+```
+[extra]
+Include = /etc/pacman.d/mirrorlist-arch
+```
+ 
+Then add this package to enable support and update your databases
+```sh
+sudo pacman -Syu artix-archlinux-support
+```
+
+Finally update your pacman keys
+```sh
+sudo pacman-key --populate archlinux
+```
+
+You can now install packages from the `extra` Arch repository.
 
 # List installed packages
 
