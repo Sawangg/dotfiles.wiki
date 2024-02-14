@@ -1,4 +1,4 @@
-You've managed to install a secure OS but now you'd like to get a graphical interface. Look no further than this guide that will help you install Wayland on Artix and install the DWL Window Manager.
+You've managed to install a secure OS but now you'd like to get a graphical interface. This page will add the display server protocol called Wayland to your machine. We're choosing Wayland because it is future proof and more secure than it's predecessor Xorg with X11.
 
 # Setup your user environment
 
@@ -80,82 +80,7 @@ You can now exit the session and relogin. If you execute `dinitctl list` you sho
 
 # Install Wayland
 
-Wayland is the successor of Xorg that we're not going to use in our case since it's security is subpar. 
-
 Install all the packages
 ```sh
 sudo pacman -S wlroots wayland-protocols
-```
-
-# DWL
-
-DWL is a fork for Wayland of the suckless DWM software.
-```sh
-git clone https://codeberg.org/dwl/dwl.git
-```
-
-# Terminal emulator
-
-We're going to use the Alacritty terminal emulator. It is a fast emulator accelerated by your GPU.
-```sh
-yay -S alacritty-git
-```
-
-# Screen resolution
-
-You'll need to have the AUR setup. Install the package using the following
-
-```sh
-yay -S wlr-randr
-```
-
-Once it's installed, you can run the command
-```sh
-wlr-randr
-```
-
-To see all the info about your monitor. For example you can change the scale of your display to be 150%
-```sh
-wlr-randr --output myoutput --scale 1.5
-```
-
-# Wallpaper
-
-We're going to use the package `swaybg` for our wallpaper
-```sh
-sudo pacman -S swaybg
-```
-
-Add the next command to your starting script
-
-```sh
-swaybg -i /path/to/image
-```
-
-# Keyboard binding
-
-We're going to want global macros, something easy to do with X11 but not with Wayland. Thankfully, we can use 
-
-# Taskmanager
-
-A well known package called `htop` can be installed to view our tasks, CPU, memory usage and more
-```sh
-sudo pacman -S htop
-htop
-```
-
-## Create a startw script
-
-Similarly to the startx Xorg command, we can create a startw script that will launch our wayland compositor
-Feel free to edit this script to change your keyboard layout and more.
-```
-#!/bin/sh
-
-export XKB_DEFAULT_LAYOUT=fr
-dwl
-```
-
-```sh
-chmod +x startw
-sudo mv startw /usr/local/bin
 ```
