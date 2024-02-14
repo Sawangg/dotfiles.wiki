@@ -11,10 +11,9 @@ sudo usermod -aG seat,video,audio,input $(whoami)
 
 You can check you groups using the `groups` command.
 
-Next enable the service
+Next enable the service and start it if necessary
 ```sh
 sudo dinitctl enable seatd
-sudo dinitctl start seatd
 ```
 
 ## Dinit user services
@@ -30,10 +29,9 @@ session    optional    pam_turnstile.so
 -session    optional    pam_elogind.so
 ```
 
-Next enable the service **AS ROOT**
+Next enable the service **AS ROOT** and start it if necessary
 ```sh
 sudo dinitctl enable turnstiled
-sudo dinitctl start turnstiled
 ```
 
 Exit your current session and log back in. You can now use `dinitctl list` as a non-root user. If you want to add your user services, place them in this folder `~/.config/dinit.d/`
