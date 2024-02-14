@@ -7,7 +7,7 @@ We're going to install 3 packages
 sudo pacman -S pipewire pipewire-pulse wireplumber
 ```
 
-Once installed, let's create our 3 user services with dinit
+Once installed, let's create our 3 user services with dinit. If you haven't setup dinit user services yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/Wayland#dinit-user-services)
 
 # Services
 
