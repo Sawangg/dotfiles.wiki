@@ -8,7 +8,8 @@
 
 # Visuals
 
-[Wayland](https://github.com/Sawangg/dotfiles/wiki/Wayland-&-WM)
+[Wayland](https://github.com/Sawangg/dotfiles/wiki/Wayland)
+[Window Manager](https://github.com/Sawangg/dotfiles/wiki/Window-Manager)
 
 ## Applications
 
