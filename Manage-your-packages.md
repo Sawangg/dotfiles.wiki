@@ -25,11 +25,12 @@ Server = https://universe.artixlinux.org/$arch
 
 ### Arch repositories
 
-Artix Linux supports the use of the Arch Linux repositories. To add them append your `/etc/pacman.conf` and add whatever Arch Linux repository you want, for example the `extra` repository
+Artix Linux supports the use of the Arch Linux repositories. To add them append your `/etc/pacman.conf` and add whatever Arch Linux repository you want, for example the `extra` repository. 
 ```
 [extra]
 Include = /etc/pacman.d/mirrorlist-arch
 ```
+_If you want the community repository, all you have to do is change the `extra` to `community`._
  
 Then add this package to enable support and update your databases
 ```sh
