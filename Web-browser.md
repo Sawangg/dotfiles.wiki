@@ -39,6 +39,6 @@ Here is a list of must have extensions on all the different browsers.
 - ClearURLs ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/clearurls/), [Chromium](https://chrome.google.com/webstore/detail/clearurls/lckanjgmijmafbedllaakclkaicjfmnk/))
 - LocalCDN ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/localcdn-fork-of-decentraleyes/), [Chromium](https://chromewebstore.google.com/detail/localcdn/njdfdhgcmkocbgbhcioffdbicglldapd))
 
-# Check your browser privacy
+# Check your browser's privacy
 
 You can use this website to check for your browser spoofing [https://www.deviceinfo.me/](https://www.deviceinfo.me/)
