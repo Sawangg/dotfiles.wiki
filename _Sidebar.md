@@ -5,6 +5,7 @@
 [Enhance security](https://github.com/Sawangg/dotfiles/wiki/Enhance-security)  
 [Graphics](https://github.com/Sawangg/dotfiles/wiki/Graphics-support)  
 [Audio Support](https://github.com/Sawangg/dotfiles/wiki/Audio-support)  
+[Fonts](https://github.com/Sawangg/dotfiles/wiki/Fonts)  
 
 # Visuals
 
