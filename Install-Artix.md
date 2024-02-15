@@ -12,7 +12,10 @@ System: UEFI & GPT
 | /dev/your-disk-1     |----------------------+----------------------+----------------------+
 | unencrypted          | /dev/your-disk-2 encrypted using LVM on LUKS1                      |
 +----------------------+--------------------------------------------------------------------+
+|                              physical disk - /dev/your-disk                               |
++-------------------------------------------------------------------------------------------+
 ```
+_Use this schema as reference if you're lost with what disk or partitions I use in the commands_
 
 This approch is using LVM on LUKS to encrypt our entire system. We will also later on protect our `boot/efi` partition using the secure bios and an additional tool. This will provide maximum security for our data.
 
@@ -113,13 +116,13 @@ https://rumkin.com/tools/password/
 Next we're going to encrypt the disk using one of the stronger cipher proposed by the benchmark.
 
 ```sh
-cryptsetup --verbose --type luks1 --cipher serpent-xts-plain64 --key-size 512 --hash sha512 --iter-time 10000 --use-random --verify-passphrase luksFormat /dev/your-disk-lvm-partition
+cryptsetup --verbose --type luks1 --cipher serpent-xts-plain64 --key-size 512 --hash sha512 --iter-time 10000 --use-random --verify-passphrase luksFormat /dev/your-disk-2
 ```
 
 Then we mount using the device mapper. A possible reboot here can fix issues mounting the partition.
 
 ```sh
-cryptsetup luksOpen /dev/your-disk-lvm-partition alpha
+cryptsetup luksOpen /dev/your-disk-2 alpha
 ```
 
 # Logical & Physical volume
@@ -150,7 +153,7 @@ lvcreate --contiguous y --extents +100%FREE alpha --name volRoot
 We can format each partition to use the correct file system.
 
 ```sh
-mkfs.fat -n ESP -F 32 /dev/your-disk-UEFI-partition
+mkfs.fat -n ESP -F 32 /dev/your-disk-1
 mkswap -L SWAP /dev/alpha/volSwap
 mkfs.ext4 -L ROOT /dev/alpha/volRoot
 mkfs.ext4 -L HOME /dev/alpha/volUser
@@ -164,7 +167,7 @@ We can finally mount our newly created partitions
 swapon /dev/alpha/volSwap
 mount /dev/alpha/volRoot /mnt
 mkdir -p /mnt/boot/efi
-mount /dev/your-disk-UEFI-partition /mnt/boot/efi
+mount /dev/your-disk-1 /mnt/boot/efi
 mkdir /mnt/home
 mount /dev/alpha/volUser
 ```
@@ -323,7 +326,7 @@ chmod 000 /crypto_keyfile.bin
 Add the file to the `FILES` hook of `/etc/mkinitcpio.conf` and register your key.
 ```
 sed -i "s/FILES=(/FILES=(\/crypto_keyfile.bin/g" /etc/mkinitcpio.conf
-cryptsetup luksAddKey /dev/your-disk-lvm-partition /crypto_keyfile.bin
+cryptsetup luksAddKey /dev/your-disk-2 /crypto_keyfile.bin
 ```
 
 Compile the image and you're ready to go
@@ -342,7 +345,7 @@ pacman -S grub efibootmgr
 
 Run this command to add the correct configuration. Make sure you reference the correct lvm partition (it should be your second one)
 ```sh
-sed -i "s/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT=\"cryptdevice=UUID=`blkid -s UUID -o value /dev/your-disk-lvm-partition`:alpha loglevel=3 quiet resume=UUID=`blkid -s UUID -o value /dev/alpha/volSwap` net.iframes=0\"/" /etc/default/grub
+sed -i "s/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT=\"cryptdevice=UUID=`blkid -s UUID -o value /dev/your-disk-2`:alpha loglevel=3 quiet resume=UUID=`blkid -s UUID -o value /dev/alpha/volSwap` net.iframes=0\"/" /etc/default/grub
 ```
 
 Next open the file and check if the output of the previous command is correct
