@@ -62,7 +62,7 @@ List your partitions and disks:
 lsblk
 ```
 
-Wipe the data **⚠️ THIS WILL DELETE ALL THE DATA ON THE SELECTED DISK⚠️** 
+Wipe the data **⚠️ THIS WILL DELETE ALL THE DATA ON THE SELECTED DISK⚠️**. This can take a long time depending on the size of your disk and your CPU.
 ```sh
 dd bs=4096 if=/dev/urandom iflag=nocache of=/dev/your-disk oflag=direct status=progress || true
 ```
