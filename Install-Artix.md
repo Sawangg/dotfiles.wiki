@@ -314,7 +314,7 @@ Should become
 HOOKS=(base udev autodetect modconf kms keyboard keymap consolefont block encrypt lvm2 resume filesystems fsck)
 ```
 
-Next, we will create a key to decrypt our disk during boot by our bootloader. If we don't do that, we will be prompted for our encryption key twice. The default path for that key is `/crypto_keyfile.bin`. **BE CAREFUL** to never leak this key because it can fully decrypt your disk. We will generate it like this
+Next, we will create a key to decrypt our disk during boot by our bootloader. If we don't do that, we will be prompted for our encryption key twice instead of one directly on boot. The default path for that key is `/crypto_keyfile.bin`. **BE CAREFUL** to never leak this key because it can fully decrypt your disk. We will generate it like this
 ```sh
 dd if=/dev/random of=/crypto_keyfile.bin bs=512 count=8 iflag=fullblock
 chmod 000 /crypto_keyfile.bin
