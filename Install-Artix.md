@@ -318,11 +318,15 @@ Next, we will create a key to decrypt our disk during boot by our bootloader. If
 ```sh
 dd if=/dev/random of=/crypto_keyfile.bin bs=512 count=8 iflag=fullblock
 chmod 000 /crypto_keyfile.bin
+```
+
+Add the file to the `FILES` hook of `/etc/mkinitcpio.conf` and register your key.
+```
 sed -i "s/FILES=(/FILES=(\/crypto_keyfile.bin/g" /etc/mkinitcpio.conf
 cryptsetup luksAddKey /dev/your-disk-lvm-partition /crypto_keyfile.bin
 ```
 
-Compile the imamge and you're ready to go
+Compile the image and you're ready to go
 ```sh
 mkinitcpio -p linux-hardened
 ```
