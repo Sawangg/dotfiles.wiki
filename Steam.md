@@ -18,6 +18,9 @@ Once you're done go back and comment the `lib32` support.
 # Run
 
 The steam client is only working with X11 currently so you need `xorg-xwayland` to launch it.
+```sh
+Xwayland :1 | DISPLAY=:1 steam
+```
 
 You might need to enable user namespace
 ```
