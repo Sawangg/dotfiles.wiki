@@ -19,3 +19,7 @@ Once you're done go back and comment the `lib32` support.
 
 The steam client is only working with X11 currently so you need `xorg-xwayland` to launch it.
 
+You might need to enable user namespace
+```
+sudo kernel.unprivileged_userns_clone = 1
+```
