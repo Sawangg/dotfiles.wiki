@@ -5,7 +5,7 @@ In this wiki you’ll see how to setup a full disk encryption artix linux with d
 - The machine you want to install Artix linux. This wiki was created with a 1TB M2 SSD, AMD CPU and last generation Nvidia CPU in mind but can be used with any machine.
 - An internet connection  
 
-This wiki was designed so it requires minium effort and knowledge using Linux but you'll need the basics (such as exiting vim).  
+This wiki was designed so it requires minium effort but you'll need the basics (such as exiting vim).  
 Additionally, this guide was done using a french layout keyboard, thus you can skip or modify the sections regarding keyboard mapping.
 
 Go to [this section](https://github.com/Sawangg/dotfiles/wiki/Install-Artix) to start!
