@@ -13,3 +13,5 @@ Add this line to allow the command `reboot` and `poweroff` to be run without a p
 ```
 
 Save it and now you can test running `sudo poweroff` and your computer should turnoff without a need for a password, perfect for a kill switch.
+
+# Bind your kill switch
