@@ -73,12 +73,12 @@ More info here: [https://wiki.archlinux.org/title/WirePlumber](https://wiki.arch
 
 # Media support
 
-To be able to pause a media and more, we're going to install the `playerctl` package in the `extra` Arch Linux repository. If you don't have setup this repository yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages#arch-repositories)
+To be able to pause a media and more, we're going to install the `playerctl` package in the `extra` Arch Linux repository. If you don't have setup this repository yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages#arch-repositories).
 ```sh
 sudo pacman -S playerctl
 ```
 
-Now you're able to use the `playerctl` commands such the pause command to pause the audio currently playing
+Now you're able to use the `playerctl` commands such the pause command to pause the audio currently playing.
 ```sh
 playerctl pause
 ```
