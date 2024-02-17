@@ -84,7 +84,7 @@ You can now test pinging something with ipv6. It should fail!
 ```sh
 ping -6 wiki.archlinux.org
 ```
-# MAC address randomization
+# MAC address & Host randomization
 
 TODO
 
