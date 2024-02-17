@@ -6,5 +6,6 @@ Nerd fonts are fonts patched with icons and all kind of crazy. We can easily add
 Here is a [list](https://archlinux.org/groups/x86_64/nerd-fonts/) of all the fonts we can install. For example `ttf-dejavu-nerd`
 ```sh
 sudo pacman -S ttf-dejavu-nerd
+fc-cache
 ```
 
