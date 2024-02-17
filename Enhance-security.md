@@ -91,3 +91,4 @@ TODO
 # DNS traffic encryption
 
 TODO DNSCrypt
+https://dnsleaktest.com/
