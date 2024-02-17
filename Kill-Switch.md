@@ -2,7 +2,7 @@ A kill switch is a way to quickly turn off your computer or encrypt your compute
 
 # Create a simple poweroff
 
-First we will all our user to be able to execute the poweroff command without requiring to tap their password. Add the following line under `%sudo`
+First we will all our user to be able to execute the poweroff command without requiring to tap their password. Add the following line under `%sudo` in `visudo`
 ```
 myuser ALL=(ALL) NOPASSWD: /sbin/poweroff
 ```
