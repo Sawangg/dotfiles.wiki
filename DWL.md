@@ -1,6 +1,4 @@
-# DWL
-
-DWL is a fork for Wayland of the suckless DWM software.
+DWL is a fork for Wayland of the suckless DWM software. It was my previous Wayland compositor and is much more simple that Hyprland.
 ```sh
 git clone https://codeberg.org/dwl/dwl.git
 ```
@@ -13,7 +11,6 @@ sudo pacman -S swaybg
 ```
 
 Add the next command to your starting script
-
 ```sh
 swaybg -i /path/to/image
 ```
