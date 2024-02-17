@@ -34,3 +34,7 @@ A well known package called `htop` can be installed to view our tasks, CPU, memo
 sudo pacman -S htop
 htop
 ```
+
+## Pause any process
+
+https://github.com/Zerodya/hyprfreeze
