@@ -69,7 +69,7 @@ To get your current volume, run
 wpctl get-volume @DEFAULT_AUDIO_SINK@
 ```
 
-More info here: [https://wiki.archlinux.org/title/WirePlumber](https://wiki.archlinux.org/title/WirePlumber)
+More info here: [https://wiki.archlinux.org/title/WirePlumber](https://wiki.archlinux.org/title/WirePlumber).
 
 # Media support
 
