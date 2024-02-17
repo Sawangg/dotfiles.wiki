@@ -62,11 +62,11 @@ Feel free to edit this script to change your keyboard layout and more.
 ```
 #!/bin/sh
 
-export XKB_DEFAULT_LAYOUT=fr
-dwl
+dwl -s '/home/$USER/init-dwl'
 ```
 
 ```sh
 chmod +x startw
 sudo mv startw /usr/local/bin
+startw
 ```
