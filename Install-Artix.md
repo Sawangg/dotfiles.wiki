@@ -144,7 +144,7 @@ Next we can create the 3 partitions needed: swap user and root
 
 ```sh
 lvcreate --contiguous y --size 16G alpha --name volSwap
-lvcreate --contiguous y --size 200G alpha --name volUser
+lvcreate --contiguous y --size 400G alpha --name volUser
 lvcreate --contiguous y --extents +100%FREE alpha --name volRoot
 ```
 
