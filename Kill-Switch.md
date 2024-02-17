@@ -1,8 +1,8 @@
 A kill switch is a way to quickly turn off your computer or encrypt your computer so it's protected against intruders.
 
-# Create a simple poweroff
+# Run commands without the sudo password
 
-First we will all our user to be able to execute the poweroff command without requiring to tap their password. We will create a file called `shutdown` and open it with `visudo`
+First we will want all of our wheel users to be able to execute the poweroff command without requiring to tap a password. We will create a file called `shutdown` in `sudoers.d` and open it with `visudo`
 ```
 sudo EDITOR=vim visudo -f /etc/sudoers.d/shutdown
 ```
