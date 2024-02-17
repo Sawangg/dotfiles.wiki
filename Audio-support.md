@@ -1,4 +1,4 @@
-In this section we're going to add audio to our system. We're going to setup a better way than pulseaudio using pipewire. For this to work properly, you must setup dinit user services first.
+In this section we're going to add audio to our system. We're going to setup a better way than pulseaudio using pipewire and wireplumber. For this to work properly, you must setup dinit user services first.
 
 # Packages
 
