@@ -52,10 +52,6 @@ ln -s ~/.config/dinit.d/wireplumber.user ~/.config/dinit.d/boot.d
 
 Exit your session and login. You should see all the services running using `dinitctl list`
 
-# Keyboard mapping
-
-Using , we're able to bind the Volume Up and Volume Down key to adjust the audio of our default sink.
-
 # Usefull commands
 
 You can check all your sources and more using
@@ -74,3 +70,15 @@ wpctl get-volume @DEFAULT_AUDIO_SINK@
 ```
 
 More info here: [https://wiki.archlinux.org/title/WirePlumber](https://wiki.archlinux.org/title/WirePlumber)
+
+# Media support
+
+To be able to pause a media and more, we're going to install the `playerctl` package in the `extra` Arch Linux repository. If you don't have setup this repository yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages#arch-repositories)
+```sh
+sudo pacman -S playerctl
+```
+
+Now you're able to use the `playerctl` commands such the pause command to pause the audio currently playing
+```sh
+playerctl pause
+```
