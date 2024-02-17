@@ -1,8 +1,10 @@
 # Hyprland
 
+Hyprland is a modern Wayland compositor with all the eye candy and built in features we'd want. Install it running
 ```sh
 sudo pacman -S hyprland
 ```
+
 You can then clone my dotfiles from this repository. Remember that the keyboard used is a french layout.
 
 ## Terminal emulator
