@@ -14,6 +14,14 @@ We're going to use the Alacritty terminal emulator instead of kitty. It is a fas
 yay -S alacritty-git
 ```
 
+## Notification daemon
+
+TODO
+
+## Bar
+
+TODO: https://github.com/elkowar/eww
+
 ## Screenshot
 
 Screenshot can be achieved using `grim` and `slurp`.
