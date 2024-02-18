@@ -78,7 +78,7 @@ You can now exit the session and relogin. If you execute `dinitctl list` you sho
 
 # Install Wayland
 
-Install all the packages
+Now that our environment is ready, we can install the needed Wayland packages
 ```sh
 sudo pacman -S wlroots wayland-protocols
 ```
