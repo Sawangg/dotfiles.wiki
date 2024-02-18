@@ -14,6 +14,18 @@ We're going to use the Alacritty terminal emulator instead of kitty. It is a fas
 yay -S alacritty-git
 ```
 
+## Screenshot
+
+Screenshot can be achieved using `grim` and `slurp`.
+```
+sudo pacman -S grim slurp
+```
+
+Now we can create a bind in our Hyprland config. Don't forget the `wl-clipboard` support we added previously
+```
+bind = , Print, exec, grim -g "$(slurp -d)" - | wl-copy
+```
+
 ## Pause any process
 
 https://github.com/Zerodya/hyprfreeze
