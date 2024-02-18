@@ -27,14 +27,6 @@ For example you can change the scale of your display to be 150%
 wlr-randr --output myoutput --scale 1.5
 ```
 
-## Taskmanager
-
-A well known package called `htop` can be installed to view our tasks, CPU, memory usage and more
-```sh
-sudo pacman -S htop
-htop
-```
-
 ## Pause any process
 
 https://github.com/Zerodya/hyprfreeze
