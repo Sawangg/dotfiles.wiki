@@ -16,7 +16,7 @@ yay -S alacritty-git
 
 ## Notification daemon
 
-TODO
+TODO: https://github.com/dunst-project/dunst
 
 ## Bar
 
