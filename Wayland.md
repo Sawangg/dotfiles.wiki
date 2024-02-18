@@ -4,12 +4,12 @@ You've managed to install a secure OS but now you'd like to get a graphical inte
 
 ## Seatd
 
-Firstly, you need to add your current user to those groups
+We previously installed seatd so you just need to add your current user to those groups
 ```sh
 sudo usermod -aG seat,video,audio,input $(whoami)
 ```
 
-You can check you groups using the `groups` command.
+_You can check you groups using the `groups` command._
 
 Next enable the service and start it if necessary
 ```sh
