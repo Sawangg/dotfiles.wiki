@@ -23,7 +23,7 @@ After **long hours** trying to figure this one out, execute the following comman
 sudo pacman -S turnstile turnstile-dinit pambase-turnstile
 ```
 
-Make sure you have this line in the file `/etc/pam.d/system-login` and check that the elogind one if starting with a `-`
+Make sure you have this first line in the file `/etc/pam.d/system-login` if it wasn't added automatically and check that the elogind one is starting with a `-`
 ```sh
 session    optional    pam_turnstile.so
 -session    optional    pam_elogind.so
