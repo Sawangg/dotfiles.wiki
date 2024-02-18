@@ -1,6 +1,6 @@
 # First steps
 
-Download the ISO image on the official [Artix Linux website](https://artixlinux.org/download.php). We will choose the `artix-base-dinit-x86_64.iso` version. The partitions for our machine will be like so
+Download the ISO image on the official [Artix Linux website](https://artixlinux.org/download.php). We will choose the `artix-base-dinit-x86_64.iso` version to get Artix Linux with dinit. The partitions for our machine will be like the following
 ```
 System: UEFI & GPT
 +----------------------+----------------------+----------------------+----------------------+
