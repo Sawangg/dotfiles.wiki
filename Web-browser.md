@@ -38,6 +38,7 @@ Here is a list of must have extensions on all the different browsers.
 - User Agent Manager ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/user-agent-string-switcher/), [Chromium](https://chromewebstore.google.com/detail/user-agent-switcher-and-m/bhchdcejhohfmigjafbampogmaanbfkg))  
 - ClearURLs ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/clearurls/), [Chromium](https://chrome.google.com/webstore/detail/clearurls/lckanjgmijmafbedllaakclkaicjfmnk/))
 - LocalCDN ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/localcdn-fork-of-decentraleyes/), [Chromium](https://chrome.google.com/webstore/detail/localcdn/njdfdhgcmkocbgbhcioffdbicglldapd))
+- SponsorBlock ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/sponsorblock/), [Chromium](https://chrome.google.com/webstore/detail/sponsorblock-for-youtube/mnjggcdmjocbbbhaepdhchncahnbgone))
 
 # Check your browser's privacy
 
