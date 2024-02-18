@@ -17,3 +17,15 @@ yay -S alacritty-git
 ## Pause any process
 
 https://github.com/Zerodya/hyprfreeze
+
+## Color picker
+
+The author of Hyprland created an additional package to get a nice color picker. Install it
+```sh
+yay -S hyprpicker
+```
+
+And add the bind in your Hyprland config
+```
+bind = $mainMod, H, exec, hyprpicker -a -r -n
+```
