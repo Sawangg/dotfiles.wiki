@@ -8,4 +8,4 @@ In this wiki you’ll see how to setup a full disk encryption artix linux with d
 This wiki was designed so it requires minium effort but you'll need the basics (such as exiting vim).  
 Additionally, this guide was done using a french layout keyboard, thus you can skip or modify the sections regarding keyboard mapping.
 
-Go to [this section](https://github.com/Sawangg/dotfiles/wiki/Install-Artix) to start!
+Go to [this section](https://github.com/Sawangg/dotfiles/wiki/Install-Artix) to get started!
