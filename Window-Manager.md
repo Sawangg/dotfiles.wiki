@@ -14,19 +14,6 @@ We're going to use the Alacritty terminal emulator instead of kitty. It is a fas
 yay -S alacritty-git
 ```
 
-## Screen resolution
-
-Install the package using the following and run the command to see all the info about your monitor
-```sh
-yay -S wlr-randr
-wlr-randr
-```
-
-For example you can change the scale of your display to be 150%
-```sh
-wlr-randr --output myoutput --scale 1.5
-```
-
 ## Pause any process
 
 https://github.com/Zerodya/hyprfreeze
