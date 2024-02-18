@@ -25,7 +25,7 @@ The author of Hyprland created an additional package to get a nice color picker.
 yay -S hyprpicker
 ```
 
-And add the bind in your Hyprland config
+And add the bind in your Hyprland config (to use `-a` you need `wl-clipboard`)
 ```
 bind = $mainMod, H, exec, hyprpicker -a -r -n
 ```
