@@ -14,6 +14,13 @@ We're going to use the Alacritty terminal emulator instead of kitty. It is a fas
 yay -S alacritty-git
 ```
 
+## Application launcher
+
+We're going to use `wofi` to start our applications
+```sh
+sudo pacman -S wofi
+```
+
 ## Notification daemon
 
 TODO: https://github.com/dunst-project/dunst
