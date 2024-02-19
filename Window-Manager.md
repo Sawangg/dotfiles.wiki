@@ -36,7 +36,7 @@ TODO: https://github.com/elkowar/eww
 
 ## Screenshot
 
-Screenshot can be achieved using `grim` and `slurp`.
+Screenshoting can be achieved using two packages called `grim` and `slurp`.
 ```
 sudo pacman -S grim slurp
 ```
