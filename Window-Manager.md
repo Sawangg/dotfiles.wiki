@@ -27,6 +27,9 @@ TODO: https://github.com/dunst-project/dunst
 
 ## Bar
 
+```sh
+yay -S eww-wayland --mflags "--skippgpcheck"
+```
 TODO: https://github.com/elkowar/eww
 
 ## Screenshot
