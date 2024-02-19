@@ -1,1 +1,3 @@
-TODO: swaylock wlogout
+```sh
+sudo pacman -S swaylock
+```
