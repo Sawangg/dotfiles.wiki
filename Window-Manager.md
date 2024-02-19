@@ -1,6 +1,6 @@
 # Hyprland
 
-Hyprland is a modern Wayland compositor with all the eye candy and built in features we'd want. Install it running
+Hyprland is a modern Wayland compositor with all the eye candy and built in features we'd want as well as a nice [documentation](https://wiki.hyprland.org/). Install it running
 ```sh
 sudo pacman -S hyprland
 ```
