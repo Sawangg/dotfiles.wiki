@@ -5,6 +5,8 @@ Hyprland is a modern Wayland compositor with all the eye candy and built in feat
 sudo pacman -S hyprland
 ```
 
+If you want to automatically run Hyprland once you're connected, add `Hyprland` to your `.bash_profile`
+
 You can then clone my dotfiles from this repository. Remember that the keyboard used is a french layout.
 
 ## Terminal emulator
