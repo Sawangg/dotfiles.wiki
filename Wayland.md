@@ -23,10 +23,9 @@ After **long hours** trying to figure this one out, execute the following comman
 sudo pacman -S turnstile turnstile-dinit pambase-turnstile
 ```
 
-Make sure you have this first line in the file `/etc/pam.d/system-login` if it wasn't added automatically and check that the elogind one is starting with a `-`
+Make sure you have this line in `/etc/pam.d/system-login` if it wasn't added automatically at the end of the file
 ```sh
 session    optional    pam_turnstile.so
--session    optional    pam_elogind.so
 ```
 
 Next enable the service **AS ROOT** and start it if necessary
