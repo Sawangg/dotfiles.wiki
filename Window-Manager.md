@@ -61,7 +61,3 @@ And add the bind in your Hyprland config (to use `-a` you need `wl-clipboard`)
 ```
 bind = $mainMod, H, exec, hyprpicker -a -r -n
 ```
-
-## Lock screen
-
-TODO: swaylock
