@@ -11,6 +11,7 @@
 
 [Wayland](https://github.com/Sawangg/dotfiles/wiki/Wayland)  
 [Window Manager](https://github.com/Sawangg/dotfiles/wiki/Window-Manager)  
+[Lock Screen](https://github.com/Sawangg/dotfiles/wiki/Lock-Screen)  
 
 ## Applications
 
