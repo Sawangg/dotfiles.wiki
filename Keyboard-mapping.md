@@ -1,3 +1,0 @@
-# Macros
-
-https://github.com/k0kubun/xremap
