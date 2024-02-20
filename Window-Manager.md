@@ -32,6 +32,10 @@ TODO: https://github.com/dunst-project/dunst
 ```sh
 yay -S eww-wayland --mflags "--skippgpcheck"
 ```
+```sh
+sudo pacman -S socat jq
+```
+
 TODO: https://github.com/elkowar/eww
 
 ## Screenshot
