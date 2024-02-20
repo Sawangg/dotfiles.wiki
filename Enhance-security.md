@@ -90,6 +90,19 @@ The MAC address of an interface is a unique identifier that can be used to track
 ```sh
 yay -S macchanger-git
 ```
+
+Next we're going to create a `udev` rule called `81-mac-spoof.rules` and paste this
+```sh
+ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="original MAC of interface", RUN+="/usr/bin/macchanger -r interfaceName"
+```
+
+The `original MAC of interface` is the orginal address of your interface that you can find by running
+```
+ip -c addr
+```
+
+You can add a new line for each interface your PC has. Each time you reboot you'll get a new MAC address!
+
 TODO: wifi (https://wiki.archlinux.org/title/MAC_address_spoofing#iwd)
 
 # DNS traffic encryption
