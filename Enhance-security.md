@@ -101,7 +101,7 @@ The `original MAC of interface` is the orginal address of your interface and `in
 ip -c addr
 ```
 
-You can add a new line for each interface your PC has. Each time you reboot you'll get a new MAC address!
+You can add a new line for each interface your PC has but do not change your `lo` MAC adress. Now, each time you reboot you'll get a new MAC address!
 
 TODO: wifi (https://wiki.archlinux.org/title/MAC_address_spoofing#iwd)
 
