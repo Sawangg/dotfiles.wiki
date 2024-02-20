@@ -86,7 +86,11 @@ ping -6 wiki.archlinux.org
 ```
 # MAC address & Host randomization
 
-TODO
+A MAC address is a unique identifier that can be used to track us. We're going to randomize it when we boot our system. To achieve that, we can install a GNU package called `macchager`
+```sh
+yay -S macchanger-git
+```
+TODO: wifi (https://wiki.archlinux.org/title/MAC_address_spoofing#iwd)
 
 # DNS traffic encryption
 
