@@ -96,7 +96,7 @@ Next we're going to create a `udev` rule called `81-mac-spoof.rules` and paste t
 ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="original MAC of interface", RUN+="/usr/bin/macchanger -r interfaceName"
 ```
 
-The `original MAC of interface` is the orginal address of your interface that you can find by running
+The `original MAC of interface` is the orginal address of your interface and `interfaceName` is the name of the interface. You can find both by running
 ```
 ip -c addr
 ```
