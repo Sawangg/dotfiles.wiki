@@ -11,7 +11,7 @@ fc-cache
 
 # Emojis
 
-We also need to add atleast one emoji font on our system. I'm using `openmoji` but you can install any font you want
+We also need to add atleast one emoji font on our system. I'm using `openmoji` but you can install any emoji pack you want
 ```sh
 yay -S otf-openmoji
 ```
