@@ -3,7 +3,7 @@
 We're going to protect our machine to prevent tempering with the boot process. To do that, we're going to use the secure boot functionnality from our BIOS. We're also going to create and sign our own EFI binaries so we're in complete control of our machine. This will prevent all kind of attacks such as an Evil Maid attack.
 First access your BIOS by restarting your computer and using the key (ESC, F5, ...) linked to your motherboard.
 
-[Cryptboot](https://github.com/xmikos/cryptboot)
+[Cryptboot](https://github.com/kmille/cryptboot)
 
 ```
 yay -S cryptboot
