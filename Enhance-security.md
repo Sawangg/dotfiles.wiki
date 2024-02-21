@@ -2,6 +2,13 @@
 
 [Cryptoboot](https://github.com/xmikos/cryptboot) prevent from Evil Maid attacks
 
+```
+yay -S cryptboot
+sudo cryptboot-efikeys create
+sudo cryptboot-efikeys enroll
+sudo cryptboot-efikeys sign /boot/efi/EFI/artix/grubx64.efi
+```
+
 # Firewall
 
 ```sh
