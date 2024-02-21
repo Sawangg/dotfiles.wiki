@@ -20,6 +20,7 @@
 [Neovim](https://github.com/Sawangg/dotfiles/wiki/Neovim)  
 [Taskmanager](https://github.com/Sawangg/dotfiles/wiki/Taskmanager)  
 [Docker](https://github.com/Sawangg/dotfiles/wiki/Docker)  
+[Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
 [QEMU](https://github.com/Sawangg/dotfiles/wiki/QEMU)  
 
 # Others
