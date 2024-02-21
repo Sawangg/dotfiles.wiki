@@ -25,39 +25,37 @@ Your result should end with a `1` if you booted using secure boot. If so, your s
 
 # Firewall
 
+I assume you know what a firewall is all about. We're going to install one called `nftables` but you could just configure your `iptables` to create the same rules.
 ```sh
 sudo pacman -S nftables nftables-dinit
 ```
 
 Edit and comment the tcp sshd line
 ```sh
-sudo pacman -S /etc/nftables.conf
+sudo vim /etc/nftables.conf
 ```
 
-And start it
+And enable the service by running
 ```sh
 dinitctl enable nftables
-dinitctl start nftables
 ```
 
-You can see the rules using
+You can now see the rules used currently
 ```sh
 sudo nft list ruleset
 ```
 
 # Kernel parameters
 
+We already installed the hardened version of the Linux kernel so we just have to tweak a few network kernel parameters
 ```sh
 sudo mkdir /etc/sysctl.d/
-```
-
-```sh
 sudo touch /etc/sysctl.d/99-network.conf
 sudo vim /etc/sysctl.d/99-network.conf
 ```
 
 Add this config
-```
+```sh
 # Do not act as a router
 net.ipv4.ip_forward = 0
 
@@ -83,7 +81,7 @@ sysctl --system
 ## Disable ipv6
 
 If you want to disable ipv6 you can do so by creating the file `/etc/sysctl.d/40-ipv6.conf` and add this config
-```
+```sh
 # Disable IPv6
 net.ipv6.conf.all.disable_ipv6 = 1
 ```
