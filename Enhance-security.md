@@ -13,6 +13,8 @@ Then sign
 sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output vmlinuz-linux-hardened-signed.efi vmlinuz-linux-hardened
 ```
 
+Now we're going to setup KeyTool provided by `efitools` to manage our keys in our BIOS. It might not be usefull for some BIOS that provide the option to manage your keys but for simplicity and ease of use, we're going to install it. The `.efi` is located in `/usr/share/efitools/KeyTool.efi`.
+
 Access your BIOS by restarting your computer and using the key (ESC, F5, ...) linked to your motherboard.
 
 Finally, to prevent an attacker from just disabling our secure boot, we're going to add an administrator password. You can find that setting in your BIOS.
