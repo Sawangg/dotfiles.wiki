@@ -1,6 +1,9 @@
-# Cryptoboot
+# Secure boot
 
-[Cryptoboot](https://github.com/xmikos/cryptboot) prevent from Evil Maid attacks
+We're going to protect our machine to prevent tempering with the boot process. To do that, we're going to use the secure boot functionnality from our BIOS. We're also going to create and sign our own EFI binaries so we're in complete control of our machine. This will prevent all kind of attacks such as an Evil Maid attack.
+First access your BIOS by restarting your computer and using the key (ESC, F5, ...) linked to your motherboard.
+
+[Cryptboot](https://github.com/xmikos/cryptboot)
 
 ```
 yay -S cryptboot
@@ -8,6 +11,17 @@ sudo cryptboot-efikeys create
 sudo cryptboot-efikeys enroll
 sudo cryptboot-efikeys sign /boot/efi/EFI/artix/grubx64.efi
 ```
+
+
+
+Finally, to prevent an attacker from just disabling our secure boot, we're going to add an administrator password. You can find that setting in your BIOS.
+
+Congrats, now boot in your system and run the command
+```sh
+od --address-radix=n --format=u1 /sys/firmware/efi/efivars/SecureBoot-*
+```
+
+Your result should end with a `1` if you booted using secure boot. If so, your system is now even more secure! Remember that you'll need to either disable secure boot temporarily or sign your USB stick or whatever you want to boot to if you want to be able to use it to.
 
 # Firewall
 
