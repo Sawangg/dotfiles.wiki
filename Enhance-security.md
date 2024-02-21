@@ -1,18 +1,15 @@
 # Secure boot
 
-We're going to protect our machine to prevent tempering with the boot process. To do that, we're going to use the secure boot functionnality from our BIOS. We're also going to create and sign our own EFI binaries so we're in complete control of our machine. This will prevent all kind of attacks such as an Evil Maid attack.
-First access your BIOS by restarting your computer and using the key (ESC, F5, ...) linked to your motherboard.
+We're going to protect our machine to prevent tempering with the boot process. To do that, we're going to use the secure boot functionnality from our BIOS. We're also going to create the keys and sign our own EFI binaries so we're in complete control of our machine. This will prevent all kind of attacks such as an Evil Maid attack. Of course, you'll have to keep your private key secure, that's why we're going to need an USB stick.
+First we're going to generate our own keys using a script found in this well written [article](https://www.rodsbooks.com/efi-bootloaders/controlling-sb.html
+).
 
-[Cryptboot](https://github.com/kmille/cryptboot)
-
+Then sign
 ```
-yay -S cryptboot
-sudo cryptboot-efikeys create
-sudo cryptboot-efikeys enroll
-sudo cryptboot-efikeys sign /boot/efi/EFI/artix/grubx64.efi
+sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output vmlinuz-linux-hardened-signed.efi vmlinuz-linux-hardened
 ```
 
-https://www.rodsbooks.com/efi-bootloaders/controlling-sb.html
+Access your BIOS by restarting your computer and using the key (ESC, F5, ...) linked to your motherboard.
 
 Finally, to prevent an attacker from just disabling our secure boot, we're going to add an administrator password. You can find that setting in your BIOS.
 
