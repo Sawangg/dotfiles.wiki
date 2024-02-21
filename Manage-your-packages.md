@@ -71,3 +71,10 @@ To update every package installed on your machine run
 ```sh
 sudo pacman -Syu
 ```
+
+# Files installed by a package
+
+To list all the files installed by a package, run
+```
+sudo pacman -Ql package
+```
