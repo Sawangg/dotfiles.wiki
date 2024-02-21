@@ -4,6 +4,10 @@ We're going to protect our machine to prevent tempering with the boot process. T
 First we're going to generate our own keys using a script found in this well written [article](https://www.rodsbooks.com/efi-bootloaders/controlling-sb.html
 ).
 
+```
+sudo pacman -S efitools sbsigntools
+```
+
 Then sign
 ```
 sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output vmlinuz-linux-hardened-signed.efi vmlinuz-linux-hardened
