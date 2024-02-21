@@ -25,7 +25,7 @@ Your result should end with a `1` if you booted using secure boot. If so, your s
 
 # Firewall
 
-I assume you know what a firewall is all about. We're going to install one called `nftables` but you could just configure your `iptables` to create the same rules.
+Once you're back in your system, login as a user. I assume you know what a firewall is all about so we're going to install one called `nftables`. You could just configure your `iptables` to create the same rules.
 ```sh
 sudo pacman -S nftables nftables-dinit
 ```
