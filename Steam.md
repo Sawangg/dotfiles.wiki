@@ -24,5 +24,5 @@ Xwayland :1 | DISPLAY=:1 steam
 
 You might need to enable user namespace
 ```
-sudo kernel.unprivileged_userns_clone = 1
+sudo sysctl kernel.unprivileged_userns_clone=1
 ```
