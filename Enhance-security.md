@@ -1,19 +1,91 @@
 # Secure boot
 
-We're going to protect our machine to prevent tempering with the boot process. To do that, we're going to use the secure boot functionnality from our BIOS. We're also going to create the keys and sign our own EFI binaries so we're in complete control of our machine. This will prevent all kind of attacks such as an Evil Maid attack. Of course, you'll have to keep your private key secure, that's why we're going to need an USB stick.
-First we're going to generate our own keys using a script found in this well written [article](https://www.rodsbooks.com/efi-bootloaders/controlling-sb.html
-).
-
-```
-sudo pacman -S efitools sbsigntools
+We're going to protect our machine to prevent tempering with the boot process. To do that, we're going to use the secure boot functionnality from our BIOS. We're also going to create our own keys and sign any EFI binaries so we're in complete control of our machine. This will prevent all kind of attacks such as an Evil Maid attack or prevent any third party control of your secure BIOS keys. Of course, you'll have to keep your private key secure or else an attacker could simply sign a malicious binary with your keys. We're going to install the following packages
+```sh
+sudo pacman -S efitools openssl sbsigntools
 ```
 
-Then sign
+## Create our keys
+
+First we're going to generate our own keys using a script found in this well written [article](https://www.rodsbooks.com/efi-bootloaders/controlling-sb.html). We will create a folder called efitools in our home folder to create our keys.
+```sh
+mkdir ~/efitools
+vim ~/efitools/keys.sh
+```
+
+Paste the content of this script in `keys.sh`
+```
+#!/bin/bash
+# Copyright (c) 2015 by Roderick W. Smith
+# Licensed under the terms of the GPL v3
+
+echo -n "Enter a Common Name to embed in the keys: "
+read NAME
+
+openssl req -new -x509 -newkey rsa:2048 -subj "/CN=$NAME PK/" -keyout PK.key \
+        -out PK.crt -days 3650 -nodes -sha256
+openssl req -new -x509 -newkey rsa:2048 -subj "/CN=$NAME KEK/" -keyout KEK.key \
+        -out KEK.crt -days 3650 -nodes -sha256
+openssl req -new -x509 -newkey rsa:2048 -subj "/CN=$NAME DB/" -keyout DB.key \
+        -out DB.crt -days 3650 -nodes -sha256
+openssl x509 -in PK.crt -out PK.cer -outform DER
+openssl x509 -in KEK.crt -out KEK.cer -outform DER
+openssl x509 -in DB.crt -out DB.cer -outform DER
+
+GUID=`python3 -c 'import uuid; print(str(uuid.uuid1()))'`
+echo $GUID > myGUID.txt
+
+cert-to-efi-sig-list -g $GUID PK.crt PK.esl
+cert-to-efi-sig-list -g $GUID KEK.crt KEK.esl
+cert-to-efi-sig-list -g $GUID DB.crt DB.esl
+rm -f noPK.esl
+touch noPK.esl
+
+sign-efi-sig-list -t "$(date --date='1 second' +'%Y-%m-%d %H:%M:%S')" \
+                  -k PK.key -c PK.crt PK PK.esl PK.auth
+sign-efi-sig-list -t "$(date --date='1 second' +'%Y-%m-%d %H:%M:%S')" \
+                  -k PK.key -c PK.crt PK noPK.esl noPK.auth
+sign-efi-sig-list -t "$(date --date='1 second' +'%Y-%m-%d %H:%M:%S')" \
+                  -k PK.key -c PK.crt KEK KEK.esl KEK.auth
+sign-efi-sig-list -t "$(date --date='1 second' +'%Y-%m-%d %H:%M:%S')" \
+                  -k KEK.key -c KEK.crt db DB.esl DB.auth
+
+chmod 0600 *.key
+
+echo ""
+echo ""
+echo "For use with KeyTool, copy the *.auth and *.esl files to a FAT USB"
+echo "flash drive or to your EFI System Partition (ESP)."
+echo "For use with most UEFIs' built-in key managers, copy the *.cer files;"
+echo "but some UEFIs require the *.auth files."
+echo ""
+```
+
+Make it a runnable script and execute it
+```sh
+chmod +x ~/efitools/keys.sh
+./efitools/keys.sh
+```
+
+Follow the instructions and you should get all the necessary files created. Remember that you'll have to protect those keys from being accessed by an intruder.
+
+## Sign a binary
+
+Now that we have our own secure boot keys, we can sign any binary we want by running the following
 ```
 sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output vmlinuz-linux-hardened-signed.efi vmlinuz-linux-hardened
 ```
 
-Now we're going to setup KeyTool provided by `efitools` to manage our keys in our BIOS. It might not be usefull for some BIOS that provide the option to manage your keys but for simplicity and ease of use, we're going to install it. The `.efi` is located in `/usr/share/efitools/KeyTool.efi`.
+## Enroll the keys
+
+Now we're going to setup KeyTool provided by `efitools` to manage our keys in our BIOS. It might not be usefull for some BIOS that provide the option to manage your keys but for simplicity and ease of use, we're going to install it. The `.efi` is located in `/usr/share/efitools/efi/KeyTool.efi`.
+
+Sign it by running
+```
+sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output ~/KeyTool-signed.efi /usr/share/efitools/efi/KeyTool.efi
+```
+
+
 
 Access your BIOS by restarting your computer and using the key (ESC, F5, ...) linked to your motherboard.
 
