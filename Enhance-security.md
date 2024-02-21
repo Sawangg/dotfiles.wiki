@@ -12,7 +12,7 @@ sudo cryptboot-efikeys enroll
 sudo cryptboot-efikeys sign /boot/efi/EFI/artix/grubx64.efi
 ```
 
-
+https://www.rodsbooks.com/efi-bootloaders/controlling-sb.html
 
 Finally, to prevent an attacker from just disabling our secure boot, we're going to add an administrator password. You can find that setting in your BIOS.
 
