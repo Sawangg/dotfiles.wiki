@@ -1,4 +1,4 @@
-You've managed to install a secure OS but now you'd like to get a graphical interface. This page will add the display server protocol called Wayland to your machine. We're choosing Wayland because it is future proof and more secure than it's predecessor Xorg with X11.
+You've managed to install a secure OS but now you'd like to get a graphical interface. This page will add the display server protocol called Wayland to your machine. We're choosing Wayland because it is future proof and more secure than it's predecessor X11.
 
 # Install Wayland
 
