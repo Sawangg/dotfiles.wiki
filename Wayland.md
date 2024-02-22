@@ -2,7 +2,7 @@ You've managed to install a secure OS but now you'd like to get a graphical inte
 
 # Install Wayland
 
-Now that our environment is ready, we can install the needed Wayland packages
+If you've followed the user environment setup, you can install the needed Wayland packages
 ```sh
 sudo pacman -S wlroots wayland-protocols
 ```
