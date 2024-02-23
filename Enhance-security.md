@@ -71,9 +71,9 @@ Follow the instructions and you should get all the necessary files created. Reme
 
 ## Sign a binary
 
-Now that we have our own secure boot keys, we can sign any binary we want by running the following
-```
-sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output vmlinuz-linux-hardened-signed.efi vmlinuz-linux-hardened
+Now that we have our own secure boot keys, we can sign any binary (here our GRUB) we want by running the following
+```sh
+sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output /boot/efi/EFI/artix/grubx64-signed.efi /boot/efi/EFI/artix/grubx64.efi
 ```
 
 ## Enroll the keys
@@ -81,11 +81,9 @@ sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output vmlinuz-li
 Now we're going to setup KeyTool provided by `efitools` to manage our keys in our BIOS. It might not be usefull for some BIOS that provide the option to manage your keys but for simplicity and ease of use, we're going to install it. The `.efi` is located in `/usr/share/efitools/efi/KeyTool.efi`.
 
 Sign it by running
-```
+```sh
 sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output ~/KeyTool-signed.efi /usr/share/efitools/efi/KeyTool.efi
 ```
-
-
 
 Access your BIOS by restarting your computer and using the key (ESC, F5, ...) linked to your motherboard.
 
