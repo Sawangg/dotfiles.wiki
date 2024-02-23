@@ -83,7 +83,8 @@ Now we're going to setup KeyTool provided by `efitools` to manage our keys in ou
 
 Sign it by running
 ```sh
-sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output ~/KeyTool-signed.efi /usr/share/efitools/efi/KeyTool.efi
+sudo mkdir /boot/efi/EFI/keytool
+sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output /boot/efi/EFI/keytool/KeyTool.efi /usr/share/efitools/efi/KeyTool.efi
 ```
 
 Now we're going to add it to our GRUB menu so we can access it easily.
