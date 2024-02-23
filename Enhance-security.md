@@ -74,6 +74,7 @@ Follow the instructions and you should get all the necessary files created. Reme
 Now that we have our own secure boot keys, we can sign any binary (here our GRUB) we want by running the following
 ```sh
 sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output /boot/efi/EFI/artix/grubx64-signed.efi /boot/efi/EFI/artix/grubx64.efi
+sudo mv grubx64-signed.efi grubx64.efi
 ```
 
 ## Enroll the keys
@@ -84,6 +85,8 @@ Sign it by running
 ```sh
 sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output ~/KeyTool-signed.efi /usr/share/efitools/efi/KeyTool.efi
 ```
+
+Now we're going to add it to our GRUB menu so we can access it easily.
 
 Access your BIOS by restarting your computer and using the key (ESC, F5, ...) linked to your motherboard.
 
