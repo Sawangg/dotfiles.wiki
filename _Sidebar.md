@@ -25,6 +25,6 @@
 
 # Others
 
-[Virtualization](https://github.com/Sawangg/dotfiles/wiki/QEMU)  
+[Virtualization](https://github.com/Sawangg/dotfiles/wiki/Virtualization)  
 [Debug Live](https://github.com/Sawangg/dotfiles/wiki/Debug-after-install)  
 [Manage your packages](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages)   
