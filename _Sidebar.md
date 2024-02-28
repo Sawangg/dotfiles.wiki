@@ -22,9 +22,9 @@
 [Taskmanager](https://github.com/Sawangg/dotfiles/wiki/Taskmanager)  
 [Docker](https://github.com/Sawangg/dotfiles/wiki/Docker)  
 [Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
-[Virtualization](https://github.com/Sawangg/dotfiles/wiki/QEMU)  
 
 # Others
 
+[Virtualization](https://github.com/Sawangg/dotfiles/wiki/QEMU)  
 [Debug Live](https://github.com/Sawangg/dotfiles/wiki/Debug-after-install)  
 [Manage your packages](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages)   
