@@ -6,6 +6,6 @@ In this wiki you’ll see how to setup a full disk encryption with Artix Linux a
 - An internet connection  
 
 This wiki was designed so it requires minium effort to follow but you'll still need the basics (such as exiting vim).  
-Additionally, this guide was done using a french layout keyboard, thus you can skip or modify the sections regarding keyboard mapping.
+Additionally, this guide was done using a french layout keyboard (AZERTY), thus you can skip or modify the sections regarding keyboard mapping.
 
 Go to [this section](https://github.com/Sawangg/dotfiles/wiki/Install-Artix) to get started!
