@@ -78,3 +78,10 @@ To list all the files installed by a package, run
 ```
 sudo pacman -Ql package
 ```
+
+# Get package infos
+
+To list all infos, for example the current installed version, run
+```sh
+sudo pacman -Qi package
+```
