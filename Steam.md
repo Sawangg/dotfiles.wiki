@@ -13,8 +13,6 @@ Install and be careful to choose the correct vulkan driver.
 sudo pacman -Syu steam
 ```
 
-Once you're done go back and comment the `lib32` support.
-
 # Run
 
 The steam client is only working with X11 currently so you need `xorg-xwayland` to launch it.
