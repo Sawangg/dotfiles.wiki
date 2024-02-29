@@ -70,4 +70,10 @@ Don't forget to make it executable
 chmod +x dbus-session
 ```
 
+Finally, enable the service
+```sh
+dinitctl enable dbus.user
+```
+
+
 You can now exit the session and relogin. If you execute `dinitctl list` you should see your newly created service running.
