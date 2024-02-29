@@ -70,3 +70,12 @@ chmod +x dbus-session
 ```
 
 You can now exit the session and relogin. If you execute `dinitctl list` you should see your newly created service running.
+
+# XDG Portal
+
+To be able to screenshare, use a file picker and more, we need to add a portal to our environment. Run this command to install the necessary package
+```sh
+sudo pacman -S xdg-desktop-portal-hyprland
+```
+
+
