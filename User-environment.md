@@ -22,7 +22,7 @@ sudo pacman -S turnstile turnstile-dinit pambase-turnstile pam_rundir
 Make sure you have this line in `/etc/pam.d/system-login` if it wasn't added automatically at the end of the file
 ```sh
 session    optional    pam_turnstile.so
--session    optional    pam_rundir.si
+-session    optional    pam_rundir.so
 ```
 
 Next enable the service **AS ROOT** and start it if necessary
