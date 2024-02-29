@@ -15,3 +15,10 @@ sudo pacman -S wl-clipboard
 ```
 
 We now have access to the `wl-copy` and `wl-paste` commands
+
+# XDG Portal
+
+To be able to screenshare, use a file picker and more, we need to add a portal to our environment. Run this command to install the necessary package
+```sh
+sudo pacman -S xdg-desktop-portal-hyprland
+```
