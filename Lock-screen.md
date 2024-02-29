@@ -1,3 +1,3 @@
 ```sh
-sudo pacman -S swaylock
+sudo pacman -S hyprlock
 ```
