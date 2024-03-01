@@ -22,6 +22,7 @@
 [Taskmanager](https://github.com/Sawangg/dotfiles/wiki/Taskmanager)  
 [Docker](https://github.com/Sawangg/dotfiles/wiki/Docker)  
 [Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
+[Wine](https://github.com/Sawangg/dotfiles/wiki/Wine)  
 
 # Others
 
