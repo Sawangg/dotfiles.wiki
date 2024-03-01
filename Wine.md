@@ -2,6 +2,7 @@ Wine is a compatibility layer to run Windows app in Linux. We're going to instal
 
 # Install
 
+We're going to install the AUR package called `wine-wow64`. If you haven't done so, enable the use of [AUR](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages#aur) on your system.
 ```sh
 yay -S wine-wow64
 ```
