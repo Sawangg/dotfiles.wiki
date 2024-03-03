@@ -2,7 +2,7 @@
 
 Hyprland is a modern Wayland compositor with all the eye candy and built in features we'd want as well as a nice [documentation](https://wiki.hyprland.org/). Install it running
 ```sh
-sudo pacman -S hyprland
+yay -S hyprland-nosystemd-git --mflags "-dd"
 ```
 
 If you want to automatically run Hyprland once you're connected, add `Hyprland` to your `.bash_profile`
