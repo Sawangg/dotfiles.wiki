@@ -11,7 +11,7 @@ Once installed, let's create our 2 user services with dinit. If you haven't setu
 
 # Services
 
-First we're going to create the pipewire service. Go to ~/.config/dinid.d and create `pipewire.user` with the content
+First we're going to create the pipewire service. Go to `~/.config/dinid.d` and create `pipewire.user` with the content
 ```
 type = process
 load-options = sub-vars
