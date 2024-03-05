@@ -4,10 +4,10 @@ In this section we're going to add audio to our system. We're going to setup a b
 
 We're going to install 3 packages
 ```sh
-sudo pacman -S pipewire pipewire-pulse wireplumber
+sudo pacman -S pipewire pipewire-alsa wireplumber
 ```
 
-Once installed, let's create our 3 user services with dinit. If you haven't setup dinit user services yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/User-environment#dinit-user-services).
+Once installed, let's create our 2 user services with dinit. If you haven't setup dinit user services yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/User-environment#dinit-user-services).
 
 # Services
 
@@ -21,17 +21,7 @@ restart = true
 depends-on = dbus.user
 ```
 
-For the second service, create `pipewire-pulse.user` with
-```
-type = process
-load-options = sub-vars
-logfile = $HOME/.local/share/dinit/pipewire-pulse.log
-command = pipewire-pulse
-restart = true
-depends-on = pipewire.user
-```
-
-Finally, let's create our `wireplumber.user` service
+Next, let's create our `wireplumber.user` service
 ```
 type = process
 load-options = sub-vars
@@ -40,17 +30,15 @@ command = wireplumber
 restart = true
 smooth-recovery = true
 depends-on = pipewire.user
-depends-on = pipewire-pulse.user
 ```
 
 Don't forget to symlink them so they can start with your user session
 ```sh
 ln -s ~/.config/dinit.d/pipewire.user ~/.config/dinit.d/boot.d
-ln -s ~/.config/dinit.d/pipewire-pulse.user ~/.config/dinit.d/boot.d
 ln -s ~/.config/dinit.d/wireplumber.user ~/.config/dinit.d/boot.d
 ```
 
-Exit your session and login. You should see all the services running using `dinitctl list`
+Exit your session and login. You should see all the services running using `dinitctl list`. If all the services are up, you should now have sound on your system!
 
 # Usefull commands
 
