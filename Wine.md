@@ -14,4 +14,8 @@ We're going to edit the Wine registery to run natively. To enable it, update the
 wine reg.exe add HKCU\\Software\\Wine\\Drivers /v Graphics /d x11,wayland
 ```
 
-Wait for the registry update. Now you should be able to run any `.exe` app natively in Wayland using WIne
+Wait for the registry update. Now you should be able to run any `.exe` app natively in Wayland using Wine.
+
+## Location of the Windows filesystem
+
+If you want to take a look at the windows filesystem, it is located at `~/.wine/drive_c`.
