@@ -70,6 +70,7 @@ sudo pacman  -Syyu
 To update every package installed on your machine run
 ```sh
 sudo pacman -Syu
+yay -Syu
 ```
 
 # Files installed by a package
