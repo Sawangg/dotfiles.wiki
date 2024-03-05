@@ -1,14 +1,12 @@
-If you need to access to your system with a live environment after you rebooted, follow those steps
+If you need to access to your system with a live environment after you messed up, follow those steps
 
-First connect to your live session. If you're using artix, use the default credentials
-
+First connect to your live session. Shutdown your computer, plug the USB containing your live environment, use the boot menu to select the USB drive. If you're using artix, use the default credentials
 ```
 username: root
 password: artix
 ```
 
 Next open your luks partition
-
 ```sh
 cryptsetup luksOpen /dev/your-disk-lvm-partition alpha
 ```
@@ -32,10 +30,10 @@ Finally you can access to your system
 ```sh
 artix-chroot /mnt /bin/bash
 ```
+
 ## Update your LUKS passphrase
 
 Here is the command to update your passphrase
-
 ```sh
 cryptsetup luksChangeKey /dev/your-disk-lvm-partition -S 0
 ```
