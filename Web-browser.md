@@ -37,6 +37,23 @@ You can now freely add extensions using the web store.
 
 Here is a list of must have extensions on all the different browsers.
 - uBlock ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/), [Chromium](https://chromewebstore.google.com/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm))
+   - Enable advanced user mode and paste those rules to enable a more advanced blocking
+```sh
+no-csp-reports: * true
+no-large-media: behind-the-scene false
+* * 3p-frame block
+* * 3p-script block
+* cloudflare.com * noop
+* githubassets.com * noop
+behind-the-scene * * noop
+behind-the-scene * 1p-script noop
+behind-the-scene * 3p noop
+behind-the-scene * 3p-frame noop
+behind-the-scene * 3p-script noop
+behind-the-scene * image noop
+behind-the-scene * inline-script noop
+www.reddit.com redditstatic.com * noop
+```
 - User Agent Manager ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/user-agent-string-switcher/), [Chromium](https://chromewebstore.google.com/detail/user-agent-switcher-and-m/bhchdcejhohfmigjafbampogmaanbfkg))  
 - ClearURLs ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/clearurls/), [Chromium](https://chrome.google.com/webstore/detail/clearurls/lckanjgmijmafbedllaakclkaicjfmnk/))
 - LocalCDN ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/localcdn-fork-of-decentraleyes/), [Chromium](https://chrome.google.com/webstore/detail/localcdn/njdfdhgcmkocbgbhcioffdbicglldapd))
