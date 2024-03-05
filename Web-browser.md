@@ -17,8 +17,10 @@ yay -S ungoogled-chromium
 
 Start it using this command
 ```sh
-chromium --ozone-platform=wayland --disable-gpu
+chromium --ozone-platform=wayland
 ```
+
+Don't forget to change the flag ozone platform to `wayland` once you have access to the browser.
 
 ## Enable extensions support
 
