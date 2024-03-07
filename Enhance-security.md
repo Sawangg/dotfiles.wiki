@@ -175,7 +175,7 @@ noipv6
 
 You can check that you don't have any ipv6 left in your interfaces
 ```sh
-ip -c address
+ip -c addr
 ```
 
 You can now test pinging something with ipv6. It should fail!
