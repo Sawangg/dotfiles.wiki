@@ -173,7 +173,7 @@ noipv6rs
 noipv6
 ```
 
-If you disabled ipv6, check that you don't have any ipv6 left
+You can check that you don't have any ipv6 left in your interfaces
 ```sh
 ip -c address
 ```
@@ -182,6 +182,7 @@ You can now test pinging something with ipv6. It should fail!
 ```sh
 ping -6 wiki.archlinux.org
 ```
+
 # MAC address & Host randomization
 
 The MAC address of an interface is a unique identifier that can be used to track us. We're going to randomize it when we boot our system. To achieve that, we can install a GNU package called `macchager`
