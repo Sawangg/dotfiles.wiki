@@ -416,13 +416,13 @@ reboot
 
 # Connect to the internet
 
-We're going to start the dhcpcd service to get an ip adress
+Because we didn't install networkmanager, we're going to start the dhcpcd service to get an ip adress
 ```sh
 dinitctl enable dhcpcd
 dinitctl start dhcpcd
 ```
 
-Once it started, change your dns to whatever you want (don't use Google please) and prevent the file from being updated
+Once it started, change your dns to whatever you want (don't use Google please). You can prevent the file from being updated if you want your DNS configuration to be persistent.
 ```sh
 vim /etc/resolv.conf
 chattr +i /etc/resolv.conf
