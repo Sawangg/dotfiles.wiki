@@ -9,12 +9,7 @@ sudo usermod -aG seat,video,audio,input $(whoami)
 
 _You can check you groups using the `groups` command._
 
-Next, we're going to install `pam_rundir` to handle the creation of `XDG_RUNTIME_DIR`
-```sh
-sudo pacman -S pam_rundir
-```
-
-Make sure this line was added to `/etc/pam.d/system-login`
+We also previously added `pam_rundir` to our system. Make sure this line was added to `/etc/pam.d/system-login`
 ```
 -session    optional    pam_rundir.so
 ```
