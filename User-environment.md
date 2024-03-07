@@ -1,3 +1,5 @@
+We need to configure our user environment to be able to run graphical apps and more properly. We're going to start with seatd, a replacement of elogind.
+
 # Seatd
 
 We previously installed seatd so you just need to add your current user to those groups
@@ -7,22 +9,36 @@ sudo usermod -aG seat,video,audio,input $(whoami)
 
 _You can check you groups using the `groups` command._
 
-Next enable the service and start it if necessary
+Next, we're going to install `pam_rundir` to handle the creation of `XDG_RUNTIME_DIR`
+```sh
+sudo pacman -S pam_rundir
+```
+
+Make sure this line was added to `/etc/pam.d/system-login`
+```
+-session    optional    pam_rundir.so
+```
+
+Finally enable the service and start it if necessary
 ```sh
 sudo dinitctl enable seatd
+```
+
+We now have proper seat support. During your use of the system, you might install elogind as a dependency. You can forcefully remove it by running
+```sh
+sudo pacman -Rdd elogind
 ```
 
 # Dinit user services
 
 After **long hours** trying to figure this one out, execute the following commands
 ```sh
-sudo pacman -S turnstile turnstile-dinit pambase-turnstile pam_rundir
+sudo pacman -S turnstile turnstile-dinit pambase-turnstile
 ```
 
 Make sure you have this line in `/etc/pam.d/system-login` if it wasn't added automatically at the end of the file
 ```sh
 session    optional    pam_turnstile.so
--session    optional    pam_rundir.so
 ```
 
 Next enable the service **AS ROOT** and start it if necessary
