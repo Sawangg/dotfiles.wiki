@@ -2,7 +2,7 @@ We need to configure our user environment to be able to run graphical apps and m
 
 # Seatd
 
-We previously installed seatd so you just need to add your current user to those groups
+We previously installed seatd in the introduction, you just need to add your current user to those groups
 ```sh
 sudo usermod -aG seat,video,audio,input $(whoami)
 ```
