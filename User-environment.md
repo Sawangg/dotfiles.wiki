@@ -46,7 +46,7 @@ Next enable the service **AS ROOT** and start it if necessary
 sudo dinitctl enable turnstiled
 ```
 
-Exit your current session and log back in. You can now use `dinitctl list` as a non-root user. If you want to add your user services, place them in this folder `~/.config/dinit.d/`
+Exit your current session and log back in. You can now use `dinitctl list` as a non-root user. If you want to add your user services, place them in `~/.config/dinit.d/` and symlink to `~/.config/dinit.d/boot.d` if you want to start them when you log in.
 
 # Dbus as a user
 
