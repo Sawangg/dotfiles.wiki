@@ -19,7 +19,7 @@ Make sure this line was added to `/etc/pam.d/system-login`
 -session    optional    pam_rundir.so
 ```
 
-Finally enable the service and start it if necessary
+Finally enable the service as **ROOT** and start it if necessary
 ```sh
 sudo dinitctl enable seatd
 ```
