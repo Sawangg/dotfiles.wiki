@@ -7,7 +7,7 @@ We're going to install the `nvidia-dkms` drivers. Those are the propretary Nvidi
 sudo pacman -S nvidia-dkms
 ```
 
-Next Edit your `/etc/environment` with the following values
+Next edit your `/etc/environment` with the following values
 ```
 GBM_BACKEND=nvidia-drm
 __GLX_VENDOR_LIBRARY_NAME=nvidia
