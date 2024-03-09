@@ -1,4 +1,4 @@
-In the base installation, we didn't install any graphical drivers for our GPU. In this section, we're going to see 
+In the base installation, we didn't install any graphical drivers for our GPU. In this section, we're going to see the different configurations we need depending on our GPU manufacturer.
 
 # Nvidia
 
