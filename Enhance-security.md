@@ -129,7 +129,6 @@ sudo nft list ruleset
 We already installed the hardened version of the Linux kernel so we just have to tweak a few network kernel parameters
 ```sh
 sudo mkdir /etc/sysctl.d/
-sudo touch /etc/sysctl.d/99-network.conf
 sudo vim /etc/sysctl.d/99-network.conf
 ```
 
