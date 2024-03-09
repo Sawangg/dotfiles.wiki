@@ -15,6 +15,7 @@ ENABLE_VKBASALT=1
 LIBVA_DRIVER_NAME=nvidia
 WLR_BACKEND=vulkan
 ```
+_Keep in mind that environments variable work across your entire machine so if you want to use X11 for some reason you'll have to edit this_
 
 Now that we have set our environment values, we need to add the nvidia mkinitcpio modules. Edit `/etc/mkinitcpio.conf` and add
 ```sh
