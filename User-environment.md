@@ -1,4 +1,4 @@
-We need to configure our user environment to be able to run graphical apps and more properly. We're going to start with seatd, a replacement of elogind.
+We need to configure our user environment to be able to run graphical apps and more. Because we're not using either systemd or logind, it will be harder but if you follow this guide, you'll have all the necessary tools to properly manager your sessions, seats and dbus!
 
 # Seat tracker
 
