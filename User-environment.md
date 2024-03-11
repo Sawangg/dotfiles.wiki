@@ -1,6 +1,6 @@
 We need to configure our user environment to be able to run graphical apps and more properly. We're going to start with seatd, a replacement of elogind.
 
-# Seat tracker using seatd
+# Seat tracker
 
 We previously installed seatd in the introduction, you just need to add your current user to those groups
 ```sh
