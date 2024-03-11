@@ -1,3 +1,4 @@
 ```sh
-sudo pacman -S hyprlock
+sudo pacman -S brightnessctl
+yay -S hyprlock-git
 ```
