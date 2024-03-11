@@ -1,6 +1,6 @@
 We need to configure our user environment to be able to run graphical apps and more properly. We're going to start with seatd, a replacement of elogind.
 
-# Seatd
+# Seat tracker using seatd
 
 We previously installed seatd in the introduction, you just need to add your current user to those groups
 ```sh
@@ -20,7 +20,7 @@ sudo pacman -Rdd elogind
 
 # Dinit user services
 
-After **long hours** trying to figure this one out, execute the following commands
+Now that we have a seat tracker, we need a login tracker, that's where. Execute the following commands
 ```sh
 sudo pacman -S turnstile turnstile-dinit pambase-turnstile
 ```
@@ -29,6 +29,8 @@ Make sure you have this line in `/etc/pam.d/system-login` if it wasn't added aut
 ```sh
 session    optional    pam_turnstile.so
 ```
+
+Once you're sure that the line was added, open `/etc/turnstile/turnstiled.conf` and change the value of `manage_rundir` from `no` to `yes`
 
 Next enable the service **AS ROOT** and start it if necessary
 ```sh
@@ -50,7 +52,7 @@ smooth-recovery = true
 ready-notification = pipefd:3
 ```
 
-Since we want it to be started after the user logins, we're going to create a symlink like this
+Since we want it to be started after the user login, we're going to create a symlink like this
 ```sh
 ln -s ~/.config/dinit.d/dbus.user ~/.config/dinit.d/boot.d/
 ```
