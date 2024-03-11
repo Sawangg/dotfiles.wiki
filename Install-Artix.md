@@ -183,10 +183,10 @@ First we're going to install the base. I chose dinit but you can use runit openr
 basestrap -i /mnt base base-devel dinit
 ```
 
-Then we're going to chose linux-hardened for more security. We're also using seatd and pam_rundir instead of elogind
+Then we're going to chose linux-hardened for more security. We're also using seatd and turnstile instead of elogind. We're going to install turnstile later on.
 (TODO: try booster instead of mkinitcpio)
 ```sh
-basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpio seatd seatd-dinit pam_rundir dhcpcd dhcpcd-dinit
+basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpio seatd seatd-dinit dhcpcd dhcpcd-dinit
 ```
 
 And finally we're going to install additional packages
