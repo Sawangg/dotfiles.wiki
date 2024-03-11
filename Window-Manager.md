@@ -62,7 +62,7 @@ https://github.com/Zerodya/hyprfreeze
 
 The author of Hyprland created an additional package to get a nice color picker. Install it
 ```sh
-yay -S hyprpicker
+yay -S hyprpicker-git
 ```
 
 And add the bind in your Hyprland config (to use `-a` you need `wl-clipboard`)
