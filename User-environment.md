@@ -6,15 +6,9 @@ We previously installed seatd in the introduction, you just need to add your cur
 ```sh
 sudo usermod -aG seat,video,audio,input $(whoami)
 ```
-
 _You can check you groups using the `groups` command._
 
-We also previously added `pam_rundir` to our system. Make sure this line was added to `/etc/pam.d/system-login`
-```
--session    optional    pam_rundir.so
-```
-
-Finally enable the service as **ROOT** and start it if necessary
+Enable the service as **ROOT** and start it if necessary
 ```sh
 sudo dinitctl enable seatd
 ```
