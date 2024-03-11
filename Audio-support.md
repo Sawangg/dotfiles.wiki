@@ -38,6 +38,28 @@ ln -s ~/.config/dinit.d/pipewire.user ~/.config/dinit.d/boot.d
 ln -s ~/.config/dinit.d/wireplumber.user ~/.config/dinit.d/boot.d
 ```
 
+## Without systemd and elogind
+
+We need to disable some configs to support our systemd and elogind free system.
+```sh
+mkdir -p ~/.config/wireplumber/{bluetooth.lua.d,main.lua.d}
+touch ~/.config/wireplumber/bluetooth.lua.d/80-disable-logind.lua
+```
+
+Then edit `80-disable-logind.lua` and add
+```lua
+-- Disable arbitration of user allowance of bluetooth via D-Bus user session
+bluez_monitor.properties["with-logind"] = false
+```
+
+And create `~/.config/wireplumber/main.lua.d/80-disable-dbus.lua` with
+```lua
+-- Disable reserving devices via D-Bus user session
+alsa_monitor.properties["alsa.reserve"] = false
+-- Disable use of flatpak portal integration
+default_access.properties["enable-flatpak-portal"] = false
+```
+
 Exit your session and login. You should see all the services running using `dinitctl list`. If all the services are up, you should now have sound on your system!
 
 # Usefull commands
