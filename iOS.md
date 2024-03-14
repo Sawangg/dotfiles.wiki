@@ -8,7 +8,7 @@ To sideload any `ipa`, you can use Altserver to ease the process.
 
 If you want to display your iOS device screen and sounds on your Linux machine, you can do so by using `uxplay`.
 ```sh
-yay -S uxplay
+yay -S uxplay-git
 ```
 
 Start the avahi daemon and uxplay
