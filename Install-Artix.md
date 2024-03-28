@@ -71,6 +71,13 @@ dd bs=4096 if=/dev/urandom iflag=nocache of=/dev/your-disk oflag=direct status=p
 sync
 ```
 
+# Login to wifi
+
+```sh
+rfkill unblock wlan
+ip link set wlan0 up
+```
+
 # Create the Partitions
 
 ## Install parted
