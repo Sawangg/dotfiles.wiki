@@ -187,13 +187,13 @@ It's time to install all the necessary packages for your brand new os.
 
 First we're going to install the base. I chose dinit but you can use runit openrc or s6 and I also added seatd instead of elogind
 ```sh
-basestrap -i /mnt base base-devel dinit
+basestrap -i /mnt base base-devel dinit seatd seatd-dinit
 ```
 
 Then we're going to chose linux-hardened for more security. We're also using seatd and turnstile instead of elogind. We're going to install turnstile later on.
 (TODO: try booster instead of mkinitcpio)
 ```sh
-basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpio seatd seatd-dinit dhcpcd dhcpcd-dinit
+basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpio dhcpcd dhcpcd-dinit
 ```
 
 And finally we're going to install additional packages
