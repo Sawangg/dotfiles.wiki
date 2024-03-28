@@ -176,7 +176,7 @@ mount /dev/alpha/volRoot /mnt
 mkdir -p /mnt/boot/efi
 mount /dev/your-disk-1 /mnt/boot/efi
 mkdir /mnt/home
-mount /dev/alpha/volUser
+mount /dev/alpha/volUser /mnt/home
 ```
 
 We did it! We can finally install Artix to our system.
