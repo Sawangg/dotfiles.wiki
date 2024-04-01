@@ -5,7 +5,7 @@ sudo dinitctl enable dockerd # Don't forget sudo to start the service as root
 ```
 We can add the current user to use Docker by running
 ```sh
-sudo usermod -aG $(whoami)
+sudo usermod -aG docker $(whoami)
 sudo setfacl --modify user:$(whoami):rw /var/run/docker.sock
 ```
 Now you can run any Docker commands as a user
