@@ -1,0 +1,21 @@
+# Install
+
+```sh
+sudo pacman -S keepassxc
+```
+
+You can then run the GUI like any other app.
+
+# Sync your database
+
+We're going to use rclone for this.
+
+Donwload
+```sh
+curl https://rclone.org/install.sh | sudo bash
+```
+
+and run (in my case I used 44.SFTP)
+```sh
+rclone config
+```
