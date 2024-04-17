@@ -7,6 +7,7 @@ Follow [this article](https://wiki.archlinux.org/title/KVM) to see if your hardw
 # QEMU
 
 ```sh
-sudo pacman -S qemu-desktop libvirt libvirt-dinit virt-manager
+sudo pacman -S qemu-desktop libvirt libvirt-dinit virt-manager dbus dbus-dinit
+sudo dinitctl enable dbus
 sudo dinitctl enable libvirtd
 ```
