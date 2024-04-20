@@ -425,7 +425,7 @@ reboot
 
 Because we didn't install `networkmanager`, we're going to enable the `dhcpcd` service as root to get an ip adress
 ```sh
-dinitctl enable dhcpcd
+sudo dinitctl enable dhcpcd
 ```
 
 Once it started, change your dns to whatever you want (don't use Google please). You can prevent the file from being updated if you want your DNS configuration to be persistent.
