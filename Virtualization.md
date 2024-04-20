@@ -13,4 +13,5 @@ sudo dinitctl enable dnsmasq
 sudo dinitctl enable libvirtd
 sudo usermod -aG libvirt $(whoami)
 sudo usermod -aG dnsmasq $(whoami)
+sudo virsh net-start default 
 ```
