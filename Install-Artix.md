@@ -76,6 +76,11 @@ sync
 ```sh
 rfkill unblock wlan
 ip link set wlan0 up
+wpa_cli
+add_network
+set_network (id) ssid "myssid"
+set_network (id) psk "mypassword"
+enable_network (id)
 ```
 
 # Create the Partitions
@@ -189,7 +194,7 @@ It's time to install all the necessary packages for your brand new os.
 
 First we're going to install the base. I chose dinit but you can use runit openrc or s6 and I also added seatd instead of elogind
 ```sh
-basestrap -i /mnt base base-devel dinit seatd seatd-dinit
+basestrap -i /mnt base base-devel dinit seatd seatd-dinit dbus-dinit
 ```
 
 Then we're going to chose linux-hardened for more security. We're also using seatd and turnstile instead of elogind. We're going to install turnstile later on.
@@ -428,6 +433,7 @@ reboot
 Because we didn't install `networkmanager`, we're going to enable the `dhcpcd` service as root to get an ip adress
 ```sh
 sudo dinitctl enable dhcpcd
+sudo dinitctl enable dbus
 ```
 
 Once it started, change your dns to whatever you want (don't use Google please). You can prevent the file from being updated if you want your DNS configuration to be persistent.
