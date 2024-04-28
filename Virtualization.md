@@ -10,7 +10,6 @@ Follow [this article](https://wiki.archlinux.org/title/KVM) to see if your hardw
 sudo pacman -S qemu-desktop libvirt libvirt-dinit dnsmasq dnsmasq-dinit virt-manager
 sudo dinitctl enable dnsmasq
 sudo dinitctl enable libvirtd
-sudo usermod -aG libvirt $(whoami)
-sudo usermod -aG dnsmasq $(whoami)
+sudo usermod -aG libvirt,dnsmasq $(whoami)
 sudo virsh net-start default 
 ```
