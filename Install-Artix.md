@@ -73,6 +73,7 @@ sync
 
 # Login to wifi
 
+We're going to need to connect to the network to install the necessary packages. Follow those steps to connect using `wpa_supplicant` provided in the live install of Artix.
 ```sh
 rfkill unblock wlan
 ip link set wlan0 up
@@ -200,7 +201,7 @@ basestrap -i /mnt base base-devel dinit seatd seatd-dinit dbus-dinit
 Then we're going to chose linux-hardened for more security. We're also using seatd and turnstile instead of elogind. We're going to install turnstile later on.
 (TODO: try booster instead of mkinitcpio)
 ```sh
-basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpio dhcpcd dhcpcd-dinit iwd iwd-dinit
+basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpio dhcpcd dhcpcd-dinit iwd iwd-dinit acpid acpid-dinit
 ```
 
 And finally we're going to install additional packages
