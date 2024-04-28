@@ -26,6 +26,7 @@
 
 # Others
 
+[VPN](https://github.com/Sawangg/dotfiles/wiki/VPN)  
 [Virtualization](https://github.com/Sawangg/dotfiles/wiki/Virtualization)  
 [Debug Live](https://github.com/Sawangg/dotfiles/wiki/Debug-after-install)  
 [Manage your packages](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages)   
