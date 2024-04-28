@@ -6,10 +6,18 @@ Follow [this article](https://wiki.archlinux.org/title/KVM) to see if your hardw
 
 # QEMU
 
+Install all the necessaries dependencies and start the services.
 ```sh
 sudo pacman -S qemu-desktop libvirt libvirt-dinit dnsmasq dnsmasq-dinit virt-manager
 sudo dinitctl enable dnsmasq
 sudo dinitctl enable libvirtd
 sudo usermod -aG libvirt,dnsmasq $(whoami)
-sudo virsh net-start default 
+```
+
+## Network
+
+You need to setup the network so your VMs will be able to access the internet.
+```sh
+sudo EDITOR=vim virsh net-edit default
+sudo virsh net-start default
 ```
