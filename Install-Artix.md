@@ -71,9 +71,9 @@ dd bs=4096 if=/dev/urandom iflag=nocache of=/dev/your-disk oflag=direct status=p
 sync
 ```
 
-# Login to wifi
+# Login to the network
 
-We're going to need to connect to the network to install the necessary packages. Follow those steps to connect using `wpa_supplicant` provided in the live install of Artix.
+We're going to need to connect to the network to install the necessary packages. Follow those steps to connect to the WIFI using `wpa_supplicant` provided in the live install of Artix.
 ```sh
 rfkill unblock wlan
 ip link set wlan0 up
