@@ -168,7 +168,9 @@ mkfs.ext4 -L HOME /dev/alpha/volUser
 
 ## Mount the partitions
 
-We can finally mount our newly created partitions
+We can finally mount our newly created partitions. 
+
+If you get an error about `ext4` being unrecognized, run `modprobe ext4` and check if you get an error. If it is unknown, reboot your system and follow the next steps.
 
 ```sh
 swapon /dev/alpha/volSwap
