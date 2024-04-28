@@ -15,7 +15,7 @@
 [Login Screen](https://github.com/Sawangg/dotfiles/wiki/Login-Screen)  
 [Lock Screen](https://github.com/Sawangg/dotfiles/wiki/Lock-Screen)  
 
-## Applications
+# Applications
 
 [AltServer](https://github.com/Sawangg/dotfiles/wiki/Altserver)  
 [Web browser](https://github.com/Sawangg/dotfiles/wiki/Web-browser)  
