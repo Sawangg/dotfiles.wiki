@@ -432,10 +432,18 @@ reboot
 
 Because we didn't install `networkmanager`, we're going to enable the `dhcpcd` service as root to get an ip adress
 ```sh
-sudo dinitctl enable dhcpcd
 sudo dinitctl enable dbus
+sudo dinitctl enable dhcpcd
+```
+## Wifi
+
+If you installed `iwd` in the basestrap, you can connect to the wifi by running
+
+```sh
 sudo dinitctl enable iwd
 ```
+
+### DNS
 
 Once it started, change your dns to whatever you want (don't use Google please). You can prevent the file from being updated if you want your DNS configuration to be persistent.
 ```sh
