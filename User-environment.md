@@ -13,7 +13,7 @@ Enable the service as **ROOT** and start it if necessary
 sudo dinitctl enable seatd
 ```
 
-We now have proper seat support. During your use of the system, you might install elogind as a dependency. You can forcefully remove it by running
+We now have proper seat support. During your use of the system, you might install elogind as a dependency (especially when installing a package with polkit). You can forcefully remove it by running
 ```sh
 sudo pacman -Rdd elogind
 ```
