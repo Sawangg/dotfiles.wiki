@@ -441,6 +441,8 @@ If you installed `iwd` in the basestrap, you can connect to the wifi by running
 
 ```sh
 sudo dinitctl enable iwd
+iwctl
+station name connect SSID
 ```
 
 ### DNS
