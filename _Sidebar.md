@@ -17,7 +17,7 @@
 
 ## Applications
 
-[AltServer](https://github.com/Sawangg/dotfiles/wiki/Altserver)
+[AltServer](https://github.com/Sawangg/dotfiles/wiki/Altserver)  
 [Web browser](https://github.com/Sawangg/dotfiles/wiki/Web-browser)  
 [Neovim](https://github.com/Sawangg/dotfiles/wiki/Neovim)  
 [Taskmanager](https://github.com/Sawangg/dotfiles/wiki/Taskmanager)  
