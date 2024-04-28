@@ -14,3 +14,7 @@ Make sure your config does not contain ipv6 addresses. Move your config file to 
 ```sh
 wg-quick up myconf
 ```
+
+# SSH and SFTP
+
+Install `openssh` to be able to use this 
