@@ -8,7 +8,6 @@ Follow [this article](https://wiki.archlinux.org/title/KVM) to see if your hardw
 
 ```sh
 sudo pacman -S qemu-desktop libvirt libvirt-dinit dnsmasq dnsmasq-dinit virt-manager
-sudo dinitctl enable dbus
 sudo dinitctl enable dnsmasq
 sudo dinitctl enable libvirtd
 sudo usermod -aG libvirt $(whoami)
