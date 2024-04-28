@@ -23,23 +23,30 @@ Go to `/etc/pacman.conf` and add at the bottom
 Server = https://universe.artixlinux.org/$arch
 ```
 
+Run this to update
+```sh
+sudo pacman -Sy
+```
+
 ### Arch repositories
 
-Artix Linux supports the use of the Arch Linux repositories. To add them append your `/etc/pacman.conf` and add whatever Arch Linux repository you want, for example the `extra` repository. 
+Artix Linux supports the use of the Arch Linux repositories. 
+
+Add this package to enable support
+```sh
+sudo pacman -S artix-archlinux-support
+sudo pacman-key --populate archlinux
+```
+
+Append your `/etc/pacman.conf` and add whatever Arch Linux repository you want, for example the `extra` repository. 
 ```
 [extra]
 Include = /etc/pacman.d/mirrorlist-arch
 ```
 _If you want the community repository, all you have to do is change the `extra` to `community`._
  
-Then add this package to enable support and update your databases
 ```sh
-sudo pacman -Syu artix-archlinux-support
-```
-
-Finally update your pacman keys
-```sh
-sudo pacman-key --populate archlinux
+sudo pacman -Sy
 ```
 
 You can now install packages from the `extra` Arch repository.
