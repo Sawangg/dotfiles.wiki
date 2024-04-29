@@ -35,7 +35,7 @@ alsa_monitor.properties["alsa.reserve"] = false
 default_access.properties["enable-flatpak-portal"] = false
 ```
 
-Exit your session and login. You should see all the services running using `dinitctl list`. If all the services are up, you should now have sound on your system!
+Exit your session and login. You should see all the services running using `dinitctl list`. If all the services are up and running, you should now have sound on your system!
 
 # Usefull commands
 
