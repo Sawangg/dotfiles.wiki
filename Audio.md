@@ -2,7 +2,7 @@ In this section we're going to add audio to our system. We're going to setup a b
 
 # Packages
 
-We're going to install 3 packages
+We're going to install these packages
 ```sh
 sudo pacman -S pipewire pipewire-dinit wireplumber wireplumber-dinit pipewire-alsa 
 ```
