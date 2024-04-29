@@ -2,7 +2,6 @@
 
 [Introduction](https://github.com/Sawangg/dotfiles/wiki/Home)  
 [Installation](https://github.com/Sawangg/dotfiles/wiki/Install-Artix)  
-[Enhance security](https://github.com/Sawangg/dotfiles/wiki/Enhance-security)  
 [User environment](https://github.com/Sawangg/dotfiles/wiki/User-environment)  
 [Graphics](https://github.com/Sawangg/dotfiles/wiki/Graphics-support)  
 [Audio](https://github.com/Sawangg/dotfiles/wiki/Audio)  
@@ -27,6 +26,7 @@
 
 # Others
 
+[Enhance security](https://github.com/Sawangg/dotfiles/wiki/Enhance-security)  
 [VPN](https://github.com/Sawangg/dotfiles/wiki/VPN)  
 [Virtualization](https://github.com/Sawangg/dotfiles/wiki/Virtualization)  
 [Debug Live](https://github.com/Sawangg/dotfiles/wiki/Debug-after-install)  
