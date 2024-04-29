@@ -45,5 +45,4 @@ Because we're not using elogind, we don't have proper user dbus support. We're g
 ```sh
 sudo pacman -S dbus-dinit-user
 ```
-
-You can now exit the session and relogin. If you execute `dinitctl list` you should see your newly created service running.
+This service will now start when another service like `pipewire` requires a dbus session.
