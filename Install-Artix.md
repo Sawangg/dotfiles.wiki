@@ -86,8 +86,6 @@ enable_network (id)
 
 # Create the Partitions
 
-## Install parted
-
 We're going to use the parted tool to create our partitions. Let's download it
 ```sh
 pacman -Syu
