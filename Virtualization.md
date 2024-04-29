@@ -21,8 +21,7 @@ You need to setup the network so your VMs will be able to access the internet. F
 sudo virsh net-start default
 ```
 
-Next we're going to use the helper called `qemu-bridge-helper`. Check that you have ip forwarding enabled in `/etc/sysctl.d/99-network.conf`
-
+Next we're going to use the helper called `qemu-bridge-helper`. Check that you have ip forwarding enabled in `/etc/sysctl.d/99-network.conf` and run
 ```sh
 sudo echo "allow virbr0" > /etc/qemu/bridge.conf
 sudo chown root:kvm /etc/qemu/bridge.conf
