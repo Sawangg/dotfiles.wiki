@@ -4,41 +4,16 @@ In this section we're going to add audio to our system. We're going to setup a b
 
 We're going to install 3 packages
 ```sh
-sudo pacman -S pipewire pipewire-alsa wireplumber
+sudo pacman -S pipewire pipewire-dinit pipewire-alsa wireplumber wireplumber-dinit
 ```
 
-Once installed, let's create our 2 user services with dinit. If you haven't setup dinit user services yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/User-environment#dinit-user-services).
-
-# Services
-
-First we're going to create the pipewire service. Go to `~/.config/dinid.d` and create `pipewire.user` with the content
-```
-type = process
-load-options = sub-vars
-logfile = $HOME/.local/share/dinit/pipewire.log
-command = pipewire 
-restart = true
-depends-on = dbus.user
-```
-
-Next, let's create our `wireplumber.user` service
-```
-type = process
-load-options = sub-vars
-logfile = $HOME/.local/share/dinit/wireplumber.log
-command = wireplumber
-restart = true
-smooth-recovery = true
-depends-on = pipewire.user
-```
-
-Don't forget to symlink them so they can start with your user session
+Once installed, let's enable our 2 user services with dinit (don't use SUDO). If you haven't setup dinit user services yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/User-environment#dinit-user-services).
 ```sh
-ln -s ~/.config/dinit.d/pipewire.user ~/.config/dinit.d/boot.d
-ln -s ~/.config/dinit.d/wireplumber.user ~/.config/dinit.d/boot.d
+dinitctl enable pipewire
+dinitctl enable wireplumber
 ```
 
-## Without systemd and elogind
+# Without systemd and elogind
 
 We need to disable some configs to support our systemd and elogind free system.
 ```sh
