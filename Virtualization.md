@@ -29,4 +29,4 @@ sudo chmod 0660 /etc/qemu/bridge.conf
 sudo chmod u+s /usr/lib/qemu/qemu-bridge-helper
 ```
 
-Now you can create a VM and assign the default network to it.
+Now you can create a VM and assign a bridge network with `vibr0` as the interface.
