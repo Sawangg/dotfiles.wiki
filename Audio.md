@@ -13,7 +13,7 @@ dinitctl enable pipewire
 dinitctl enable wireplumber
 ```
 
-# Without systemd and elogind
+## Handle the lack of systemd and elogind
 
 We need to disable some configs to support our systemd and elogind free system.
 ```sh
