@@ -4,7 +4,7 @@ In this section we're going to add audio to our system. We're going to setup a b
 
 We're going to install 3 packages
 ```sh
-sudo pacman -S pipewire pipewire-dinit pipewire-alsa wireplumber wireplumber-dinit
+sudo pacman -S pipewire pipewire-dinit wireplumber wireplumber-dinit pipewire-alsa 
 ```
 
 Once installed, let's enable our 2 user services with dinit (don't use SUDO). If you haven't setup dinit user services yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/User-environment#dinit-user-services).
