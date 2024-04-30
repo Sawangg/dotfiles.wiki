@@ -191,7 +191,7 @@ We did it! We can finally install Artix to our system.
 
 It's time to install all the necessary packages for your brand new os.
 
-First we're going to install the base. I chose dinit but you can use runit openrc or s6 and I also added seatd instead of elogind
+First we're going to install the base. I chose dinit but you can use runit openrc or s6 and I also added seatd instead of elogind to keep the philosophy of Artix
 ```sh
 basestrap -i /mnt base base-devel dinit seatd seatd-dinit dbus-dinit
 ```
