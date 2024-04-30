@@ -27,7 +27,7 @@ Locate the ISO you downloaded on your machine and use a tool like dd on Linux or
 
 Here is the command to flash the USB on Linux
 ```sh
-sudo dd bs=4M if=path/to/artix-base-dinit-x86_64.iso of=/dev/my-usb conv=fsync oflag=direct status=progress
+dd bs=4M if=path/to/artix-base-dinit-x86_64.iso of=/dev/my-usb conv=fsync oflag=direct status=progress
 ```
 
 Once the USB is flashed, plug the USB in your PC when it's shutdown, press the boot menu choice key or change the bootable order in your BIOS and boot onto the USB.
