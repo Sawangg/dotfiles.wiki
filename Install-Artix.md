@@ -25,7 +25,7 @@ During this guide, I will reference the disk as either `/dev/your-disk` or a var
 
 Locate the ISO you downloaded on your machine and use a tool like dd on Linux or Rufus on Windows to flash the usb.
 
-Here is the command to flash the USB on Linux
+Here is the command to run as root to flash the USB on Linux
 ```sh
 dd bs=4M if=path/to/artix-base-dinit-x86_64.iso of=/dev/my-usb conv=fsync oflag=direct status=progress
 ```
