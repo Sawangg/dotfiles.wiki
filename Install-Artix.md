@@ -300,13 +300,13 @@ passwd myuser
 usermod -aG wheel,storage,power myuser
 ```
 
-We need to enable the use of sudo. To do that execute
+We need to enable the use of doas for the wheel group. To do that create `doas.conf`
 ```sh
-EDITOR=vim visudo
+vim /etc/doas.conf
 ```
-And go to line 108 and uncomment this line
+And add 
 ```
-%wheel ALL=(ALL:ALL) ALL
+permit :wheel
 ```
 
 ## Kernel parameters
