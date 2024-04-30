@@ -246,6 +246,13 @@ Set your new root password
 passwd
 ```
 
+## Doas I do and remove sudo
+
+Since we're using `doas` instead of `sudo` and for whatever reason `sudo` is a dependency of `base-devel`, we will remove it now
+```sh
+pacman -Rdd sudo
+```
+
 ## Locale, Timezone, Hostname and Hosts
 
 First we need to generate our local. It is recommanded to use en_US
