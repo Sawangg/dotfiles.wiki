@@ -23,6 +23,7 @@
 [Docker](https://github.com/Sawangg/dotfiles/wiki/Docker)  
 [Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
 [Wine](https://github.com/Sawangg/dotfiles/wiki/Wine)  
+[Zoxide](https://github.com/Sawangg/dotfiles/wiki/Zoxide)  
 
 # Others
 
