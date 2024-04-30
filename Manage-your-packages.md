@@ -12,6 +12,13 @@ cd ..
 sudo rm -r yay
 ```
 
+## Doas & Sudo
+
+Because our system doesn't use `sudo`, we need to create an alias in our `~/.bashrc` to run `doas` instead of `sudo`
+```sh
+alias yay='yay --sudo doas --sudoflags -- --save'
+```
+
 Now we should be able to use the yay command
 
 # Add additional repositories
