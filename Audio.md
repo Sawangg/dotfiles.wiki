@@ -4,10 +4,10 @@ In this section we're going to add audio to our system. We're going to setup a b
 
 We're going to install these packages
 ```sh
-sudo pacman -S pipewire pipewire-dinit wireplumber wireplumber-dinit pipewire-alsa 
+doas pacman -S pipewire pipewire-dinit wireplumber wireplumber-dinit pipewire-alsa 
 ```
 
-Once installed, let's enable our 2 user services with dinit (don't use SUDO). If you haven't setup dinit user services yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/User-environment#dinit-user-services).
+Once installed, let's enable our 2 user services with dinit (don't use DOAS). If you haven't setup dinit user services yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/User-environment#dinit-user-services).
 ```sh
 dinitctl enable pipewire
 dinitctl enable wireplumber
@@ -60,7 +60,7 @@ More info here: [https://wiki.archlinux.org/title/WirePlumber](https://wiki.arch
 
 To be able to pause a media and more, we're going to install the `playerctl` package in the `extra` Arch Linux repository. If you don't have setup this repository yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages#arch-repositories).
 ```sh
-sudo pacman -S playerctl
+doas pacman -S playerctl
 ```
 
 Now you're able to use the `playerctl` commands such the pause command to pause the audio currently playing.
