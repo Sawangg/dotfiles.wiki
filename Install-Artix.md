@@ -312,9 +312,17 @@ We need to enable the use of doas for the wheel group. To do that create `doas.c
 vim /etc/doas.conf
 ```
 And add 
-```
+```sh
 permit :wheel
 ```
+
+### Optional
+
+If you wan to persist your password in your terminal after you used it once, you can change the `doas.conf` to this
+```sh
+permit persist :wheel
+```
+
 
 ## Kernel parameters
 
