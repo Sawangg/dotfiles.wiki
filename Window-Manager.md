@@ -24,7 +24,7 @@ yay -S alacritty-git
 
 We're going to use `wofi` to start our applications
 ```sh
-sudo pacman -S wofi
+doas pacman -S wofi
 ```
 
 ## Notification daemon
@@ -37,7 +37,7 @@ TODO: https://github.com/dunst-project/dunst
 yay -S eww-wayland --mflags "--skippgpcheck"
 ```
 ```sh
-sudo pacman -S socat jq
+doas pacman -S socat jq
 ```
 
 TODO: https://github.com/elkowar/eww
@@ -46,7 +46,7 @@ TODO: https://github.com/elkowar/eww
 
 Screenshoting can be achieved using two packages called `grim` and `slurp`.
 ```
-sudo pacman -S grim slurp
+doas pacman -S grim slurp
 ```
 
 Now we can create a bind in our Hyprland config. Don't forget the `wl-clipboard` support we added previously
