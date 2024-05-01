@@ -323,6 +323,8 @@ If you wan to persist your password in your terminal after you used it once, you
 permit persist :wheel
 ```
 
+Keep in mind that this is not as secure as typing your password every time.
+
 
 ## Kernel parameters
 
