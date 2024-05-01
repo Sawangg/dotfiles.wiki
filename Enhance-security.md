@@ -1,5 +1,3 @@
-We now have a bare bone encrypted system. It is still better than 90% of computer users but we're still vulnerable to all kind of attacks. In this chapter, we're going to increase our security before configuring our user environment.
-
 # Secure boot
 
 We're going to protect our machine to prevent tempering with the boot process. To do that, we're going to use the secure boot functionnality from our BIOS. We're also going to create our own keys and sign any EFI binaries so we're in complete control of our machine. This will prevent all kind of attacks such as an Evil Maid attack or prevent any third party control of your secure BIOS keys. Of course, you'll have to keep your private key secure or else an attacker could simply sign a malicious binary with your keys. We're going to install the following packages
