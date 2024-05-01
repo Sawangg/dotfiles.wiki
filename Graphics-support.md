@@ -4,7 +4,7 @@ In the base installation, we didn't install any graphical drivers for our GPU. I
 
 We're going to install the `nvidia-dkms` drivers. Those are the propretary Nvidia drivers that works well on my machine. Because we installed the hardened kernel, we need to use the `dkms` version, even if we choose the open drivers.
 ```sh
-sudo pacman -S nvidia-dkms
+doas pacman -S nvidia-dkms
 ```
 
 Next edit your `/etc/environment` with the following values
@@ -23,7 +23,7 @@ MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 ```
 Save and run the next command to generate a new image.
 ```sh
-sudo mkinitcpio -P
+doas mkinitcpio -P
 ```
 
 Finally, we need to edit our default GRUB config to add a kernel flag. Open `/etc/default/grub` and add at the end of `GRUB_CMDLINE_LINUX_DEFAULT` the following
@@ -32,7 +32,7 @@ GRUB_CMDLINE_LINUX_DEFAULT="nvidia_drm.modeset=1"
 ```
 Save and run to update your config
 ```sh
-sudo grub-mkconfig -o /boot/grub/grub.cfg
+doas update-grub
 ```
 
 Reboot your pc and you should have your Nvidia graphicial drivers installed properly on your machine.
