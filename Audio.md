@@ -4,7 +4,7 @@ In this section we're going to add audio to our system. We're going to setup a b
 
 We're going to install these packages
 ```sh
-doas pacman -S pipewire pipewire-dinit wireplumber wireplumber-dinit pipewire-alsa 
+doas pacman -S pipewire pipewire-dinit wireplumber wireplumber-dinit pipewire-alsa pipewire-jack
 ```
 
 Once installed, let's enable our 2 user services with dinit (don't use DOAS). If you haven't setup dinit user services yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/User-environment#dinit-user-services).
