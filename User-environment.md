@@ -4,25 +4,25 @@ We need to configure our user environment to be able to run graphical apps and m
 
 We previously installed seatd in the introduction, you just need to add your current user to those groups
 ```sh
-sudo usermod -aG seat,video,audio,input $(whoami)
+doas usermod -aG seat,video,audio,input $(whoami)
 ```
 _You can check you groups using the `groups` command._
 
 Enable the service as **ROOT** and start it if necessary
 ```sh
-sudo dinitctl enable seatd
+doas dinitctl enable seatd
 ```
 
 We now have proper seat support. During your use of the system, you might install elogind as a dependency (especially when installing a package with polkit). You can forcefully remove it by running
 ```sh
-sudo pacman -Rdd elogind
+doas pacman -Rdd elogind
 ```
 
 # Dinit user services
 
 Now that we have a seat tracker, we need a login tracker, that's where. Execute the following commands
 ```sh
-sudo pacman -S turnstile turnstile-dinit pambase-turnstile
+doas pacman -S turnstile turnstile-dinit pambase-turnstile
 ```
 
 Make sure you have this line in `/etc/pam.d/system-login` if it wasn't added automatically at the end of the file
@@ -34,7 +34,7 @@ Once you're sure that the line was added, open `/etc/turnstile/turnstiled.conf` 
 
 Next enable the service **AS ROOT** and start it if necessary
 ```sh
-sudo dinitctl enable turnstiled
+doas dinitctl enable turnstiled
 ```
 
 Exit your current session and log back in. You can now use `dinitctl list` as a non-root user. If you want to add your user services, place them in `~/.config/dinit.d/` and symlink to `~/.config/dinit.d/boot.d` if you want to start them when you log in.
@@ -43,6 +43,6 @@ Exit your current session and log back in. You can now use `dinitctl list` as a 
 
 Because we're not using elogind, we don't have proper user dbus support. We're going to install a package that does that for us
 ```sh
-sudo pacman -S dbus-dinit-user
+doas pacman -S dbus-dinit-user
 ```
 This service will now start when another service like `pipewire` requires a dbus session.
