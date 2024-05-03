@@ -27,6 +27,7 @@
 
 # Others
 
+[Performance optimisation](https://github.com/Sawangg/dotfiles/wiki/Performance-optimisation)  
 [Enhance security](https://github.com/Sawangg/dotfiles/wiki/Enhance-security)  
 [VPN](https://github.com/Sawangg/dotfiles/wiki/VPN)  
 [Virtualization](https://github.com/Sawangg/dotfiles/wiki/Virtualization)  
