@@ -19,3 +19,9 @@ and run (in my case I used 44.SFTP)
 ```sh
 rclone config
 ```
+
+# Store git credentials
+
+```sh
+yay -S git-credential-keepassxc
+```
