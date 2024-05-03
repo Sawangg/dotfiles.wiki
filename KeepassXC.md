@@ -1,7 +1,7 @@
 # Install
 
 ```sh
-sudo pacman -S keepassxc
+doas pacman -S keepassxc
 ```
 
 You can then run the GUI like any other app.
