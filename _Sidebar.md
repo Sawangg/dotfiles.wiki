@@ -17,11 +17,12 @@
 # Applications
 
 [AltServer](https://github.com/Sawangg/dotfiles/wiki/Altserver)  
-[Web browser](https://github.com/Sawangg/dotfiles/wiki/Web-browser)  
-[Neovim](https://github.com/Sawangg/dotfiles/wiki/Neovim)  
-[Taskmanager](https://github.com/Sawangg/dotfiles/wiki/Taskmanager)  
 [Docker](https://github.com/Sawangg/dotfiles/wiki/Docker)  
+[KeepassXC](https://github.com/Sawangg/dotfiles/wiki/KeepassXC)  
+[Neovim](https://github.com/Sawangg/dotfiles/wiki/Neovim)  
 [Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
+[Taskmanager](https://github.com/Sawangg/dotfiles/wiki/Taskmanager)  
+[Web browser](https://github.com/Sawangg/dotfiles/wiki/Web-browser)  
 [Wine](https://github.com/Sawangg/dotfiles/wiki/Wine)  
 [Zoxide](https://github.com/Sawangg/dotfiles/wiki/Zoxide)  
 
