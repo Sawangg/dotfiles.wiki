@@ -24,4 +24,7 @@ rclone config
 
 ```sh
 yay -S git-credential-keepassxc
+git-credential-keepassxc caller me
+git-credential-keepassxc configure
+git config --global --replace-all credential.helper 'keepassxc --git-groups'
 ```
