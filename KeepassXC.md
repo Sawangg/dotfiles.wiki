@@ -36,4 +36,7 @@ git config --global --replace-all credential.helper 'keepassxc --git-groups'
 
 # Store SSH keys
 
-Go to KeepassXC settings and enable the SSH-agent setting.
+Go to KeepassXC settings and enable the SSH-agent setting. Make sure your ssh-agent is running by executing `ssh-add -l`. If you get an error, add `eval "$(ssh-agent)"` in your `.bashrc` for example if using bash.
+
+Next, generate a key
+
