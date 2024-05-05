@@ -20,6 +20,10 @@ and run (in my case I used 44.SFTP)
 rclone config
 ```
 
+# Browser support
+
+You can enable the browser support for your browser of choice by going to the settings and enabling it. Don't forget to install the extension in your browser.
+
 # Store git credentials
 
 ```sh
@@ -29,3 +33,7 @@ git-credential-keepassxc caller add --uid "$(id -u)" --gid "$(id -g)" "$(command
 git-credential-keepassxc configure
 git config --global --replace-all credential.helper 'keepassxc --git-groups'
 ```
+
+# Store SSH keys
+
+Go to KeepassXC settings and enable the SSH-agent setting.
