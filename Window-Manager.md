@@ -29,18 +29,9 @@ doas pacman -S wofi
 
 ## Notification daemon
 
-TODO: https://github.com/dunst-project/dunst
-
-## Bar
-
 ```sh
-yay -S eww-wayland --mflags "--skippgpcheck"
+doas pacman -S libnotify dunst
 ```
-```sh
-doas pacman -S socat jq
-```
-
-TODO: https://github.com/elkowar/eww
 
 ## Screenshot
 
