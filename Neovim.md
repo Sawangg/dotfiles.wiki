@@ -1,7 +1,7 @@
 # Install
 
 ```sh
-doas pacman -S neovim fzf
+doas pacman -S neovim fzf tokei
 ```
 
 # tmux
