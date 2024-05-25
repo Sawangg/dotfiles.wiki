@@ -10,9 +10,9 @@ doas dinitctl enable wireguard # Will connect to the wg0 interface when started
 
 # Connect
 
-Make sure your config does not contain ipv6 addresses. Move your config file to `/etc/wireguard` and ru
+Make sure your config does not contain ipv6 addresses. Move your config file (in this example `wg0.conf`) to `/etc/wireguard` and run
 ```sh
-wg-quick up myconf
+wg-quick up wg0
 ```
 
 # SSH and SFTP
