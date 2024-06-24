@@ -14,4 +14,13 @@ fc-cache
 We also need to add atleast one emoji font on our system. I'm using `openmoji` but you can install any emoji pack you want
 ```sh
 yay -S otf-openmoji
+fc-cache
+```
+
+# International
+
+To support extra fonts such as Korean and Japanese, install this font
+```
+yay -S ttf-kopubworld
+fc-cache
 ```
