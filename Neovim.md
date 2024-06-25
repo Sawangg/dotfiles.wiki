@@ -1,7 +1,7 @@
 # Install
 
 ```sh
-doas pacman -S neovim fzf tokei
+doas pacman -S neovim fzf ripgrep fd
 ```
 
 # tmux
@@ -9,4 +9,10 @@ doas pacman -S neovim fzf tokei
 ```sh
 doas pacman -S tmux
 git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+```
+
+# Tokei
+
+```sh
+doas pacman -S tokei
 ```
