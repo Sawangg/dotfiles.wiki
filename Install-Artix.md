@@ -204,7 +204,7 @@ basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpi
 
 And finally we're going to install additional packages
 ```sh
-basestrap -i /mnt doas vim git amd-ucode fastfetch
+basestrap -i /mnt doas vim git amd-ucode fastfetch man
 ```
 
 Feel free to replace the amd-ucode with the necessary drivers for your CPU (intel-ucode). We're going to install GPU drivers later on.
