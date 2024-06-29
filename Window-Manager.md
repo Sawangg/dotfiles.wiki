@@ -60,3 +60,8 @@ And add the bind in your Hyprland config (to use `-a` you need `wl-clipboard`)
 ```
 bind = $mainMod, H, exec, hyprpicker -a -r -n
 ```
+
+## Idle
+```sh
+doas pacman -S hypridle
+```
