@@ -17,7 +17,7 @@ hyprctl version
 
 We're going to use the Alacritty terminal emulator instead of kitty. It is a fast emulator accelerated by your GPU and does not have any built in tracking.
 ```sh
-yay -S alacritty-git
+doas pacman -S alacritty
 ```
 
 ## Application launcher
