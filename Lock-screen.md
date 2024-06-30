@@ -1,4 +1,3 @@
 ```sh
-doas pacman -S brightnessctl
-yay -S hypridle-git hyprlock-git
+doas pacman -S brightnessctl hypridle hyprlock
 ```
