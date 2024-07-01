@@ -205,3 +205,12 @@ TODO: wifi (https://wiki.archlinux.org/title/MAC_address_spoofing#iwd)
 
 TODO DNSCrypt
 https://dnsleaktest.com/
+
+# Auto mount
+
+```sh
+doas mkdir /media
+doas chmod 775 /media
+doas chown root:wheel /media
+yay -S autofs
+```
