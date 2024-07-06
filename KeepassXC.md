@@ -19,7 +19,7 @@ You can enable the browser support for your browser of choice by going to the se
 
 Download KeePassium via the AppStore
 
-# Store git credentials
+# Store Git credentials
 
 Install the AUR package called `git-credential-keepassxc` and configure it
 ```sh
