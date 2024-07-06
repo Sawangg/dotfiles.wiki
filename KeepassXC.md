@@ -11,12 +11,14 @@ You can then run the GUI like any other app by running `keepassxc &` or starting
 We're going to setup our own syncing system to be in complete control. You could use a 3rd party solution but you'd add a security risk.
 TODO
 
-# Browser support
+# Platform support
 
+KeepassXC supports multiple platforms to autocomplete passwords and more.
+
+### Browser
 You can enable the browser support for your browser of choice by going to the settings and enabling it. Don't forget to install the extension in your browser.
 
-# iOS support
-
+### iOS
 Download KeePassium via the AppStore
 
 # 2FA TOTP
@@ -41,4 +43,3 @@ git-credential-keepassxc caller add --uid "$(id -u)" --gid "$(id -g)" "$(command
 git-credential-keepassxc configure
 git config --global --replace-all credential.helper 'keepassxc --git-groups'
 ```
-
