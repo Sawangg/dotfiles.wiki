@@ -1,31 +1,27 @@
-# Install
+KeepassXC is an open source password manager that allows us to be in complete control of our passwords without saving them in the Cloud. It also provides all the features we need. You can install it by running
 
 ```sh
 doas pacman -S keepassxc
 ```
 
-You can then run the GUI like any other app.
+You can then run the GUI like any other app by running `keepassxc &` or starting it with your app launcher.
 
 # Sync your database
 
-We're going to use rclone for this.
-
-Donwload
-```sh
-curl https://rclone.org/install.sh | sudo bash
-```
-
-and run (in my case I used 44.SFTP)
-```sh
-rclone config
-```
+We're going to setup our own syncing system to be in complete control. You could use a 3rd party solution but you'd add a security risk.
+TODO
 
 # Browser support
 
 You can enable the browser support for your browser of choice by going to the settings and enabling it. Don't forget to install the extension in your browser.
 
+# iOS support
+
+Download KeePassium via the AppStore
+
 # Store git credentials
 
+Install the AUR package called `git-credential-keepassxc` and configure it
 ```sh
 yay -S git-credential-keepassxc
 git-credential-keepassxc caller me
