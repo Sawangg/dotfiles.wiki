@@ -199,12 +199,12 @@ basestrap -i /mnt base base-devel dinit seatd seatd-dinit dbus-dinit
 Then we're going to chose linux-hardened for more security. We're also using seatd and turnstile instead of elogind. We're going to install turnstile later on.
 (TODO: try booster instead of mkinitcpio)
 ```sh
-basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpio dhcpcd dhcpcd-dinit iwd iwd-dinit acpi acpid acpid-dinit openssh
+basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpio dhcpcd dhcpcd-dinit iwd iwd-dinit acpi acpid acpid-dinit chrony chrony-dinit openssh man
 ```
 
 And finally we're going to install additional packages
 ```sh
-basestrap -i /mnt doas vim git amd-ucode fastfetch man
+basestrap -i /mnt doas vim git amd-ucode fastfetch
 ```
 
 Feel free to replace the amd-ucode with the necessary drivers for your CPU (intel-ucode). We're going to install GPU drivers later on.
@@ -451,6 +451,12 @@ Because we didn't install `networkmanager`, we're going to enable the `dhcpcd` s
 doas dinitctl enable dbus
 doas dinitctl enable dhcpcd
 ```
+
+We will also enable other services
+```sh
+doas dinitctl enable chrony
+```
+
 ## Wifi
 
 If you installed `iwd` in the basestrap, you can connect to the wifi by running
