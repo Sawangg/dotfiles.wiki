@@ -1,7 +1,7 @@
 # Install
 
 ```sh
-doas pacman -S neovim fzf ripgrep fd
+doas pacman -S neovim fzf ripgrep fd wget
 ```
 
 # tmux
