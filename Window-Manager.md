@@ -33,6 +33,11 @@ doas pacman -S wofi
 doas pacman -S libnotify dunst
 ```
 
+## Wallpaper
+```sh
+doas pacman -S hyprpaper
+```
+
 ## Screenshot
 
 Screenshoting can be achieved using two packages called `grim` and `slurp`.
