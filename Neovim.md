@@ -2,6 +2,7 @@
 
 ```sh
 doas pacman -S neovim fzf ripgrep fd wget
+yay -S fswatch
 ```
 
 # tmux
