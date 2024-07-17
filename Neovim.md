@@ -17,9 +17,3 @@ git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 ```sh
 doas pacman -S tokei
 ```
-
-# Ansible
-
-```sh
-doas pacman -S ansible-core sshpass
-```
