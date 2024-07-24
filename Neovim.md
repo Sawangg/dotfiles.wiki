@@ -1,7 +1,7 @@
 # Install
 
 ```sh
-doas pacman -S neovim fzf ripgrep fd wget
+doas pacman -S neovim ripgrep wget
 yay -S fswatch
 ```
 
