@@ -20,6 +20,12 @@ We're going to use the Alacritty terminal emulator instead of kitty. It is a fas
 doas pacman -S alacritty
 ```
 
+## File explorer
+We're going to install `yazi` for a terminal file explorer
+```sh
+doas pacman -S yazi fzf fd
+```
+
 ## Application launcher
 
 We're going to use `wofi` to start our applications
