@@ -20,6 +20,7 @@
 [Betterbird](https://github.com/Sawangg/dotfiles/wiki/Betterbird)  
 [Docker](https://github.com/Sawangg/dotfiles/wiki/Docker)  
 [KeepassXC](https://github.com/Sawangg/dotfiles/wiki/KeepassXC)  
+[Localsend](https://github.com/Sawangg/dotfiles/wiki/Localsend)  
 [Neovim](https://github.com/Sawangg/dotfiles/wiki/Neovim)  
 [Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
 [Taskmanager](https://github.com/Sawangg/dotfiles/wiki/Taskmanager)  
