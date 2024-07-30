@@ -5,11 +5,10 @@ doas pacman -S neovim ripgrep wget
 yay -S fswatch
 ```
 
-# tmux
+# zellij
 
 ```sh
-doas pacman -S tmux
-git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+doas pacman -S zellij
 ```
 
 # Tokei
