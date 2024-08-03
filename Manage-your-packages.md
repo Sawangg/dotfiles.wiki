@@ -9,7 +9,7 @@ git clone https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
 cd ..
-sudo rm -r yay
+doas rm -r yay
 ```
 
 ## Doas & Sudo
@@ -32,7 +32,7 @@ Server = https://universe.artixlinux.org/$arch
 
 Run this to update
 ```sh
-sudo pacman -Sy
+doas pacman -Sy
 ```
 
 ### Arch repositories
@@ -41,8 +41,8 @@ Artix Linux supports the use of the Arch Linux repositories.
 
 Add this package to enable support
 ```sh
-sudo pacman -S artix-archlinux-support
-sudo pacman-key --populate archlinux
+doas pacman -S artix-archlinux-support
+doas pacman-key --populate archlinux
 ```
 
 Append your `/etc/pacman.conf` and add whatever Arch Linux repository you want, for example the `extra` repository. 
@@ -53,7 +53,7 @@ Include = /etc/pacman.d/mirrorlist-arch
 _If you want the community repository, all you have to do is change the `extra` to `community`._
  
 ```sh
-sudo pacman -Sy
+doas pacman -Sy
 ```
 
 You can now install packages from the `extra` Arch repository.
@@ -62,28 +62,28 @@ You can now install packages from the `extra` Arch repository.
 
 If you want to list all the packages not installed by the main repositories, you can use this command
 ```sh
-sudo pacman -Qm
+doas pacman -Qm
 ```
 
 # Clean unnecessary packages
 
 You can clean unreferrenced packages using this command
 ```sh
-sudo pacman -Rsn $(sudo pacman -Qdtq)
+doas pacman -Rsn $(doas pacman -Qdtq)
 ```
 
 # Update repositories
 
 Sometimes, you can get errors when downloading packages. Update the repositories like so
 ```sh
-sudo pacman  -Syyu
+doas pacman  -Syyu
 ```
 
 # Update your packages
 
 To update every package installed on your machine run
 ```sh
-sudo pacman -Syu
+doas pacman -Syu
 yay -Syu
 ```
 
@@ -91,12 +91,12 @@ yay -Syu
 
 To list all the files installed by a package, run
 ```
-sudo pacman -Ql package
+doas pacman -Ql package
 ```
 
 # Get package infos
 
 To list all infos, for example the current installed version, run
 ```sh
-sudo pacman -Qi package
+doas pacman -Qi package
 ```
