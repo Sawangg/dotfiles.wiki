@@ -2,7 +2,7 @@ Fonts are an integral part of your system. They are located in `/usr/share/fonts
 
 # Nerd fonts
 
-Nerd fonts are fonts patched with icons and all kind of crazy. We can easily add them after we added the `extra` Arch repository. If you haven't added it yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages#arch-repositories).  
+Nerd fonts are fonts patched with icons and all kind of crazy. We can easily add them after we added the `extra` Arch repository to `pacman`. If you haven't added it yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages#arch-repositories).  
 Here is a [list](https://archlinux.org/groups/x86_64/nerd-fonts/) of all the fonts we can install. For example `ttf-dejavu-nerd`
 ```sh
 doas pacman -S ttf-dejavu-nerd
