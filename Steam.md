@@ -10,10 +10,10 @@ Go to `/etc/pacman.conf` and uncomment
 
 Install and be careful to choose the correct vulkan driver.
 ```
-sudo pacman -Syu steam
+doas pacman -Syu steam
 ```
 
-# Run
+## Run
 
 The steam client is only working with X11 currently so you need `xorg-xwayland` to launch it.
 ```sh
@@ -24,3 +24,6 @@ You might need to enable user namespace
 ```
 sudo sysctl kernel.unprivileged_userns_clone=1
 ```
+
+# Gamescope
+TODO
