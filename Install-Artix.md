@@ -469,7 +469,7 @@ station name connect SSID
 
 ### DNS
 
-Once it started, change your dns to whatever you want (don't use Google please). You can prevent the file from being updated if you want your DNS configuration to be persistent.
+You can also change your DNS to whatever you want (don't use one that tracks you please). You can prevent the file from being updated if you want your DNS configuration to be persistent.
 ```sh
 vim /etc/resolv.conf
 chattr +i /etc/resolv.conf
