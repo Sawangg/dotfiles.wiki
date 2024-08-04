@@ -2,7 +2,7 @@
 
 We're going to protect our machine to prevent tempering with the boot process. To do that, we're going to use the secure boot functionnality from our BIOS. We're also going to create our own keys and sign any EFI binaries so we're in complete control of our machine. This will prevent all kind of attacks such as an Evil Maid attack or prevent any third party control of your secure BIOS keys. Of course, you'll have to keep your private key secure or else an attacker could simply sign a malicious binary with your keys. We're going to install the following packages
 ```sh
-sudo pacman -S efitools openssl sbsigntools
+doas pacman -S efitools openssl sbsigntools
 ```
 
 ## Create our keys
@@ -73,8 +73,8 @@ Follow the instructions and you should get all the necessary files created. Reme
 
 Now that we have our own secure boot keys, we can sign any binary (here our GRUB) we want by running the following
 ```sh
-sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output /boot/efi/EFI/artix/grubx64-signed.efi /boot/efi/EFI/artix/grubx64.efi
-sudo mv grubx64-signed.efi grubx64.efi
+doas sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output /boot/efi/EFI/artix/grubx64-signed.efi /boot/efi/EFI/artix/grubx64.efi
+doas mv grubx64-signed.efi grubx64.efi
 ```
 
 ## Enroll the keys
@@ -83,8 +83,8 @@ Now we're going to setup KeyTool provided by `efitools` to manage our keys in ou
 
 Sign it by running
 ```sh
-sudo mkdir /boot/efi/EFI/keytool
-sudo sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output /boot/efi/EFI/keytool/KeyTool.efi /usr/share/efitools/efi/KeyTool.efi
+doas mkdir /boot/efi/EFI/keytool
+doas sbsign --key ~/efitools/DB.key --cert ~/efitools/DB.crt --output /boot/efi/EFI/keytool/KeyTool.efi /usr/share/efitools/efi/KeyTool.efi
 ```
 
 Now we're going to add it to our GRUB menu so we can access it easily.
@@ -104,30 +104,26 @@ Your result should end with a `1` if you booted using secure boot. If so, your s
 
 Once you're back in your system, login as a user. I assume you know what a firewall is all about so we're going to install one called `nftables`. You could just configure your `iptables` to create the same rules.
 ```sh
-sudo pacman -S nftables nftables-dinit
+doas pacman -S nftables nftables-dinit
 ```
 
 Edit and comment the tcp sshd line
 ```sh
-sudo vim /etc/nftables.conf
-```
-
-And enable the service by running
-```sh
-dinitctl enable nftables
+doas vim /etc/nftables.conf
+doas dinitctl enable nftables # Enable the service on boot
 ```
 
 You can now see the rules used currently
 ```sh
-sudo nft list ruleset
+doas nft list ruleset
 ```
 
 # Kernel parameters
 
 We already installed the hardened version of the Linux kernel so we just have to tweak a few network kernel parameters
 ```sh
-sudo mkdir /etc/sysctl.d/
-sudo vim /etc/sysctl.d/99-network.conf
+doas mkdir /etc/sysctl.d/
+doas vim /etc/sysctl.d/99-network.conf
 ```
 
 Add this config
