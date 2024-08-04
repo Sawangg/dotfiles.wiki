@@ -28,9 +28,9 @@ doas pacman -S yazi fzf fd
 
 ## Application launcher
 
-We're going to use `wofi` to start our applications
+We're going to use `tofi` to start our applications
 ```sh
-doas pacman -S wofi
+doas yay -S tofi
 ```
 
 ## Notification daemon
