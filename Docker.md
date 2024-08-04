@@ -14,4 +14,4 @@ docker info
 ```
 
 ## Issue with Wireguard
-You might encounter connectivity issues when connected to a Wireguard VPN. Check that your docker0 interface's MTU value is inferior or equal to the MTU value of your wg0 interface.
+You might encounter connectivity issues when connected to a Wireguard VPN. Check that your `docker0` interface's MTU value is inferior or equal to the MTU value of your `wg0` interface.
