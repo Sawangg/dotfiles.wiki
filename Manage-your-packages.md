@@ -58,9 +58,9 @@ doas pacman -Sy
 
 You can now install packages from the `extra` Arch repository.
 
-# List installed packages
+# List installed AUR packages
 
-If you want to list all the packages not installed by the main repositories, you can use this command
+If you want to list all the packages not installed by the main repositories (AUR or compiled by yourself), you can use this command
 ```sh
 doas pacman -Qm
 ```
