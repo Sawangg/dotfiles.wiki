@@ -1,4 +1,4 @@
-# Debug using live system
+# Live system debugging
 If you need to access to your system with a live environment after you messed up, follow those steps
 
 First connect to your live session. Shutdown your computer, plug the USB containing your live environment, use the boot menu to select the USB drive. If you're using artix, use the default credentials
