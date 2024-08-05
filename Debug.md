@@ -1,3 +1,4 @@
+# Debug using live system
 If you need to access to your system with a live environment after you messed up, follow those steps
 
 First connect to your live session. Shutdown your computer, plug the USB containing your live environment, use the boot menu to select the USB drive. If you're using artix, use the default credentials
@@ -6,7 +7,7 @@ username: root
 password: artix
 ```
 
-Next open your luks partition
+Next open your luks partition if your drive is encrypted
 ```sh
 cryptsetup luksOpen /dev/your-disk-lvm-partition alpha
 ```
@@ -31,19 +32,23 @@ Finally you can access to your system
 artix-chroot /mnt /bin/bash
 ```
 
-## Update your LUKS passphrase
-
-Here is the command to update your passphrase
-```sh
-cryptsetup luksChangeKey /dev/your-disk-lvm-partition -S 0
-```
-
-# When you're done
-
+When you're done with whatever, run
 ```sh
 umount -R /mnt
 vgchange -an
 cryptsetup luksClose alpha
 reboot
 ```
+You can then unplug your USB key and hopefully you're good to go!
 
+# Update your LUKS passphrase
+Here is the command to update your passphrase
+```sh
+cryptsetup luksChangeKey /dev/your-disk-lvm-partition -S 0
+```
+
+# Debug your Wayland
+You can use the tool called `wev` to test your key presses and more
+```sh
+doas pacman -S wev
+``` 
