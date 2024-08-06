@@ -24,3 +24,10 @@ To support extra fonts such as Korean and Japanese, install this font
 yay -S ttf-kopubworld
 fc-cache
 ```
+
+# List all installed fonts
+
+You can list all of the installed fonts info such as path, name and more by running 
+```sh
+fc-list
+```
