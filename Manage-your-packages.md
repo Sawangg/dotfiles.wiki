@@ -12,7 +12,7 @@ cd ..
 doas rm -r yay
 ```
 
-## Doas & Sudo
+### Doas & Sudo
 
 Because our system doesn't use `sudo`, we need to create an alias in our `~/.bashrc` to run `doas` instead of `sudo` for `yay`
 ```sh
