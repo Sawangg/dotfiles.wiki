@@ -15,7 +15,7 @@ hyprctl version
 
 ## Terminal emulator
 
-We're going to use the foot terminal emulator instead of kitty. It does not have any built in network requests, is fast and native to Wayland.
+We're going to use the `foot` terminal emulator instead of `kitty`. It does not have any built in network requests, is fast and native to Wayland.
 ```sh
 doas pacman -S foot
 ```
