@@ -15,9 +15,9 @@ hyprctl version
 
 ## Terminal emulator
 
-We're going to use the Alacritty terminal emulator instead of kitty. It is a fast emulator accelerated by your GPU and does not have any built in tracking.
+We're going to use the foot terminal emulator instead of kitty. It does not have any built in network requests, is fast and native to Wayland.
 ```sh
-doas pacman -S alacritty
+doas pacman -S foot
 ```
 
 ## File explorer
