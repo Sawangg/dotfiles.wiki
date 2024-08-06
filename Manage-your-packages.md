@@ -66,21 +66,23 @@ doas pacman -Qm
 ```
 
 # Clean unnecessary packages
-
 You can clean unreferrenced packages using this command
 ```sh
 doas pacman -Rsn $(doas pacman -Qdtq)
 ```
 
-# Update repositories
+# Clean your pacman cache
+```sh
+doas pacman -Sc
+```
 
+# Update repositories
 Sometimes, you can get errors when downloading packages. Update the repositories like so
 ```sh
 doas pacman  -Syyu
 ```
 
 # Update your packages
-
 To update every package installed on your machine run
 ```sh
 doas pacman -Syu
@@ -88,14 +90,12 @@ yay -Syu
 ```
 
 # Files installed by a package
-
 To list all the files installed by a package, run
 ```
 doas pacman -Ql package
 ```
 
 # Get package infos
-
 To list all infos, for example the current installed version, run
 ```sh
 doas pacman -Qi package
