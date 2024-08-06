@@ -1,5 +1,11 @@
 Fonts are an integral part of your system. They are located in `/usr/share/fonts`. We're going to add a few fonts that we'll be using in our system.
 
+# Install fontconfig
+`fontconfig` is the tool that will allow us to manage our fonts easily. Install it by running
+```sh
+doas pacman -S fontconfig
+```
+
 # Nerd fonts
 
 Nerd fonts are fonts patched with icons and all kind of crazy. We can easily add them after we added the `extra` Arch repository to `pacman`. If you haven't added it yet, follow [this](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages#arch-repositories).  
