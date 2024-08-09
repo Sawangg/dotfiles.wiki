@@ -100,3 +100,6 @@ To list all infos, for example the current installed version, run
 ```sh
 doas pacman -Qi package
 ```
+
+# Downgrade packages
+[https://wiki.archlinux.org/title/Downgrading_packages](https://wiki.archlinux.org/title/Downgrading_packages)
