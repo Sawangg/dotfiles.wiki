@@ -12,7 +12,7 @@ For iOS, you can download KeePassium via the AppStore
 
 ## TODO: Store SSH keys
 
-Go to KeepassXC settings and enable the SSH-agent setting. Make sure your ssh-agent is running by executing `ssh-add -l`. If you get an error, add `eval "$(ssh-agent)"` in your `.bashrc` for example if using bash.
+Go to KeepassXC settings and enable the SSH-agent setting. Make sure your ssh-agent is running by executing `ssh-add -l`. If you get an error, add `eval "$(ssh-agent)"` in your `.bashrc` for example if using bash. [Article](https://cloud.theodo.com/en/blog/ssh-keys-keepassxc)
 
 ## Store Git credentials
 
