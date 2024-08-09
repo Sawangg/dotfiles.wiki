@@ -6,10 +6,10 @@ doas pacman -S keepassxc
 
 You can then run the GUI like any other app by running `keepassxc &` or starting it with your app launcher.
 
-# Sync your database
+# TODO: Sync your database
 
 We're going to setup our own syncing system to be in complete control. You could use a 3rd party solution but you'd add a security risk.
-TODO
+
 
 # Platform support
 
