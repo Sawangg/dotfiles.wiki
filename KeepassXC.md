@@ -17,7 +17,8 @@ We will use `ssh-agent` provided by `openssh` to load and unload our private key
 First, create a custom user service with the path `~/.config/dinit.d/ssh-agent.user` and this content
 ```
 type = process
-command = /usr/bin/ssh-agent -D -a /tmp/ssh-agent.socket
+load-options = sub-vars
+command = /usr/bin/ssh-agent -D -a $XDG_RUNTIME_DIR/ssh-agent.socket
 ```
 Don't forget to create this symlink so the service starts when the user logs in
 ```sh
