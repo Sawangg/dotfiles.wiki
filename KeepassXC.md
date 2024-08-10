@@ -10,9 +10,42 @@ KeepassXC supports multiple platforms to autocomplete passwords and more.
 You can enable the browser support for your browser of choice by going to the settings and enabling it. Don't forget to install the extension in your browser.  
 For iOS, you can download KeePassium via the AppStore
 
-## TODO: Store SSH keys
+## Store SSH private keys
+We will use `ssh-agent` provided by `openssh` to load and unload our private keys.
 
-Go to KeepassXC settings and enable the SSH-agent setting. Make sure your ssh-agent is running by executing `ssh-add -l`. If you get an error, add `eval "$(ssh-agent)"` in your `.bashrc` for example if using bash. [Article](https://cloud.theodo.com/en/blog/ssh-keys-keepassxc)
+### Setup ssh-agent
+First, create a custom user service with the path `~/.config/dinit.d/ssh-agent.user` and this content
+```
+type = process
+command = /usr/bin/ssh-agent -D -a /tmp/ssh-agent.socket
+```
+Don't forget to create this symlink so the service starts when the user logs in
+```sh
+ln -sf ~/.config/dinit.d/ssh-agent.user ~/.config/dinit.d/boot.d/
+```
+You can then start the service
+```sh
+dinitctl start ssh-agent.user
+```
+Export the env variable, for example in your `.bashrc` and restart your environment
+```sh
+export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
+```
+You'll also need to update your local `~/.ssh/config` with this so the agent can add keys automatically
+```sh
+AddKeysToAgent  yes
+```
+Finally, you can test the connection to your agent by running
+```sh
+ssh-add -l
+```
+
+### Inside KeepassXC
+Now that you have a working agent, you can easily use KeepassXC to store your private keys. Go to `Settings > SSH Agent` and check if your agent is correctly detected. Depending on how you exported the value, it is possible that KeepassXC doesn't detect your agent. You can fix this temporarily use the override value with the content of your `SSH_AUTH_SOCK` variable
+```sh
+echo $SSH_AUTH_SOCK
+```
+If your agent is detected, you can create a new entry, add your private key as an attachment in the `Advanced` section and select the attachment in the `SSH Agent` section. You should also enable `Add key to agent when database is opened/unlocked` and `Remove key from agent when database is closed/locked`. Save your entry and you should be able to use your SSH key without your passphrase.
 
 ## Store Git credentials
 
