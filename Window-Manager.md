@@ -20,6 +20,13 @@ We're going to use the `foot` terminal emulator instead of `kitty`. It does not 
 doas pacman -S foot
 ```
 
+### SSH
+Because this is a custom terminal on your machine, this sets the terminal env to `foot`. But you'll want to have a default terminal on all of your SSH hosts because `foot` probably won't be installed. Add the following to your `~/.ssh/config`
+```
+Host *
+SetEnv TERM=xterm-256color
+```
+
 ## File explorer
 We're going to install `yazi` for a terminal file explorer
 ```sh
