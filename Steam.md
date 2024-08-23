@@ -26,4 +26,12 @@ doas sysctl kernel.unprivileged_userns_clone=1
 ```
 
 # Gamescope
-TODO
+
+```sh
+doas pacman -S gamescope
+```
+
+Add this to your steam game launch options
+```sh
+gamescope -- %command%
+```
