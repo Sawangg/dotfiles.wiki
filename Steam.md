@@ -10,7 +10,7 @@ Go to `/etc/pacman.conf` and uncomment
 
 Install and be careful to choose the correct vulkan driver.
 ```
-doas pacman -Syu steam
+doas pacman -S steam
 ```
 
 ## Run
@@ -22,7 +22,7 @@ Xwayland :1 | DISPLAY=:1 steam
 
 You might need to enable user namespace
 ```
-sudo sysctl kernel.unprivileged_userns_clone=1
+doas sysctl kernel.unprivileged_userns_clone=1
 ```
 
 # Gamescope
