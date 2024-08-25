@@ -29,6 +29,13 @@ yay -S ttf-kopubworld
 fc-cache
 ```
 
+## Install ttf fonts manually
+You can install a downloaded TTF font by running
+```sh
+doas mv my-ttf-font /usr/share/fonts/TTF
+fc-cache
+```
+
 # Useful commands
 ## List all installed fonts
 You can list all of the installed fonts info such as path, name and more by running 
