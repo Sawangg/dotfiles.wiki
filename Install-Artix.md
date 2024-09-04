@@ -96,12 +96,11 @@ Create a GPT partition table
 ```sh
 parted -s /dev/your-disk mklabel gpt
 ```
-We're going to use the UEFI & GPT combo. The first partition is going to hold our bootloader and the rest will be encrypted using LVM on LUKS.
-
+We're going to use the UEFI & GPT combo. The first partition is going to hold our bootloader and the rest will be encrypted using LVM on LUKS. We're also going to use `btrfs` instead of `ext4` to get filesystem snapshots and because it's a more recent filesystem.
 ```sh
 parted -s -a optimal /dev/your-disk mkpart "primary" "fat32" "0%" "512MiB"
 parted -s /dev/your-disk set 1 esp on
-parted -s -a optimal /dev/your-disk mkpart "primary" "ext4" "512MiB" "100%"
+parted -s -a optimal /dev/your-disk mkpart "primary" "btrfs" "512MiB" "100%"
 parted -s /dev/your-disk set 2 lvm on
 ```
 
@@ -166,15 +165,13 @@ We can format each partition to use the correct file system.
 ```sh
 mkfs.fat -n ESP -F 32 /dev/your-disk-1
 mkswap -L SWAP /dev/alpha/volSwap
-mkfs.ext4 -L ROOT /dev/alpha/volRoot
-mkfs.ext4 -L HOME /dev/alpha/volUser
+mkfs.btrfs -L ROOT /dev/alpha/volRoot
+mkfs.btrfs -L HOME /dev/alpha/volUser
 ```
 
 ## Mount the partitions
 
 We can finally mount our newly created partitions. 
-
-If you get an error about `ext4` being unrecognized, run `modprobe ext4` and check if you get an error. If it is unknown, reboot your system and follow the next steps.
 
 ```sh
 swapon /dev/alpha/volSwap
