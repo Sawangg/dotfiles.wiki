@@ -32,7 +32,7 @@ fc-cache
 ## Manually add TTF fonts
 You can install a downloaded TTF font by running
 ```sh
-doas mv my-ttf-font /usr/share/fonts/TTF
+doas mv my-ttf-font.ttf /usr/share/fonts/TTF
 fc-cache
 ```
 
