@@ -53,7 +53,6 @@ no-large-media: behind-the-scene false
 * cdninstagram.com * noop
 * cloudflare.com * noop
 * cloudfront.net * noop
-* criteo.com * noop
 * discourse-cdn.com * noop
 * edgecastcdn.net * noop
 * epsiloncdn.net * noop
@@ -64,7 +63,6 @@ no-large-media: behind-the-scene false
 * jsdelivr.net * noop
 * licdn.com * noop
 * linkedin.com * noop
-* mapbox.com * noop
 * media-amazon.com * noop
 * recaptcha.net * noop
 * reddit.com * noop
