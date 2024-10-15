@@ -13,6 +13,11 @@ We need to preload modules in Booster using the `/etc/booster.yaml` config
 ```yaml
 module_force_load: nvidia,nvidia_modeset,nvidia_uvm,nvidia_drm
 ```
+Now you can rebuild the image by running
+```sh
+doas chmod +x /usr/lib/booster/regenerate_images
+doas /usr/lib/booster/regenerate_images
+```
 
 ## DEPRECATED: Mkinitcpio
 _I'm not using Mkinitcpio anymore so this config might be obsolete. If you're using booster instead of mkinitcpio, skip this._  
