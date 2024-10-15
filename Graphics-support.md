@@ -4,20 +4,12 @@ In the base installation, we didn't install any graphical drivers for our GPU. I
 
 We're going to install the `nvidia-dkms` drivers. Those are the propretary Nvidia drivers that works well on my machine. Because we installed the hardened kernel, we need to use the `dkms` version, even if we choose the open drivers.
 ```sh
-doas pacman -S nvidia-dkms nvidia-utils-dinit
+doas pacman -S nvidia-dkms
 ```
+_Environment variables are set in `hypr/hyprland/nvidia.conf`_
 
-Next edit your `/etc/environment` with the following values
-```
-GBM_BACKEND=nvidia-drm
-__GLX_VENDOR_LIBRARY_NAME=nvidia
-ENABLE_VKBASALT=1
-LIBVA_DRIVER_NAME=nvidia
-WLR_BACKEND=vulkan
-```
-_Keep in mind that environments variable in this file work across your entire machine so if you want to use X11 for some reason you'll have to edit this_
-
-Now that we have set our environment values, we need to add the nvidia mkinitcpio modules. Edit `/etc/mkinitcpio.conf` and add
+## Mkinitcpio
+we need to add the nvidia mkinitcpio modules. Edit `/etc/mkinitcpio.conf` and add
 ```sh
 MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 ```
@@ -28,7 +20,7 @@ doas mkinitcpio -P
 
 Finally, we need to edit our default GRUB config to add a kernel flag. Open `/etc/default/grub` and add at the end of `GRUB_CMDLINE_LINUX_DEFAULT` the following
 ```sh
-GRUB_CMDLINE_LINUX_DEFAULT="nvidia_drm.modeset=1"
+GRUB_CMDLINE_LINUX_DEFAULT="... nvidia_drm.modeset=1 ..."
 ```
 Save and run to update your config
 ```sh
@@ -37,6 +29,22 @@ doas update-grub
 
 Reboot your pc and you should have your Nvidia graphicial drivers installed properly on your machine.
 
+## Service for intensive GPU tasks
+
+If you're using your GPU for intensive tasks such as AI training or where GPU startup time are crucial, you can enable a service from the utils package
+```sh
+doas pacman -S nvidia-utils nvidia-utils-dinit
+doas dinitctl enable nvidia-persistenced
+```
+
+## Hardware acceleration
+Hardware acceleration is complicated in Wayland, but we're going to use the [nvidia-vaapi-driver](https://github.com/elFarto/nvidia-vaapi-driver) to set it up
+```sh
+doas pacman -S libva-nvidia-driver
+```
+Follow the instructions from the [nvidia-vaapi-driver](https://github.com/elFarto/nvidia-vaapi-driver) repo to enable it in your favorite browser.
+
+More info in the [Arch Wiki](https://wiki.archlinux.org/title/Hardware_video_acceleration)
 # AMD
 
 _TODO when I get my hands on an AMD GPU_
