@@ -8,7 +8,15 @@ doas pacman -S nvidia-dkms
 ```
 _Environment variables are set in `hypr/hyprland/nvidia.conf`_
 
-## Mkinitcpio
+## Booster
+We need to preload modules in Booster using the `/etc/booster.yaml` config
+```yaml
+module_force_load: nvidia,nvidia_modeset,nvidia_uvm,nvidia_drm
+```
+
+## DEPRECATED: Mkinitcpio
+_I'm not using Mkinitcpio anymore so this config might be obsolete. If you're using booster instead of mkinitcpio, skip this._  
+<br />
 We need to add the nvidia mkinitcpio modules. Edit `/etc/mkinitcpio.conf` and add
 ```sh
 MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
@@ -17,6 +25,8 @@ Save and run the next command to generate a new image.
 ```sh
 doas mkinitcpio -P
 ```
+
+## GRUB
 
 Finally, we need to edit our default GRUB config to add a kernel flag. Open `/etc/default/grub` and add at the end of `GRUB_CMDLINE_LINUX_DEFAULT` the following
 ```sh
