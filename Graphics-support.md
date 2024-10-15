@@ -9,7 +9,7 @@ doas pacman -S nvidia-dkms
 _Environment variables are set in `hypr/hyprland/nvidia.conf`_
 
 ## Mkinitcpio
-we need to add the nvidia mkinitcpio modules. Edit `/etc/mkinitcpio.conf` and add
+We need to add the nvidia mkinitcpio modules. Edit `/etc/mkinitcpio.conf` and add
 ```sh
 MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 ```
