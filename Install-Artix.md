@@ -389,11 +389,6 @@ Then uncomment this line
 GRUB_ENABLE_CRYPTODISK="y"
 ```
 
-And add to GRUB_PRELOAD_MODULES cryptodisk
-```
-GRUB_PRELOAD_MODULES="cryptodisk part_gpt part_msdos"
-```
-
 Save the file and run the next two commands to install and generate the config
 ```sh
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=artix --recheck /dev/your-disk
