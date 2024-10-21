@@ -152,6 +152,9 @@ vgcreate alpha /dev/mapper/alpha
 
 Next we can create the 3 partitions needed: swap user and root
 
+> NOTE:
+> The swap size should be the size of your RAM if you're planning on using hibernation (recommanded) or else 8GB
+
 ```sh
 lvcreate --contiguous y --size 16G alpha --name volSwap
 lvcreate --contiguous y --size 400G alpha --name volUser
@@ -168,6 +171,7 @@ mkswap -L SWAP /dev/alpha/volSwap
 mkfs.btrfs -L ROOT /dev/alpha/volRoot
 mkfs.btrfs -L HOME /dev/alpha/volUser
 ```
+You might get some errors from `btrfs`, you can check the filesystem using `lsblk -f`
 
 ## Mount the partitions
 
