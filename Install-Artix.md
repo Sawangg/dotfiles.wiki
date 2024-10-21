@@ -6,11 +6,11 @@ System: UEFI & GPT
 +----------------------+----------------------+----------------------+----------------------+
 | EFI system partition | Logical volume 1     | Logical volume 2     | Logical volume 3     |
 |                      |                      |                      |                      |
-| /efi                 | /                    | [SWAP]               | /home                |
+| /efi (fat32)         | / (btrfs)            | [SWAP]               | /home (btrfs)        |
 |                      |                      |                      |                      |
 |                      | /dev/alpha/volRoot   | /dev/alpha/volSwap   | /dev/alpha/volUser   |
 | /dev/your-disk-1     |----------------------+----------------------+----------------------+
-| unencrypted          | /dev/your-disk-2 encrypted using LVM on LUKS1                      |
+| unencrypted          | /dev/your-disk-2 encrypted using LUKS2                             |
 +----------------------+--------------------------------------------------------------------+
 |                              physical disk - /dev/your-disk                               |
 +-------------------------------------------------------------------------------------------+
@@ -96,12 +96,11 @@ Create a GPT partition table
 ```sh
 parted -s /dev/your-disk mklabel gpt
 ```
-We're going to use the UEFI & GPT combo. The first partition is going to hold our bootloader and the rest will be encrypted using LVM on LUKS. We're also going to use `btrfs` instead of `ext4` to get filesystem snapshots and because it's a more recent filesystem.
+We're going to use the UEFI & GPT combo. The first partition is going to hold our bootloader and the rest will be encrypted using LVM on LUKS. We're also going to use `btrfs` instead of `ext4` to get filesystem snapshots, builtin subvolumes and because it's a more recent filesystem.
 ```sh
 parted -s -a optimal /dev/your-disk mkpart "primary" "fat32" "0%" "512MiB"
 parted -s /dev/your-disk set 1 esp on
-parted -s -a optimal /dev/your-disk mkpart "primary" "btrfs" "512MiB" "100%"
-parted -s /dev/your-disk set 2 lvm on
+parted -s -a optimal /dev/your-disk mkpart "primary" "512MiB" "100%"
 ```
 
 Print the partition table of a drive and see if the alignment of your partition is optimal
@@ -126,7 +125,7 @@ https://rumkin.com/tools/password/
 Next we're going to encrypt the disk using one of the stronger cipher proposed by the benchmark.
 
 ```sh
-cryptsetup --verbose --type luks1 --cipher serpent-xts-plain64 --key-size 512 --hash sha512 --iter-time 10000 --use-random --verify-passphrase luksFormat /dev/your-disk-2
+cryptsetup -v --type luks2 --pbkdf pbkdf2 -c aes-xts-plain64 -s 256 --iter-time 10000 --use-random --verify-passphrase luksFormat /dev/your-disk-2
 ```
 
 Then we mount using the device mapper. A possible reboot here can fix issues mounting the partition.
@@ -135,20 +134,20 @@ Then we mount using the device mapper. A possible reboot here can fix issues mou
 cryptsetup luksOpen /dev/your-disk-2 alpha
 ```
 
-# Logical & Physical volume
+# Physical volume
 
 Now it's possible to create the physical volume
 
 ```sh
 pvcreate /dev/mapper/alpha
 ```
-And finally the logical volume that we'll call alpha
+And finally the volume that we'll call alpha
 
 ```sh
 vgcreate alpha /dev/mapper/alpha
 ```
 
-# Partitions
+# Logical volumes
 
 Next we can create the 3 partitions needed: swap user and root
 
