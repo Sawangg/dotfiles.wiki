@@ -142,7 +142,7 @@ Now it's possible to create the physical volume
 ```sh
 pvcreate /dev/mapper/alpha
 ```
-And finally the volume that we'll call alpha
+And finally the volume group that we'll call alpha
 
 ```sh
 vgcreate alpha /dev/mapper/alpha
