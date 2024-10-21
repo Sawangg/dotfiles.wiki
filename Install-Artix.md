@@ -101,6 +101,7 @@ We're going to use the UEFI & GPT combo. The first partition is going to hold ou
 parted -s -a optimal /dev/your-disk mkpart "primary" "fat32" "0%" "512MiB"
 parted -s /dev/your-disk set 1 esp on
 parted -s -a optimal /dev/your-disk mkpart "primary" "512MiB" "100%"
+parted -s /dev/your-disk set 2 lvm on
 ```
 
 Print the partition table of a drive and see if the alignment of your partition is optimal
