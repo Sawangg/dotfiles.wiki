@@ -1,6 +1,6 @@
 KeepassXC is an open source password manager that allows us to be in complete control of our passwords without saving them in the Cloud. It also provides all the features we need. You can install it by running
 ```sh
-doas pacman -S keepassxc
+doas pacman -S keepassxc qt5-wayland
 ```
 
 # Platform support
