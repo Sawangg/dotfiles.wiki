@@ -4,7 +4,7 @@ doas pacman -S keepassxc qt5-wayland
 ```
 
 # Platform support
-KeepassXC supports multiple platforms to autocomplete passwords and more.  
+In the following sections, you'll learn how to configure KeepassXC for your needs.
 
 ## Apps
 
