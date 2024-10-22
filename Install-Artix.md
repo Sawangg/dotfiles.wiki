@@ -326,7 +326,7 @@ permit persist :wheel
 Keep in mind that this is not as secure as typing your password every time.
 
 
-## Kernel parameters
+## Initramfs
 
 ```sh
 pacman -S cryptsetup lvm2 lvm2-dinit
