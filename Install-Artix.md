@@ -200,7 +200,7 @@ basestrap -i /mnt base base-devel dinit seatd seatd-dinit dbus-dinit
 Then we're going to chose linux-hardened for more security. We're also using seatd and turnstile instead of elogind. We're going to install turnstile later on.
 (TODO: try booster instead of mkinitcpio)
 ```sh
-basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers mkinitcpio dhcpcd dhcpcd-dinit iwd iwd-dinit acpi acpid acpid-dinit chrony chrony-dinit openssh man
+basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers booster dhcpcd dhcpcd-dinit iwd iwd-dinit acpi chrony chrony-dinit cryptsetup openssh man
 ```
 
 And finally we're going to install additional packages
