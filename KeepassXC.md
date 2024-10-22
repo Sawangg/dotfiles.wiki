@@ -16,7 +16,7 @@ You can enable the browser support by going to `Settings > Browser Integration` 
 
 
 ### iOS
-You can download KeePassium via the AppStore
+You can download KeePassium via the AppStore.
 
 ## Store SSH private keys
 We will use `ssh-agent` provided by `openssh` to load and unload our private keys.
