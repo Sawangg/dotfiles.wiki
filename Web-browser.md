@@ -83,9 +83,8 @@ behind-the-scene * image noop
 behind-the-scene * inline-script noop
 www.reddit.com redditstatic.com * noop
 ```
-- User Agent Manager ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/user-agent-string-switcher/), [Chromium](https://chromewebstore.google.com/detail/user-agent-switcher-and-m/bhchdcejhohfmigjafbampogmaanbfkg))  
+
 - ClearURLs ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/clearurls/), [Chromium](https://chrome.google.com/webstore/detail/clearurls/lckanjgmijmafbedllaakclkaicjfmnk/))
-- LocalCDN ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/localcdn-fork-of-decentraleyes/), [Chromium](https://chrome.google.com/webstore/detail/localcdn/njdfdhgcmkocbgbhcioffdbicglldapd))
 - SponsorBlock ([Firefox/Tor](https://addons.mozilla.org/en-US/firefox/addon/sponsorblock/), [Chromium](https://chrome.google.com/webstore/detail/sponsorblock-for-youtube/mnjggcdmjocbbbhaepdhchncahnbgone))
 
 # Check your browser's privacy
