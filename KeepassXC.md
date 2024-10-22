@@ -8,7 +8,7 @@ KeepassXC supports multiple platforms to autocomplete passwords and more.
 
 ## Apps
 
-Your KeepassXC database can be used 
+Your KeepassXC database can be used across all platforms quite easily.
 
 ### Browser integration
 
