@@ -199,7 +199,7 @@ basestrap -i /mnt base base-devel dinit seatd seatd-dinit dbus-dinit
 
 Then we're going to chose linux-hardened for more security. We're also using seatd and turnstile instead of elogind. We're going to install turnstile later on.
 ```sh
-basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers booster dhcpcd dhcpcd-dinit iwd iwd-dinit acpi chrony chrony-dinit cryptsetup openssh man
+basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers booster cryptsetup lvm2 lvm2-dinit dhcpcd dhcpcd-dinit iwd iwd-dinit acpi chrony chrony-dinit  openssh man
 ```
 
 And finally we're going to install additional packages
@@ -328,47 +328,23 @@ Keep in mind that this is not as secure as typing your password every time.
 
 ## Initramfs
 
+We're going to use booster instead of the more traditional `mkinitcpio`. Here is the config we're going to use in `/etc/booster.yaml`
+
+```yaml
+universal: false
+modules: btrfs
+mount_timeout: 30s
+enable_lvm: true
+```
+Now we can build our image. Be sure to check your kernel version with `ls /usr/lib/mobules`
+
 ```sh
-pacman -S cryptsetup lvm2 lvm2-dinit
-dinitctl enable lvm2
+booster build -f --kernel-version -6.10.12-hardened1-1-hardened /boot/booster-linux-hardened.img
 ```
 
-```sh
-vim /etc/mkinitcpio.conf
-```
+# Bootloader
 
-And insert encrypt lvm2 and resume between the block and filesystems parameters
-
-```sh
-HOOKS=(base udev autodetect modconf kms keyboard keymap consolefont block filesystems fsck)
-```
-Should become
-```sh
-HOOKS=(base udev autodetect modconf kms keyboard keymap consolefont block encrypt lvm2 resume filesystems fsck)
-```
-
-Next, we will create a key to decrypt our disk during boot by our bootloader. If we don't do that, we will be prompted for our encryption key twice instead of one directly on boot. The default path for that key is `/crypto_keyfile.bin`. **BE CAREFUL** to never leak this key because it can fully decrypt your disk. We will generate it like this
-```sh
-dd if=/dev/random of=/crypto_keyfile.bin bs=512 count=8 iflag=fullblock
-chmod 000 /crypto_keyfile.bin
-```
-
-Add the file to the `FILES` hook of `/etc/mkinitcpio.conf` and register your key.
-```
-sed -i "s/FILES=(/FILES=(\/crypto_keyfile.bin/g" /etc/mkinitcpio.conf
-cryptsetup luksAddKey /dev/your-disk-2 /crypto_keyfile.bin
-```
-
-Compile the image and you're ready to go
-```sh
-mkinitcpio -p linux-hardened
-```
-
-We should get a successfull image generation
-
-# GRUB
-
-Let's install GRUB
+Let's install our bootloader `GRUB`
 ```sh
 pacman -S grub efibootmgr
 ```
@@ -394,36 +370,7 @@ grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=artix
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-Check the output of the command to see if it used our linux-hardened image we created earlier
-
-### Optional: Set GRUB keyboard layout
-
-If you're using something other than the default US keyboard, you're going have to generate a keymap for GRUB to use.
-
-First, you're going to need to setup the AUR repositories. Check [this page](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages#aur) of the wiki.
-Next, we're going to add this package
-```sh
-yay -S ckbcomp
-```
-
-We're going to add this line to our default grub
-```sh
-echo "GRUB_TERMINAL_INPUT=at_keyboard" | tee -a /etc/default/grub
-```
-
-Open `/etc/grub.d/40_custom` and paste those lines
-```sh
-insmod keylayouts
-keymap /boot/grub/fr.gkb
-```
-
-Then generate the keymap and update GRUB
-```sh
-grub-kbdcomp -o /boot/grub/fr.gkb fr
-update-grub
-```
-
-Voila, you should have your custom keymap on your next reboot
+Check the output of the command to see if it used our `booster-linux-hardened` image we created earlier
 
 ## Boot Time !
 
