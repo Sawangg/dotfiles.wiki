@@ -7,8 +7,16 @@ doas pacman -S keepassxc
 KeepassXC supports multiple platforms to autocomplete passwords and more.  
 
 ## Apps
-You can enable the browser support for your browser of choice by going to the settings and enabling it. Don't forget to install the extension in your browser.  
-For iOS, you can download KeePassium via the AppStore
+
+Your KeepassXC database can be used 
+
+### Browser integration
+
+You can enable the browser support by going to `Settings > Browser Integration` and enabling it for the browser of your choice. Don't forget to install the extension in your browser (e.g [Firefox based browser](https://addons.mozilla.org/en-US/firefox/addon/keepassxc-browser/)). If your browser is not part of the list for example `LibreWolf`, you will have to go in the `Advanced` tab, select the type of browser and enter the configuration path. For `LibreWolf`, enter the following: `~/.librewolf/native-messaging-hosts`.
+
+
+### iOS
+You can download KeePassium via the AppStore
 
 ## Store SSH private keys
 We will use `ssh-agent` provided by `openssh` to load and unload our private keys.
