@@ -1,7 +1,7 @@
 Docker is a lightweight container manager. We can install it following the commands
 ```sh
 doas pacman -S docker docker-dinit
-doas dinitctl enable dockerd # Don't forget sudo to start the service as root
+doas dinitctl enable dockerd
 ```
 We can add the current user to use Docker by running
 ```sh
