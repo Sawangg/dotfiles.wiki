@@ -198,11 +198,6 @@ You can add a new line for each interface your PC has but do not change your `lo
 
 TODO: wifi (https://wiki.archlinux.org/title/MAC_address_spoofing#iwd)
 
-# DNS traffic encryption
-
-TODO DNSCrypt
-https://dnsleaktest.com/
-
 # Auto mount
 
 ```sh
