@@ -147,7 +147,7 @@ net.ipv4.conf.default.send_redirects = 0
 
 Finally apply your changes by running
 ```sh
-sysctl --system
+doas sysctl --system
 ```
 
 ## Disable ipv6
@@ -162,6 +162,7 @@ Don't forget to reload your config
 
 You also need to edit your dhcpcd config located at `/etc/dhcpcd.conf`
 ```
+# Disable IPv6
 noipv6rs
 noipv6
 ```
