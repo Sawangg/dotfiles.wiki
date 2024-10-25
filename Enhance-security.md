@@ -173,30 +173,21 @@ ip -c addr
 ```
 
 You can now test pinging something with ipv6. It should fail!
+
 ```sh
 ping -6 wiki.archlinux.org
 ```
 
 # MAC address & Host randomization
 
-The MAC address of an interface is a unique identifier that can be used to track us. We're going to randomize it when we boot our system. To achieve that, we can install a GNU package called `macchager`
-```sh
-yay -S macchanger-git
-```
+The MAC address of an interface is a unique identifier that can be used to track us. We're going to randomize it every time we connect to a Wifi network. I'm using `iwd`, first create the `/etc/iwd` repository. Next, simply add this in the config
 
-Next we're going to create a `udev` rule called `81-mac-spoof.rules` and paste this
-```sh
-ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="original MAC of interface", RUN+="/usr/bin/macchanger -r interfaceName"
 ```
-
-The `original MAC of interface` is the orginal address of your interface and `interfaceName` is the name of the interface. You can find both by running
-```
-ip -c addr
-```
-
-You can add a new line for each interface your PC has but do not change your `lo` MAC adress. Now, each time you reboot you'll get a new MAC address!
-
-TODO: wifi (https://wiki.archlinux.org/title/MAC_address_spoofing#iwd)
+[General]
+AddressRandomization=network
+AddressRandomizationRange=full
+``` 
+Ref: (https://wiki.archlinux.org/title/MAC_address_spoofing#iwd)
 
 # Auto mount
 
