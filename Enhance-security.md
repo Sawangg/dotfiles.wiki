@@ -178,7 +178,7 @@ You can now test pinging something with ipv6. It should fail!
 ping -6 wiki.archlinux.org
 ```
 
-# MAC address & Host randomization
+# MAC address
 
 The MAC address of an interface is a unique identifier that can be used to track us. We're going to randomize it every time we connect to a Wifi network. I'm using `iwd`, first create the `/etc/iwd` repository. Next, simply add this in the config
 
