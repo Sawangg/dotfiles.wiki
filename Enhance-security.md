@@ -4,7 +4,7 @@ TODO
 
 # Firewall
 
-Once you're back in your system, login as a user. I assume you know what a firewall is all about so we're going to install one called `nftables`. You could just configure your `iptables` to create the same rules.
+I assume you know what a firewall is all about so we're going to install one called `nftables`. You could just configure your `iptables` to create the same rules.
 ```sh
 doas pacman -S nftables nftables-dinit
 ```
