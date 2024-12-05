@@ -3,8 +3,8 @@ This is the list of commands to install your local Wireguard client. If you don'
 ```sh
 doas pacman -S wireguard-tools wireguard-dinit openresolv
 mkdir -p /etc/wireguard
-chown root:root /etc/wireguard
-chmod 700 /etc/wireguard
+doas chown root:root /etc/wireguard
+doas chmod 700 /etc/wireguard
 doas dinitctl enable wireguard # Will connect to the wg0 interface when booting up
 ```
 
