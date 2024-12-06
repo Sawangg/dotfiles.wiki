@@ -102,4 +102,28 @@ doas pacman -Qi package
 ```
 
 # Downgrade packages
-[https://wiki.archlinux.org/title/Downgrading_packages](https://wiki.archlinux.org/title/Downgrading_packages)
+
+Downgrading packages can break your system so be careful. Install this helper script from the `AUR`
+
+```sh
+yay -S downgrade
+```
+Now, visit the [Arch Archive](https://archive.archlinux.org/packages/) to find the version of the package you want to downgrade to. Once you found if, run for example
+
+```
+doas downgrade 'inkscape=1.3.2-9'
+```
+
+Your package should be downgraded. If you're lucky, you won't have to downgrade additional libraries, but most likely, you will have to. This is the part that can break your system since additional packages can depend on those shared libraries. Here is an example of an error of a downgraded package that uses a shared libraries.
+
+```
+inkscape: error while loading shared libraries: libboost_filesystem.so.1.83.0: cannot open shared object file: No such file or directory
+```
+
+You'll have to find the package that owns this library. You probably have a more recent version installed so you can use this command to get the package name
+
+```sh
+~ ❯ doas pacman -Qo /usr/lib/libboost_filesystem.so.1.86.0
+/usr/lib/libboost_filesystem.so.1.86.0 is owned by boost-libs 1.86.0-3
+```
+You can then use the `downgrade` helper installed previously to downgrade it. Once you have downgraded all the shared libraries used by your original package without breaking your system, you've successfully downgraded a package.
