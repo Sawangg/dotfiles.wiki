@@ -126,4 +126,8 @@ You'll have to find the package that owns this library. You probably have a more
 ~ ❯ doas pacman -Qo /usr/lib/libboost_filesystem.so.1.86.0
 /usr/lib/libboost_filesystem.so.1.86.0 is owned by boost-libs 1.86.0-3
 ```
-You can then use the `downgrade` helper installed previously to downgrade it. Once you have downgraded all the shared libraries used by your original package without breaking your system, you've successfully downgraded a package.
+You can then use the `downgrade` helper installed previously to downgrade it. Once you have downgraded all the shared libraries used by your original package without breaking your system, you've successfully downgraded a package. Here is an example to downgrade to `inkscape` version 1.3:
+
+```sh
+doas downgrade 'inkscape=1.3.2-9' 'boost-libs=1.86.0-3' 'poppler-glib=24.08.0-1' 'poppler=24.08.0-1' 'gspell=1.12.2-3' 'lib2geom=1.4'
+```
