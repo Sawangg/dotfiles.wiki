@@ -1,7 +1,7 @@
 # Setup WireGuard locally
 This is the list of commands to install your local Wireguard client. If you don't want to start connecting to your `wg0` interface automatically when booting up, you can remove the package `wireguard-dinit`.
 ```sh
-doas pacman -S wireguard-tools wireguard-dinit openresolv
+doas pacman -S wireguard-tools wireguard-dinit
 mkdir -p /etc/wireguard
 doas chown root:root /etc/wireguard
 doas chmod 700 /etc/wireguard
