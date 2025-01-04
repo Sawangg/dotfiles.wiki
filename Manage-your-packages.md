@@ -65,6 +65,12 @@ If you want to list all the packages not installed by the main repositories (AUR
 doas pacman -Qm
 ```
 
+# List all packages installed explicitly
+
+```sh
+doas pacman -Qqe
+```
+
 # Clean unnecessary packages
 You can clean unreferrenced packages using this command
 ```sh
