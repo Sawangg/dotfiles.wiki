@@ -48,7 +48,7 @@ Reboot your pc and you should have your Nvidia graphicial drivers installed prop
 
 If you're using your GPU for intensive tasks such as AI training or where GPU startup time is crucial, you can enable a service from the utils package
 ```sh
-doas pacman -S nvidia-utils nvidia-utils-dinit
+doas pacman -S nvidia-utils-dinit
 doas dinitctl enable nvidia-persistenced
 ```
 
