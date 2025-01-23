@@ -4,8 +4,7 @@ In the base installation, we didn't install any graphical drivers for our GPU. I
 
 We're going to install the `nvidia-dkms` drivers. Those are the propretary Nvidia drivers that works well on my machine. Because we installed the hardened kernel, we need to use the `dkms` version, even if we choose the open drivers.
 ```sh
-doas pacman -S nvidia-open-dkms nvidia-utils nvidia-utils-dinit
-doas dinitctl enable nvidia-persistenced
+doas pacman -S nvidia-open-dkms nvidia-utils
 ```
 _Environment variables are set in `hypr/hyprland/nvidia.conf`_
 
