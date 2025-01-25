@@ -2,7 +2,7 @@ In the base installation, we didn't install any graphical drivers for our GPU. I
 
 # Nvidia
 
-We're going to install the `nvidia-dkms` drivers. Those are the propretary Nvidia drivers that works well on my machine. Because we installed the hardened kernel, we need to use the `dkms` version, even if we choose the open drivers.
+We're going to install the `nvidia-open-dkms` drivers. Those are the propretary Nvidia drivers that works well on my machine. Because we installed the hardened kernel, we need to use the `dkms` version.
 ```sh
 doas pacman -S nvidia-open-dkms nvidia-utils
 ```
