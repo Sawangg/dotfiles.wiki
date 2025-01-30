@@ -98,6 +98,10 @@ doas pacman -Syu
 yay -Syu
 ```
 
+## Handle .pac* files
+
+[https://wiki.archlinux.org/title/Pacman/Pacnew_and_Pacsave](https://wiki.archlinux.org/title/Pacman/Pacnew_and_Pacsave)
+
 # Files installed by a package
 To list all the files installed by a package, run
 ```
