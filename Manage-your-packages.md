@@ -35,6 +35,9 @@ Run this to update
 doas pacman -Sy
 ```
 
+> [!NOTE]
+> You can view all the logs of pacman located at `/var/log/pacman.log`
+
 ### Arch repositories
 
 Artix Linux supports the use of the Arch Linux repositories. 
