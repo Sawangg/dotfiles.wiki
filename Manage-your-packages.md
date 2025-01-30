@@ -100,6 +100,9 @@ yay -Syu
 
 ## Handle .pac* files
 
+```sh
+doas pacdiff -o
+```
 [https://wiki.archlinux.org/title/Pacman/Pacnew_and_Pacsave](https://wiki.archlinux.org/title/Pacman/Pacnew_and_Pacsave)
 
 # Files installed by a package
