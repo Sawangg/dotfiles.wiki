@@ -24,7 +24,6 @@
 [Neovim](https://github.com/Sawangg/dotfiles/wiki/Neovim)  
 [Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
 [Taskmanager](https://github.com/Sawangg/dotfiles/wiki/Taskmanager)  
-[Web browser](https://github.com/Sawangg/dotfiles/wiki/Web-browser)  
 [Wine](https://github.com/Sawangg/dotfiles/wiki/Wine)  
 [Zoxide](https://github.com/Sawangg/dotfiles/wiki/Zoxide)  
 
