@@ -4,7 +4,6 @@
 [Installation](https://github.com/Sawangg/dotfiles/wiki/Install-Artix)  
 [User environment](https://github.com/Sawangg/dotfiles/wiki/User-environment)  
 [Graphics](https://github.com/Sawangg/dotfiles/wiki/Graphics-support)  
-[Audio](https://github.com/Sawangg/dotfiles/wiki/Audio)  
 [Fonts](https://github.com/Sawangg/dotfiles/wiki/Fonts)  
 
 # Visuals
