@@ -10,7 +10,6 @@
 
 [Wayland](https://github.com/Sawangg/dotfiles/wiki/Wayland)  
 [Window Manager](https://github.com/Sawangg/dotfiles/wiki/Window-Manager)  
-[Display Manager](https://github.com/Sawangg/dotfiles/wiki/Display-Manager)  
 
 # Applications
 
