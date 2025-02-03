@@ -6,7 +6,8 @@ Use `sbctl`
 
 I assume you know what a firewall is all about so we're going to install one called `nftables`. We're also going to use the `iptables-nft` package to convert existing `iptables` and uninstall it as well as provide a compatibility layer for things like `Docker` that use legacy `iptables`
 ```sh
-doas pacman -S nftables nftables-dinit iptables-nft
+# The package iptables-nft uninstall iptables and install nftables
+doas pacman -S iptables-nft nftables-dinit
 ```
 
 Edit and comment the tcp sshd line
