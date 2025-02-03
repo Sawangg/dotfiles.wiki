@@ -129,12 +129,3 @@ Ref: (https://wiki.archlinux.org/title/MAC_address_spoofing#iwd)
 
 If we're using `dhcpcd`, we need to edit `/etc/dhcpcd.conf` and change `duid` to `clientid`.
 Ref: https://wiki.archlinux.org/title/Dhcpcd#Client_ID
-
-# Auto mount
-
-```sh
-doas mkdir /media
-doas chmod 775 /media
-doas chown root:wheel /media
-yay -S autofs
-```
