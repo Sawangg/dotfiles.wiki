@@ -10,10 +10,39 @@ I assume you know what a firewall is all about so we're going to install one cal
 doas pacman -S iptables-nft nftables-dinit
 ```
 
-Edit and comment the tcp sshd line
+Edit `/etc/nftables.conf` to add our custom firewall rules
+```conf
+#!/usr/bin/nft -f
+
+flush ruleset
+
+table inet filter {
+  chain input {
+    type filter hook input priority filter
+    policy drop
+
+    ct state invalid drop comment "early drop of invalid connections"
+    ct state {established, related} accept comment "allow tracked connections"
+    iifname lo accept comment "allow from loopback"
+    ip protocol icmp accept comment "allow icmp"
+    meta l4proto ipv6-icmp accept comment "allow icmp v6"
+    # tcp dport ssh accept comment "allow sshd"
+    pkttype host limit rate 5/second counter reject with icmpx type admin-prohibited
+    counter
+  }
+  chain forward {
+    type filter hook forward priority filter
+    policy drop
+  }
+  chain output {
+    type filter hook output priority filter
+  }
+}
+```
+
+You can now enable the service
 ```sh
-doas vim /etc/nftables.conf
-doas dinitctl enable nftables # Enable the service on boot
+doas dinitctl enable nftables
 ```
 
 You can now see the rules used currently
