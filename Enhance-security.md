@@ -4,9 +4,9 @@ TODO
 
 # Firewall
 
-I assume you know what a firewall is all about so we're going to install one called `nftables`. You could just configure your `iptables` to create the same rules.
+I assume you know what a firewall is all about so we're going to install one called `nftables`. We're also going to use the `iptables-nft` package to convert existing `iptables` and uninstall it as well as provide a compatibility layer for things like `Docker` that use legacy `iptables`
 ```sh
-doas pacman -S nftables nftables-dinit
+doas pacman -S nftables nftables-dinit iptables-nft
 ```
 
 Edit and comment the tcp sshd line
