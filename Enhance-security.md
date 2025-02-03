@@ -1,6 +1,6 @@
 # Secure boot
 
-TODO
+Use `sbctl`
 
 # Firewall
 
