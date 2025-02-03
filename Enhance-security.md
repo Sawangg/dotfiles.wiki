@@ -50,6 +50,10 @@ You can now see the rules used currently
 doas nft list ruleset
 ```
 
+## Make Docker work
+
+//TODO
+
 # Kernel parameters
 
 We already installed the hardened version of the Linux kernel so we just have to tweak a few network kernel parameters
