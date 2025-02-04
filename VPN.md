@@ -28,3 +28,8 @@ Restart your VPN and try to ping with a different interface than the `wg0` or wh
 PING gnu.org (209.51.188.116) from 172.20.10.6 eth2: 56(84) bytes of data.
 From 172.20.10.6 icmp_seq=1 Destination Port Unreachable
 ```
+
+You can also see the number of packets rejected by running
+```sh
+doas nft list ruleset
+```
