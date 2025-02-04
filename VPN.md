@@ -14,3 +14,16 @@ Make sure your config does not contain ipv6 addresses if you disabled ipv6 on yo
 ```sh
 doas wg-quick up wg0
 ```
+
+# Add a kill switch
+To block any packet potentially leaking outside of the Wireguard tunnel, we can create a so called "kill switch" to drop any packet. We're going to use `nftables` because `iptables` is deprecated. Open your wireguard config file for example `/etc/wireguard/wg0.conf` and add the following in the `[Interface]` section:
+```sh
+
+```
+
+Restart your VPN and try to ping with a different interface than the `wg0` or whatever name you used for the interface. You should get an error
+```sh
+[Artix ~]# ping -I eth0 gnu.org
+PING gnu.org (209.51.188.116) from 172.20.10.6 eth2: 56(84) bytes of data.
+From 172.20.10.6 icmp_seq=1 Destination Port Unreachable
+```
