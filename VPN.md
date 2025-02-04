@@ -29,7 +29,7 @@ PING gnu.org (209.51.188.116) from 172.20.10.6 eth2: 56(84) bytes of data.
 From 172.20.10.6 icmp_seq=1 Destination Port Unreachable
 ```
 
-You can also see the number of packets rejected by running
+You can also see the number of packets rejected for running outside of the tunnel by using
 ```sh
 doas nft list ruleset
 ```
