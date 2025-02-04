@@ -19,7 +19,6 @@
 [Localsend](https://github.com/Sawangg/dotfiles/wiki/Localsend)  
 [Neovim](https://github.com/Sawangg/dotfiles/wiki/Neovim)  
 [Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
-[Taskmanager](https://github.com/Sawangg/dotfiles/wiki/Taskmanager)  
 [Wine](https://github.com/Sawangg/dotfiles/wiki/Wine)  
 [Zoxide](https://github.com/Sawangg/dotfiles/wiki/Zoxide)  
 
