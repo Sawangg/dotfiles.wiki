@@ -72,9 +72,3 @@ git config --global --replace-all credential.helper 'keepassxc --git-groups'
 You can follow this guide on how to setup 2 factors authentication using KeepassXC.  
 https://www.linux.org/threads/in-depth-tutorial-how-to-set-up-2fa-totp-with-keepassxc-aegis-and-authy.36577/  
 If you encounter an error after setting up everything correctly, make sure your system clock time is correct.
-
-# TODO: Sync your database
-
-We're going to setup our own syncing system to be in complete control. You could use a 3rd party solution but you'd add a security risk.
-
-
