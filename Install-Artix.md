@@ -336,7 +336,7 @@ modules: btrfs
 mount_timeout: 30s
 enable_lvm: true
 ```
-Now we can build our image. Be sure to check your kernel version with `ls /usr/lib/mobules`
+Now we can build our image. Be sure to check your kernel version with `ls /usr/lib/mobules` or `uname -r`
 
 ```sh
 booster build -f --kernel-version -6.10.12-hardened1-1-hardened /boot/booster-linux-hardened.img
