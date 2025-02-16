@@ -1,11 +1,4 @@
-## Welcome!  
+> [!IMPORTANT]
+> The old wiki has been deleted. Everything is located in one spot for convenience of the maintainer.
 
-In this wiki you’ll see how to setup a full disk encryption with Artix Linux (dinit) on your machine as well as rice the distro to be **secure**, **useful** and **pretty**. It will contain detailed information to guide you through the install process and more. For this guide you will need
-- A USB stick with 1GB in storage
-- The machine you want to install Artix Linux. This wiki was created with a 1TB M2 SSD, AMD CPU and last generation Nvidia GPU in mind but can be used with any machine.
-- An internet connection  
-
-This wiki was designed so it requires minimum effort to follow but you'll still need the basics (such as exiting vim).  
-Additionally, this guide was done using a french layout keyboard (AZERTY), thus you can skip or modify the sections regarding keyboard mapping.
-
-Go to [this section](https://github.com/Sawangg/dotfiles/wiki/Install-Artix) to get started!
+# [LINK TO THE ARTICLES CONTAINING MUCH OF THE OLD WIKI](https://leomercier.blog)
