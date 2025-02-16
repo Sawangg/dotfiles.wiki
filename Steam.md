@@ -13,6 +13,10 @@ Install and be careful to choose the correct vulkan driver.
 doas pacman -S steam
 ```
 
+## Steamguard
+
+https://github.com/dyc3/steamguard-cli 
+
 ## Run
 
 The steam client is only working with X11 currently so you need `xorg-xwayland` to launch it.
