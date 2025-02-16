@@ -15,7 +15,7 @@ Make sure your config does not contain ipv6 addresses if you disabled ipv6 on yo
 doas wg-quick up wg0
 ```
 
-# Add a kill switch
+## Add a kill switch
 To block any packet potentially leaking outside of the Wireguard tunnel, also called split-tunneling, we can create a "kill switch" to drop any packet. We're going to use `nftables` because `iptables` is deprecated. Open your wireguard config file for example `/etc/wireguard/wg0.conf` and add the following in the `[Interface]` section:
 ```sh
 PostUp = nft insert rule inet filter output oifname != "%i" mark != $(wg show %i fwmark) fib daddr type != local counter reject
