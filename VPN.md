@@ -16,7 +16,7 @@ doas wg-quick up wg0
 ```
 
 # Add a kill switch
-To block any packet potentially leaking outside of the Wireguard tunnel, we can create a so called "kill switch" to drop any packet. We're going to use `nftables` because `iptables` is deprecated. Open your wireguard config file for example `/etc/wireguard/wg0.conf` and add the following in the `[Interface]` section:
+To block any packet potentially leaking outside of the Wireguard tunnel, also called split-tunneling, we can create a so called "kill switch" to drop any packet. We're going to use `nftables` because `iptables` is deprecated. Open your wireguard config file for example `/etc/wireguard/wg0.conf` and add the following in the `[Interface]` section:
 ```sh
 PostUp = nft insert rule inet filter output oifname != "%i" mark != $(wg show %i fwmark) fib daddr type != local counter reject
 PostDown = nft delete rule inet filter output handle $(nft -a list table inet filter | grep -A 1 'oifname != "%i"' | grep -oP 'handle \K\d+' | head -n 1)
