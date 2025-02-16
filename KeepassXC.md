@@ -19,7 +19,7 @@ You can enable the browser support by going to `Settings > Browser Integration` 
 You can download `KeePassium` via the AppStore.
 
 ### Android
-You can download `KeePassDX` or `keepass2android` via the Google Play store or by downloading the apk.
+You can download `KeePassDX` or `keepass2android` via a store or by downloading the apk.
 
 ## Store SSH private keys
 We will use `ssh-agent` provided by `openssh` to load and unload our private keys.
