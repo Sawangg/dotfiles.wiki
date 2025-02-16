@@ -15,7 +15,9 @@ doas pacman -S steam
 
 ## Steamguard
 
-https://github.com/dyc3/steamguard-cli 
+```sh
+yay -S steamguard-cli
+```
 
 ## Run
 
