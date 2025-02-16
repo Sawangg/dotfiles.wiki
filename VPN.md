@@ -22,7 +22,7 @@ PostUp = nft insert rule inet filter output oifname != "%i" mark != $(wg show %i
 PostDown = nft delete rule inet filter output handle $(nft -a list table inet filter | grep -A 1 'oifname != "%i"' | grep -oP 'handle \K\d+' | head -n 1)
 ```
 
-Restart your VPN and try to ping with a different interface than the `wg0` or whatever name you used for your VPN interface. You should get an error
+Restart your VPN and try to ping with a different interface than the `wg0` or whatever name you used for your VPN interface.
 ```sh
 [Artix ~]> ping -I eth0 gnu.org
 PING gnu.org (209.51.188.116) from 172.20.10.6 eth2: 56(84) bytes of data.
