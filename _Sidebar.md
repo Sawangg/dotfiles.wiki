@@ -25,7 +25,6 @@
 
 [Performance optimisation](https://github.com/Sawangg/dotfiles/wiki/Performance-optimisation)  
 [Enhance security](https://github.com/Sawangg/dotfiles/wiki/Enhance-security)  
-[VPN](https://github.com/Sawangg/dotfiles/wiki/VPN)  
 [Virtualization](https://github.com/Sawangg/dotfiles/wiki/Virtualization)  
 [Debug](https://github.com/Sawangg/dotfiles/wiki/Debug)  
 [Manage your packages](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages)   
