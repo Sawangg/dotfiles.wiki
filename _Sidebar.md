@@ -13,7 +13,6 @@
 [AltServer](https://github.com/Sawangg/dotfiles/wiki/Altserver)  
 [Betterbird](https://github.com/Sawangg/dotfiles/wiki/Betterbird)  
 [KeepassXC](https://github.com/Sawangg/dotfiles/wiki/KeepassXC)  
-[Localsend](https://github.com/Sawangg/dotfiles/wiki/Localsend)  
 [Neovim](https://github.com/Sawangg/dotfiles/wiki/Neovim)  
 [Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
 [Wine](https://github.com/Sawangg/dotfiles/wiki/Wine)  
