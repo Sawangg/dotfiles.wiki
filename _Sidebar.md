@@ -4,10 +4,6 @@
 [Installation](https://github.com/Sawangg/dotfiles/wiki/Install-Artix)  
 [Graphics](https://github.com/Sawangg/dotfiles/wiki/Graphics-support)  
 
-# Visuals
-
-[Window Manager](https://github.com/Sawangg/dotfiles/wiki/Window-Manager)  
-
 # Applications
 
 [AltServer](https://github.com/Sawangg/dotfiles/wiki/Altserver)  
