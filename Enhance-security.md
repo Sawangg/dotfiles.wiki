@@ -1,6 +1,29 @@
-# SELinux / AppArmor
+# AppArmor
 
-// TODO
+AppArmor is a [Mandatory Access Control](https://wiki.archlinux.org/title/Mandatory_Access_Control) (MAC) system, implemented upon the [Linux Security Modules](https://en.wikipedia.org/wiki/Linux_Security_Modules) (LSM).
+
+```sh
+doas pacman -S apparmor apparmor-dinit
+doas dinitctl enable apparmor # The service will fail to start
+```
+
+> [!NOTE]
+> SELinux can offer even more security but is way harder to configure on Artix as it requires pulling base packages from the AUR.
+> For my use-case, AppArmor is enough on the desktop.
+
+## Configure the kernel
+
+Now that `AppArmor` is installed, we need to add the following kernel parameters to our bootloader config. I'm using [[GRUB]] so I appended the following in `/etc/default/grub`
+
+```
+GRUB_CMDLINE_LINUX_DEFAULT=".... lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
+```
+
+You can now reboot and check if `AppArmor` is enabled and loaded
+
+```sh
+aa-enabled
+```
 
 # Firewall
 
