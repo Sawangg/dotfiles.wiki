@@ -16,4 +16,3 @@
 [Enhance security](https://github.com/Sawangg/dotfiles/wiki/Enhance-security)  
 [Virtualization](https://github.com/Sawangg/dotfiles/wiki/Virtualization)  
 [Debug](https://github.com/Sawangg/dotfiles/wiki/Debug)  
-[Manage your packages](https://github.com/Sawangg/dotfiles/wiki/Manage-your-packages)   
