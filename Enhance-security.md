@@ -77,7 +77,7 @@ doas nft list ruleset
 
 //TODO
 
-# Kernel parameters
+# Runtime Kernel parameters
 
 We already installed the hardened version of the Linux kernel so we just have to tweak a few network kernel parameters
 ```sh
