@@ -13,13 +13,6 @@ Run this command to check your hyprland version. Because we installed the git ve
 hyprctl version
 ```
 
-## Application launcher
-
-We're going to use `tofi` to start our applications
-```sh
-doas yay -S tofi
-```
-
 ## Notification daemon
 
 ```sh
