@@ -11,7 +11,7 @@ doas dinitctl enable apparmor # The service will fail to start
 > SELinux can offer even more security but is way harder to configure on Artix as it requires pulling base packages from the AUR.
 > For my use-case, AppArmor is enough on the desktop.
 
-## Configure the kernel
+## Configure the Kernel
 
 Now that `AppArmor` is installed, we need to add the following kernel parameters to our bootloader config. I'm using [[GRUB]] so I appended the following in `/etc/default/grub`
 
