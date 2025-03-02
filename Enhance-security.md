@@ -18,7 +18,11 @@ Now that `AppArmor` is installed, we need to add the following kernel parameters
 ```
 GRUB_CMDLINE_LINUX_DEFAULT=".... lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
 ```
+Don't forget to update your bootloader with
 
+```sh
+doas update-grub
+``` 
 You can now reboot and check if `AppArmor` is enabled and loaded
 
 ```sh
