@@ -13,7 +13,7 @@ doas dinitctl enable apparmor # The service will fail to start
 
 ## Configure the kernel
 
-Now that `AppArmor` is installed, we need to add the following kernel parameters to our bootloader config. I'm using [[GRUB]] so I appended the following in `/etc/default/grub`
+Now that `AppArmor` is installed, we need to add the following kernel parameters to our bootloader config. I'm using `GRUB` so I appended the following in `/etc/default/grub`
 
 ```
 GRUB_CMDLINE_LINUX_DEFAULT=".... lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
