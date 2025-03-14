@@ -4,7 +4,6 @@
 # Applications
 
 [AltServer](https://github.com/Sawangg/dotfiles/wiki/Altserver)  
-[KeepassXC](https://github.com/Sawangg/dotfiles/wiki/KeepassXC)  
 [Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
 [Wine](https://github.com/Sawangg/dotfiles/wiki/Wine)  
 
