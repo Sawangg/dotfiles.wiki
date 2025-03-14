@@ -22,8 +22,9 @@ Then mount the root volume
 mount /dev/alpha/volRoot /mnt
 ```
 
-Optionally you can mount your EFI partition using this command
+Optionally you can mount your home volume or EFI partition using those commands
 ```sh
+mount /dev/alpha/volHome /mnt/home
 mount /dev/your-disk-efi-partition /mnt/boot/efi
 ```
 
