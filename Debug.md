@@ -45,8 +45,11 @@ You can then unplug your USB key and hopefully you're good to go!
 # Update your LUKS passphrase
 Here is the command to update your passphrase (ref install schema to understand the partition name)
 ```sh
-doas cryptsetup luksChangeKey /dev/your-disk-2 -S 0
+cryptsetup luksChangeKey /dev/your-disk-2 -S 0
 ```
+> [!NOTE:]
+> This will change the passphrase for the key at slot 0. Use `cryptsetup luksDump /dev/your-disk-2` for more info
+
 
 # Debug your Wayland
 You can use the tool called `wev` to test your key presses and more
