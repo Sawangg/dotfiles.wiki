@@ -1,6 +1,3 @@
-# Base Install
-
-[Introduction](https://github.com/Sawangg/dotfiles/wiki/Home)  
 [Installation](https://github.com/Sawangg/dotfiles/wiki/Install-Artix)  
 [Graphics](https://github.com/Sawangg/dotfiles/wiki/Graphics-support)  
 
