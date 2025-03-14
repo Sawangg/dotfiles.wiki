@@ -44,7 +44,7 @@ You can then unplug your USB key and hopefully you're good to go!
 # Update your LUKS passphrase
 Here is the command to update your passphrase (ref install schema to understand the partition name)
 ```sh
-cryptsetup luksChangeKey /dev/your-disk-2 -S 0
+doas cryptsetup luksChangeKey /dev/your-disk-2 -S 0
 ```
 
 # Debug your Wayland
