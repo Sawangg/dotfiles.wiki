@@ -47,7 +47,7 @@ Here is the command to update your passphrase (ref install schema to understand 
 ```sh
 cryptsetup luksChangeKey /dev/your-disk-2 -S 0
 ```
-> [!NOTE:]
+> [!NOTE]
 > This will change the passphrase for the key at slot 0. Use `cryptsetup luksDump /dev/your-disk-2` for more info
 
 
