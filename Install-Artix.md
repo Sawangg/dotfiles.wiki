@@ -4,7 +4,7 @@ Download the ISO image on the official [Artix Linux website](https://artixlinux.
 ```
 System: UEFI & GPT
 +----------------------+----------------------+----------------------+----------------------+
-| EFI system partition | Logical volume 1     | Logical volume 2     | Logical volume 3     |
+| EFI system partition | BTRFS Subvolume 1    | BTRFS Subvolume 2    | BTRFS Subvolume 3    |
 |                      |                      |                      |                      |
 | /efi (fat32)         | / (btrfs)            | [SWAP]               | /home (btrfs)        |
 |                      |                      |                      |                      |
@@ -17,7 +17,7 @@ System: UEFI & GPT
 ```
 _Use this schema as reference if you're lost with what disk or partitions I use in the commands_
 
-This approch is using LVM on LUKS to encrypt our entire system. We will also later on protect our `boot/efi` partition using the secure bios and an additional tool. This will provide maximum security for our data.
+This approch is using BTRFS with LUKS2 to encrypt our entire system. We will also later on protect our `/efi` partition using secure boot. This will provide maximum security for our data.
 
 During this guide, I will reference the disk as either `/dev/your-disk` or a variant of this to indicate a specific partition. You will be able to see if your disk is `/dev/sda` for a hard drive or `/dev/nvme0n1` for an M.2 SSD or any other in the section about wiping your disk.
 
@@ -101,7 +101,6 @@ We're going to use the UEFI & GPT combo. The first partition is going to hold ou
 parted -s -a optimal /dev/your-disk mkpart "primary" "fat32" "0%" "512MiB"
 parted -s /dev/your-disk set 1 esp on
 parted -s -a optimal /dev/your-disk mkpart "primary" "512MiB" "100%"
-parted -s /dev/your-disk set 2 lvm on
 ```
 
 Print the partition table of a drive and see if the alignment of your partition is optimal
@@ -138,31 +137,14 @@ Then we mount using the device mapper. A possible reboot here can fix issues mou
 cryptsetup luksOpen /dev/your-disk-2 alpha
 ```
 
-# Physical volume
-
-Now it's possible to create the physical volume
+# BTRFS Subvolumes
 
 ```sh
-pvcreate /dev/mapper/alpha
-```
-And finally the volume group that we'll call alpha
-
-```sh
-vgcreate alpha /dev/mapper/alpha
+btrfs subvolume create /mnt/@root
 ```
 
-# Logical volumes
+Now unmount to change so we can change the mounting options 
 
-Next we can create the 3 partitions needed: swap user and root
-
-> NOTE:
-> The swap size should be the size of your RAM if you're planning on using hibernation (recommanded) or else 8GB
-
-```sh
-lvcreate --contiguous y --size 16G alpha --name volSwap
-lvcreate --contiguous y --size 400G alpha --name volUser
-lvcreate --contiguous y --extents +100%FREE alpha --name volRoot
-```
 
 ## Format the partitions
 
@@ -344,6 +326,12 @@ Now we can build our image. Be sure to check your kernel version with `ls /usr/l
 ```sh
 booster build -f --kernel-version -6.10.12-hardened1-1-hardened /boot/booster-linux-hardened.img
 ```
+
+# TODO FIX IN MAIN
+
+> [!IMPORTANT]
+> For LUKS2 without Argon2id, to embed the key in the initramfs, run that
+> cryptsetup luksAddKey --pbkdf pbkdf2 /dev/your-disk-2 /crypto_keyfile.bin
 
 # Bootloader
 
