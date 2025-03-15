@@ -126,8 +126,11 @@ https://rumkin.com/tools/password/
 Next we're going to encrypt the disk using one of the stronger cipher proposed by the benchmark.
 
 ```sh
-cryptsetup -v --type luks2 --pbkdf pbkdf2 -c aes-xts-plain64 -s 256 --iter-time 10000 --use-random --verify-passphrase luksFormat /dev/your-disk-2
+cryptsetup -v --pbkdf pbkdf2 -c aes-xts-plain64 -s 256 --iter-time 10000 --use-random --verify-passphrase luksFormat /dev/your-disk-2
 ```
+
+> [!IMPORTANT]
+> When `GRUB` is patched to allow the use of `Argon2id`, remove `--pbkdf pbkdf2` from the command
 
 Then we mount using the device mapper. A possible reboot here can fix issues mounting the partition.
 
