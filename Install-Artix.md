@@ -2,13 +2,15 @@
 
 Download the ISO image on the official [Artix Linux website](https://artixlinux.org/download.php). We will choose the `artix-base-dinit-x86_64.iso` version to get Artix Linux with dinit. The partitions for our machine will be like the following
 ```
+> [!IMPORTANT]
+> Need to figure out the correct setup with SWAP & BTRFS
+
 System: UEFI & GPT
 +----------------------+----------------------+----------------------+----------------------+
 | EFI system partition | BTRFS Subvolume 1    | BTRFS Subvolume 2    | BTRFS Subvolume 3    |
 |                      |                      |                      |                      |
-| /efi (fat32)         | / (btrfs)            | [SWAP]               | /home (btrfs)        |
+| /efi (fat32)         | / (btrfs)            | /home (btrfs)        | [@snapshots]         |
 |                      |                      |                      |                      |
-|                      | /dev/alpha/volRoot   | /dev/alpha/volSwap   | /dev/alpha/volUser   |
 | /dev/your-disk-1     |----------------------+----------------------+----------------------+
 | unencrypted          | /dev/your-disk-2 encrypted using LUKS2                             |
 +----------------------+--------------------------------------------------------------------+
