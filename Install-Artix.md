@@ -91,7 +91,6 @@ enable_network (id)
 
 We're going to use the parted tool to create our partitions. Let's download it
 ```sh
-pacman -Syu
 pacman -S parted
 ```
 
@@ -99,7 +98,8 @@ Create a GPT partition table
 ```sh
 parted -s /dev/your-disk mklabel gpt
 ```
-We're going to use the UEFI & GPT combo. The first partition is going to hold our bootloader and the rest will be encrypted using LVM on LUKS. We're also going to use `btrfs` instead of `ext4` to get filesystem snapshots, builtin subvolumes and because it's a more recent filesystem.
+We're going to use the UEFI & GPT combo. The first partition is going to hold our bootloader and the rest will be encrypted LUKS.
+We're also going to use `btrfs` instead of `ext4` to get filesystem snapshots, builtin subvolumes and because it's a more recent filesystem.
 ```sh
 parted -s -a optimal /dev/your-disk mkpart "primary" "fat32" "0%" "512MiB"
 parted -s /dev/your-disk set 1 esp on
@@ -115,12 +115,11 @@ parted -s /dev/your-disk align-check optimal 2
 
 # Cryptsetup
 
-Now we're going to encrypt our disk. To get started run the next command to try to force the unlocking of stronger ciphers
+Now we're going to encrypt our disk. To get started run the next command to see the performance of every cipher on your machine
 
 ```sh
 cryptsetup benchmark
 ```
-If that didn't work and you get an N/A on serpent-xts, try rebooting your live environment.
 
 To generate a strong password, you can use this tool:
 https://rumkin.com/tools/password/
@@ -187,7 +186,7 @@ basestrap -i /mnt base base-devel dinit seatd seatd-dinit dbus-dinit
 
 Then we're going to chose linux-hardened for more security. We're also using seatd and turnstile instead of elogind. We're going to install turnstile later on.
 ```sh
-basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers booster cryptsetup lvm2 lvm2-dinit btrfs-progs dhcpcd dhcpcd-dinit iwd iwd-dinit acpi chrony chrony-dinit  openssh man
+basestrap -i /mnt linux-firmware linux-hardened linux-hardened-headers booster cryptsetup btrfs-progs dhcpcd dhcpcd-dinit iwd iwd-dinit acpi chrony chrony-dinit  openssh man
 ```
 
 And finally we're going to install additional packages
@@ -322,7 +321,6 @@ We're going to use booster instead of the more traditional `mkinitcpio`. Here is
 universal: false
 modules: btrfs
 mount_timeout: 30s
-enable_lvm: true
 ```
 Now we can build our image. Be sure to check your kernel version with `ls /usr/lib/mobules` or `uname -r`
 
@@ -343,7 +341,7 @@ Let's install our bootloader `GRUB`
 pacman -S grub efibootmgr
 ```
 
-Run this command to add the correct configuration. Make sure you reference the correct lvm partition (it should be your second one)
+Run this command to add the correct configuration. Make sure you reference the correct partition (it should be your second one)
 ```sh
 sed -i "s/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT=\"cryptdevice=UUID=`blkid -s UUID -o value /dev/your-disk-2`:alpha loglevel=3 quiet resume=UUID=`blkid -s UUID -o value /dev/alpha/volSwap` net.iframes=0\"/" /etc/default/grub
 ```
