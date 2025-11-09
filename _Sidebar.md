@@ -3,7 +3,6 @@
 
 # Applications
 
-[AltServer](https://github.com/Sawangg/dotfiles/wiki/Altserver)  
 [Steam](https://github.com/Sawangg/dotfiles/wiki/Steam)  
 [Wine](https://github.com/Sawangg/dotfiles/wiki/Wine)  
 
